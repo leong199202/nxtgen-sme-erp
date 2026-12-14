@@ -1,0 +1,12 @@
+{
+  "name": "my_module",
+  "title": "My Module",
+  "summary": "One sentence an owner understands: what this module does for them.",
+  "screens": [],
+  "doctypes": [],
+  "roles": [],
+  "reads": ["Item", "Bin"],
+  "writes": [],
+  "inbox_endpoints": ["my_module.example"],
+  "needs_ai": false
+}

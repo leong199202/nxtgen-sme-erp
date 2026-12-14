@@ -1,0 +1,166 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_break_main",
+  "default_language",
+  "stock_section",
+  "receiving_warehouse",
+  "finished_goods_warehouse",
+  "column_break_stock",
+  "packets_per_carton",
+  "orders_section",
+  "auto_approve_member_orders",
+  "inbox_section",
+  "inbox_max_attempts",
+  "inbox_keep_days",
+  "setup_section",
+  "setup_help",
+  "racks_text",
+  "autocount_section",
+  "autocount_help",
+  "autocount_customers_file",
+  "autocount_items_file"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "description": "The company that tools post orders and stock into when they do not name one."
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_language",
+   "fieldtype": "Link",
+   "label": "Default language for staff screens",
+   "options": "Language"
+  },
+  {
+   "fieldname": "stock_section",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "receiving_warehouse",
+   "fieldtype": "Link",
+   "label": "Incoming goods go to",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "finished_goods_warehouse",
+   "fieldtype": "Link",
+   "label": "Finished production goes to",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_stock",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "20",
+   "fieldname": "packets_per_carton",
+   "fieldtype": "Int",
+   "label": "Packets in one carton (default)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "orders_section",
+   "fieldtype": "Section Break",
+   "label": "Orders"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_approve_member_orders",
+   "fieldtype": "Check",
+   "label": "Approve member orders automatically",
+   "description": "When off, office staff approve each confirmed member order."
+  },
+  {
+   "fieldname": "inbox_section",
+   "fieldtype": "Section Break",
+   "label": "Integration inbox"
+  },
+  {
+   "default": "5",
+   "fieldname": "inbox_max_attempts",
+   "fieldtype": "Int",
+   "label": "Retry a failed request this many times",
+   "non_negative": 1
+  },
+  {
+   "default": "90",
+   "fieldname": "inbox_keep_days",
+   "fieldtype": "Int",
+   "label": "Keep finished requests for (days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "setup_section",
+   "fieldtype": "Section Break",
+   "label": "Racks",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "setup_help",
+   "fieldtype": "HTML",
+   "options": "<p>Write one rack per line: <b>site / room / rack letter / number of levels</b>. A room with no racks is just <b>site / room</b>. Then press <b>Racks &gt; Create racks</b> at the top. Running it again only adds new racks.</p><pre>Factory / Freezer Room / A / 3\nFactory / Freezer Room / B / 3\nFactory / Dry Store / D / 4\nFactory / Dispatch</pre>"
+  },
+  {
+   "fieldname": "racks_text",
+   "fieldtype": "Code",
+   "label": "Rack list",
+   "options": "Text"
+  },
+  {
+   "fieldname": "autocount_section",
+   "fieldtype": "Section Break",
+   "label": "Bring in customers and items from AutoCount",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "autocount_help",
+   "fieldtype": "HTML",
+   "options": "<p>In AutoCount, open <b>Debtor Listing</b> and <b>Stock Item Listing</b> and export each to Excel. Attach the two files here and save. Press <b>AutoCount &gt; Check files</b> to see what will happen (nothing is saved), then <b>AutoCount &gt; Import now</b>.</p>"
+  },
+  {
+   "fieldname": "autocount_customers_file",
+   "fieldtype": "Attach",
+   "label": "Debtor listing (Excel or CSV)"
+  },
+  {
+   "fieldname": "autocount_items_file",
+   "fieldtype": "Attach",
+   "label": "Stock item listing (Excel or CSV)"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Core",
+ "name": "SME Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

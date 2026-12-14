@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source",
+  "endpoint",
+  "idempotency_key",
+  "column_break_a",
+  "status",
+  "attempts",
+  "received_by",
+  "result_section",
+  "result_doctype",
+  "result_name",
+  "last_error",
+  "payload_section",
+  "payload",
+  "response"
+ ],
+ "fields": [
+  {"fieldname": "source", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Source tool", "read_only": 1},
+  {"fieldname": "endpoint", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Endpoint", "read_only": 1, "reqd": 1},
+  {"fieldname": "idempotency_key", "fieldtype": "Data", "label": "Request key", "read_only": 1, "unique": 1, "description": "Sent by the tool. The same key twice is processed once."},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"default": "Pending", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Pending\nProcessing\nDone\nFailed\nGave up", "read_only": 1},
+  {"default": "0", "fieldname": "attempts", "fieldtype": "Int", "label": "Attempts", "read_only": 1},
+  {"fieldname": "received_by", "fieldtype": "Link", "label": "Received from user", "options": "User", "read_only": 1},
+  {"fieldname": "result_section", "fieldtype": "Section Break", "label": "Result"},
+  {"fieldname": "result_doctype", "fieldtype": "Link", "label": "Created document type", "options": "DocType", "read_only": 1},
+  {"fieldname": "result_name", "fieldtype": "Dynamic Link", "label": "Created document", "options": "result_doctype", "read_only": 1},
+  {"fieldname": "last_error", "fieldtype": "Long Text", "label": "Last error", "read_only": 1},
+  {"fieldname": "payload_section", "fieldtype": "Section Break", "label": "Data", "collapsible": 1},
+  {"fieldname": "payload", "fieldtype": "JSON", "label": "Payload received", "read_only": 1},
+  {"fieldname": "response", "fieldtype": "JSON", "label": "Response sent back", "read_only": 1}
+ ],
+ "in_create": 1,
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Core",
+ "name": "Integration Inbox",
+ "owner": "Administrator",
+ "permissions": [
+  {"delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "endpoint"
+}

@@ -1,0 +1,107 @@
+# NxtGen SME ERP on one office PC. Started and looked after by install.sh,
+# backup.sh and update.sh; nobody needs to edit this file.
+#
+# What runs:
+#   frontend      the web address staff open on the office network (port 80)
+#   backend       ERPNext itself
+#   websocket     live updates on screens
+#   queue-*       background jobs (imports, emails, AutoCount bridge)
+#   scheduler     timed jobs (retries, nightly tasks)
+#   db, redis-*   database and caches
+#   api-gateway   the ONLY thing the internet tunnel can reach: /api/v1 for the outside tools
+#   tunnel        Cloudflare Tunnel (only when a tunnel token is set)
+name: nxtgen-erp
+
+x-app: &app
+  image: ${ERP_IMAGE:-nxtgen-erp:local}
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+  depends_on:
+    db: { condition: service_healthy }
+    redis-cache: { condition: service_started }
+    redis-queue: { condition: service_started }
+
+services:
+  backend:
+    <<: *app
+
+  frontend:
+    <<: *app
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: ${SITE_NAME}
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      CLIENT_MAX_BODY_SIZE: 50m
+    ports:
+      - "${HTTP_PORT:-80}:8080"
+    depends_on: [backend, websocket]
+
+  websocket:
+    <<: *app
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+
+  queue-short:
+    <<: *app
+    command: ["bench", "worker", "--queue", "short,default"]
+
+  queue-long:
+    <<: *app
+    command: ["bench", "worker", "--queue", "long,default,short"]
+
+  scheduler:
+    <<: *app
+    command: ["bench", "schedule"]
+
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?run install.sh}
+      MARIADB_AUTO_UPGRADE: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+    volumes: [db:/var/lib/mysql]
+
+  redis-cache:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:6.2-alpine
+    restart: unless-stopped
+    volumes: [redis-queue:/data]
+
+  # Only /api/method/sme_core.api.v1.* passes. The ERPNext desk, logins, the floor
+  # app and every other API stay on the office network.
+  api-gateway:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    volumes:
+      - ./api-gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [frontend]
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.1
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [api-gateway]
+    profiles: [tunnel]
+
+volumes:
+  db:
+  redis-queue:
+  sites:
+  logs:

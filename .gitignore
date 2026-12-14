@@ -1,0 +1,6 @@
+deploy/office-pc/.env
+deploy/office-pc/PASSWORDS.txt
+__pycache__/
+*.pyc
+.impeccable/
+node_modules/

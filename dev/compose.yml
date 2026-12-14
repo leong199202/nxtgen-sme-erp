@@ -1,0 +1,42 @@
+# Sandbox for developers and AI agents: a throwaway ERPNext v16 site with sme_core
+# installed from this folder. Never point this at real company data.
+#
+#   ./dev/sandbox.sh up       start and build the site (first run takes a few minutes)
+#   ./dev/sandbox.sh test     run sme_core's tests
+#   ./dev/sandbox.sh down     stop and delete everything
+name: sme-sandbox
+
+x-erpnext-image: &image
+  image: ${ERPNEXT_IMAGE:-frappe/erpnext:v16.63.0}
+
+services:
+  db:
+    image: mariadb:11.8
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake]
+    environment:
+      MYSQL_ROOT_PASSWORD: sandbox-root
+      MARIADB_AUTO_UPGRADE: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+    volumes: [db:/var/lib/mysql]
+
+  redis:
+    image: redis:6.2-alpine
+
+  bench:
+    <<: *image
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    working_dir: /home/frappe/frappe-bench
+    command: ["bash", "-c", "sleep infinity"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - ../apps/sme_core:/home/frappe/frappe-bench/apps/sme_core
+
+volumes:
+  db:
+  sites:
