@@ -35,7 +35,8 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     volumes:
       - sites:/home/frappe/frappe-bench/sites
-      - ../apps/sme_core:/home/frappe/frappe-bench/apps/sme_core
+      # Every app in ../apps (sme_core and each module) is linked into the bench by sandbox.sh.
+      - ../apps:/home/frappe/sme-apps
 
 volumes:
   db:
