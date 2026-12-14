@@ -1,0 +1,194 @@
+{
+ "doctype": "DocType",
+ "name": "SME Planned Product",
+ "module": "SME Planning",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "item_code",
+  "item_name",
+  "image",
+  "enabled",
+  "column_break_1",
+  "bom",
+  "units_per_day",
+  "learned_section",
+  "learn_note",
+  "output_factor",
+  "output_samples",
+  "column_break_2",
+  "output_override",
+  "last_learned",
+  "materials_section",
+  "materials"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "item_code.item_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Photo",
+   "fetch_from": "item_code.image",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Plan this product",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bom",
+   "fieldtype": "Link",
+   "label": "Recipe (BOM)",
+   "options": "BOM",
+   "description": "Leave empty to use the product's default BOM."
+  },
+  {
+   "fieldname": "units_per_day",
+   "fieldtype": "Float",
+   "label": "How many you make in a normal day",
+   "in_list_view": 1,
+   "description": "Your plan for a normal working day, in the product's stock unit."
+  },
+  {
+   "fieldname": "learned_section",
+   "fieldtype": "Section Break",
+   "label": "Learned from what you really made"
+  },
+  {
+   "fieldname": "learn_note",
+   "fieldtype": "Small Text",
+   "label": "In plain words",
+   "read_only": 1
+  },
+  {
+   "fieldname": "output_factor",
+   "fieldtype": "Float",
+   "label": "Really made vs plan (learned)",
+   "read_only": 1,
+   "default": "1",
+   "precision": "3",
+   "description": "0.92 means a normal day really gives 92% of the plan."
+  },
+  {
+   "fieldname": "output_samples",
+   "fieldtype": "Int",
+   "label": "Runs learned from",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "output_override",
+   "fieldtype": "Float",
+   "label": "Use this instead",
+   "precision": "3",
+   "description": "Leave 0 to let the planner learn."
+  },
+  {
+   "fieldname": "last_learned",
+   "fieldtype": "Datetime",
+   "label": "Last learned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "materials_section",
+   "fieldtype": "Section Break",
+   "label": "Materials (from the recipe)"
+  },
+  {
+   "fieldname": "materials",
+   "fieldtype": "Table",
+   "label": "Materials",
+   "options": "SME Planned Material"
+  }
+ ],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "modified": "2026-12-14 10:00:00.000000",
+ "creation": "2026-12-14 10:00:00.000000",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:item_code",
+ "naming_rule": "By fieldname",
+ "title_field": "item_name",
+ "show_title_field_in_link": 1,
+ "image_field": "image",
+ "search_fields": "item_name",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "SME Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "report": 1
+  }
+ ]
+}

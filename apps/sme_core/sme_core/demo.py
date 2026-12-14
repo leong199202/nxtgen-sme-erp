@@ -127,7 +127,7 @@ def load():
 					"roles": [{"role": "SME Floor Worker"}],
 				}
 			).insert(ignore_permissions=True)
-		if not frappe.db.exists("SME Floor Worker", email):
+		if not frappe.db.exists("SME Floor Worker", {"user": email}):
 			frappe.get_doc(
 				{"doctype": "SME Floor Worker", "user": email, "display_name": name, "language": lang, "pin": pin}
 			).insert(ignore_permissions=True)
