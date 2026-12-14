@@ -112,6 +112,9 @@ else
     --install-app erpnext --install-app sme_core --set-default" >/dev/null
   ok "Created"
 fi
+# Modules (every app after sme_core in apps.txt) are installed if the site lacks them.
+in_backend 'for a in $(sed -n "/^sme_core$/,\$p" sites/apps.txt | tail -n +2); do \
+  bench --site '"$SITE_NAME"' list-apps | grep -q "^$a" || bench --site '"$SITE_NAME"' install-app "$a"; done' >/dev/null
 in_backend "bench --site $SITE_NAME enable-scheduler && bench --site $SITE_NAME set-config server_script_enabled 0" >/dev/null
 dc restart frontend >/dev/null 2>&1
 
