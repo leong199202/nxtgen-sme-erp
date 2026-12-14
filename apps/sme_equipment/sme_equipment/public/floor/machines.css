@@ -1,0 +1,86 @@
+/* Machines screens. Uses the floor app's tokens (see DESIGN.md). */
+.btn--produce { background: var(--produce); }
+.btn--problem { background: var(--problem); }
+.btn--take-in { background: var(--take-in); }
+.job--produce { background: var(--produce); }
+.job { position: relative; }
+.job__badge {
+  position: absolute; top: 10px; inset-inline-end: 10px;
+  min-width: 40px; height: 40px; padding: 0 10px;
+  display: grid; place-items: center;
+  border-radius: 20px; background: var(--problem); color: #f7f9fa;
+  font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.mc-grid { display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr; }
+.mc-card {
+  display: grid; gap: 8px; align-content: start;
+  padding: 8px 8px 12px;
+  border: 0; border-radius: var(--r-tile);
+  background: var(--surface); box-shadow: var(--shadow);
+  text-align: start; cursor: pointer;
+  transition: transform 120ms var(--ease);
+}
+.mc-card:active { transform: scale(0.97); }
+.mc-card--warn { box-shadow: inset 0 0 0 3px var(--produce), var(--shadow); }
+.mc-card--bad { box-shadow: inset 0 0 0 3px var(--problem), var(--shadow); }
+.mc-card__photo { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: calc(var(--r-tile) - 6px); background: var(--surface-press); }
+.mc-card__photo--none { display: grid; place-items: center; font-size: 56px; color: var(--ink-2); }
+.mc-card__name { padding: 0 4px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.mc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px; }
+.mc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 6px; border-radius: var(--r-control); font-size: 0.85rem; font-weight: 700; color: #f7f9fa; }
+.mc-chip .icon { font-size: 18px; }
+.mc-chip--ok { background: var(--take-in); }
+.mc-chip--warn { background: var(--produce); }
+.mc-chip--bad { background: var(--problem); }
+
+.mc-hero { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-items: center; padding: 4px 0 12px; }
+.mc-hero__photo { width: 128px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-tile); background: var(--surface-press); }
+.mc-hero__name { font-size: 1.4rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; margin-bottom: 4px; }
+.mc-hero__where { display: flex; gap: 6px; align-items: center; color: var(--ink-2); font-weight: 700; margin-bottom: 8px; }
+.mc-hero .mc-chips { padding: 0; }
+.mc-manual { display: flex; gap: 12px; align-items: center; min-height: var(--tap); padding: 12px 16px; border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink); font-weight: 700; text-decoration: none; }
+.mc-manual .icon { font-size: 32px; color: var(--move); }
+.mc-hint { color: var(--ink-2); font-weight: 700; }
+
+.mc-jobs, .mc-history { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.mc-job { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: var(--r-tile); background: var(--surface); box-shadow: var(--shadow); }
+.mc-job--overdue { box-shadow: inset 0 0 0 3px var(--problem), var(--shadow); }
+.mc-job--soon { box-shadow: inset 0 0 0 3px var(--produce), var(--shadow); }
+.mc-job__name { font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.mc-job__due { color: var(--ink-2); font-weight: 700; margin-top: 2px; }
+.mc-job--overdue .mc-job__due { color: var(--problem); }
+.mc-law { display: inline-block; padding: 0 8px; border-radius: 8px; background: var(--ink); color: #f7f9fa; font-size: 0.75rem; vertical-align: middle; }
+.mc-done { display: grid; place-items: center; gap: 2px; min-width: 88px; min-height: var(--tap); padding: 8px 12px; border: 0; border-radius: var(--r-control); background: var(--take-in); color: #f7f9fa; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 rgb(20 33 43 / 0.25); transition: transform 90ms var(--ease); }
+.mc-done .icon { font-size: 32px; }
+.mc-done:active { transform: translateY(2px); }
+.mc-done[disabled] { opacity: 0.5; }
+.mc-history li { padding: 10px 12px; border-radius: var(--r-control); background: var(--surface); }
+.mc-out { font-weight: 700; }
+.mc-out--ok { color: var(--take-in); }
+.mc-out--bad { color: var(--problem); }
+
+.mc-sheet { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; background: rgb(13 22 29 / 0.55); }
+.mc-sheet__panel { display: grid; gap: var(--gap); max-width: 560px; width: 100%; margin: 0 auto; padding: var(--pad); padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); border-radius: var(--r-tile) var(--r-tile) 0 0; background: var(--ground); animation: enter 220ms var(--ease) both; }
+.mc-sheet__panel h2 { margin: 0; font-size: 1.35rem; }
+.mc-sheet__row { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--gap); }
+.mc-choice { display: grid; gap: var(--gap); }
+.mc-pick { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; min-height: 96px; padding: 12px 16px; border: 0; border-radius: var(--r-tile); background: var(--surface); box-shadow: inset 0 0 0 3px var(--line); font-size: 1.2rem; font-weight: 700; text-align: start; cursor: pointer; }
+.mc-pick .icon { font-size: 44px; }
+.mc-pick--warn .icon { color: var(--produce); }
+.mc-pick--bad .icon { color: var(--problem); }
+.mc-pick[aria-pressed="true"].mc-pick--warn { box-shadow: inset 0 0 0 5px var(--produce); }
+.mc-pick[aria-pressed="true"].mc-pick--bad { box-shadow: inset 0 0 0 5px var(--problem); }
+.mc-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+
+.mc-shots { display: grid; gap: var(--gap); }
+.mc-shot { position: relative; display: grid; place-items: center; align-content: center; gap: 6px; min-height: 220px; padding: 16px; overflow: hidden; border: 0; border-radius: var(--r-tile); background: var(--surface); box-shadow: inset 0 0 0 3px var(--line); cursor: pointer; text-align: center; }
+.mc-shot--done { box-shadow: inset 0 0 0 4px var(--take-in); }
+.mc-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mc-shot__icon { font-size: 72px; color: var(--ink-2); }
+.mc-shot__label, .mc-shot__hint { position: relative; }
+.mc-shot__label { font-size: 1.4rem; font-weight: 700; }
+.mc-shot__hint { color: var(--ink-2); font-weight: 700; }
+.mc-shot--done .mc-shot__label, .mc-shot--done .mc-shot__hint { padding: 2px 12px; border-radius: var(--r-control); background: rgb(247 249 250 / 0.9); color: var(--ink); }
+.mc-shot--done .mc-shot__hint { display: none; }

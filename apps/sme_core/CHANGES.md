@@ -1,5 +1,15 @@
 # Changes
 
+## Unreleased
+
+- New **SME AI Settings** page: choose Off, a Local model (Ollama on a PC in the
+  office) or the Claude API. Off by default. Every module must still work with
+  it off. Used by modules through `sme_core.ai`.
+- The floor app can load screens from other apps (`sme_floor_modules` hook).
+- Sandbox and the office PC image now include every app in `apps/`.
+  Also fixes a sandbox start-up bug on a fresh database.
+To undo: set AI helper to Off; nothing else changes for existing screens.
+
 ## 0.1.0 (Phase 1, December 2026)
 
 - New **SME Settings** page: company, warehouses, carton size, order rules,

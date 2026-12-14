@@ -1,0 +1,13 @@
+{
+  "name": "sme_equipment",
+  "title": "Machines and maintenance",
+  "summary": "Keep a photo list of every machine, find its instruction manual (or ask the supplier for it), and remember when each machine needs care.",
+  "screens": ["/floor#/machines", "/app/sme-equipment", "/app/sme-maintenance-log"],
+  "doctypes": ["SME Equipment", "SME Equipment Task", "SME Maintenance Log"],
+  "roles": ["SME Floor Worker", "SME Supervisor", "Maintenance User", "Maintenance Manager"],
+  "reads": ["Supplier", "Workstation", "Asset", "SME Settings", "SME AI Settings"],
+  "writes": ["SME Equipment", "SME Maintenance Log", "File", "ToDo"],
+  "inbox_endpoints": [],
+  "needs_ai": false,
+  "optional_ai": ["Read the label photo", "Find the manual on the web (Claude API only)", "Read care jobs from the manual"]
+}

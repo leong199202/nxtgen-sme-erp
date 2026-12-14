@@ -101,7 +101,25 @@ def me() -> dict:
 		"language": worker.get("language"),
 		"supervisor": bool(roles & {"SME Supervisor", "System Manager", "Stock Manager"}),
 		"csrf_token": get_csrf_token(),
+		"modules": floor_modules(roles),
 	}
+
+
+def floor_modules(roles: set[str]) -> list[dict]:
+	"""Extra floor screens that other apps add with the ``sme_floor_modules`` hook.
+
+	Each entry: {"key", "script", "i18n", "roles"}. ``script`` is an ES module under
+	/assets/ that exports ``register(floor)``; ``i18n`` is a folder holding <lang>.json.
+	"""
+	out = []
+	for m in frappe.get_hooks("sme_floor_modules") or []:
+		if not isinstance(m, dict) or not str(m.get("script", "")).startswith("/assets/"):
+			continue
+		allowed = set(m.get("roles") or [])
+		if allowed and not (allowed & roles) and "System Manager" not in roles:
+			continue
+		out.append({"key": m.get("key"), "script": m["script"], "i18n": m.get("i18n")})
+	return out
 
 
 @frappe.whitelist(methods=["POST"])

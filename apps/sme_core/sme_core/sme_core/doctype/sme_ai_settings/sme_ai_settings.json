@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "intro",
+  "provider",
+  "local_section",
+  "local_url",
+  "local_model",
+  "claude_section",
+  "claude_api_key",
+  "claude_model",
+  "allow_web_search",
+  "limits_section",
+  "timeout_seconds"
+ ],
+ "fields": [
+  {"fieldname": "intro", "fieldtype": "HTML", "options": "<p>AI is a helper, never a must. With AI off, every screen still works: people type or pick the details themselves.</p><p><b>Local model</b> runs on a PC in your office (for example Ollama with Qwen3-VL). Photos never leave the office. It cannot search the internet.</p><p><b>Claude API</b> needs internet and an API key. It can also search the web for machine manuals.</p>"},
+  {"default": "Off", "fieldname": "provider", "fieldtype": "Select", "label": "AI helper", "options": "Off\nLocal model\nClaude API", "reqd": 1},
+  {"depends_on": "eval:doc.provider=='Local model'", "fieldname": "local_section", "fieldtype": "Section Break", "label": "Local model"},
+  {"default": "http://192.168.1.20:11434/v1", "fieldname": "local_url", "fieldtype": "Data", "label": "Address of the AI PC", "description": "OpenAI-compatible address. For Ollama: http://<ip of the AI PC>:11434/v1"},
+  {"default": "qwen3-vl:8b", "fieldname": "local_model", "fieldtype": "Data", "label": "Model name", "description": "A model that can read pictures, for example qwen3-vl:8b"},
+  {"depends_on": "eval:doc.provider=='Claude API'", "fieldname": "claude_section", "fieldtype": "Section Break", "label": "Claude API"},
+  {"fieldname": "claude_api_key", "fieldtype": "Password", "label": "API key", "length": 200, "description": "From console.anthropic.com. Saved encrypted."},
+  {"default": "claude-opus-5-5", "fieldname": "claude_model", "fieldtype": "Data", "label": "Model"},
+  {"default": "1", "fieldname": "allow_web_search", "fieldtype": "Check", "label": "Let the AI search the web (for machine manuals)"},
+  {"collapsible": 1, "fieldname": "limits_section", "fieldtype": "Section Break", "label": "Limits"},
+  {"default": "120", "fieldname": "timeout_seconds", "fieldtype": "Int", "label": "Give up after (seconds)", "non_negative": 1}
+ ],
+ "issingle": 1,
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Core",
+ "name": "SME AI Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "read": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

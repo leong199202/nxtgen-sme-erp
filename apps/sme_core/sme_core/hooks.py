@@ -18,6 +18,11 @@ sme_inbox_handlers = {
 # The floor app at /floor (phone screens for factory and store workers).
 page_renderer = ["sme_core.floor.renderer.FloorPage"]
 
+# Other apps add their own floor screens (a tile on the home screen plus routes) with
+#   sme_floor_modules = [{"key": "machines", "script": "/assets/<app>/floor/<file>.js",
+#                         "i18n": "/assets/<app>/floor/i18n", "roles": ["SME Floor Worker"]}]
+# See public/floor/app.js ("modules") for the register(floor) contract.
+
 scheduler_events = {
 	"cron": {
 		"*/5 * * * *": ["sme_core.sme_core.doctype.integration_inbox.integration_inbox.retry_failed"],

@@ -1,0 +1,26 @@
+app_name = "sme_equipment"
+app_title = "SME Equipment"
+app_publisher = "NxtGen SME ERP contributors"
+app_description = "Machines and equipment: photo list, instruction manuals, care plans and maintenance records"
+app_email = "noreply@example.com"
+app_license = "gpl-3.0"
+required_apps = ["erpnext", "sme_core"]
+
+# Machines screens in the floor app (/floor): a home tile plus routes.
+sme_floor_modules = [
+	{
+		"key": "machines",
+		"script": "/assets/sme_equipment/floor/machines.js",
+		"i18n": "/assets/sme_equipment/floor/i18n",
+		"roles": ["SME Floor Worker", "SME Supervisor", "Maintenance User", "Maintenance Manager"],
+	}
+]
+
+doc_events = {
+	# An email about a manual, sent from a machine's page, marks the manual as "Asked supplier".
+	"Communication": {"after_insert": "sme_equipment.api.on_communication"},
+}
+
+scheduler_events = {
+	"daily": ["sme_equipment.api.daily"],
+}

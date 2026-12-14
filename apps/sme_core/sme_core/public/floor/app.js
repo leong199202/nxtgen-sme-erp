@@ -2,6 +2,7 @@
 // Plain ES module, no build step, so an owner's AI agent can change it directly.
 // Screens: language -> who are you -> PIN -> home -> find stock -> rack.
 // Every visible word comes from i18n/<lang>.json; voice lines from voice/<lang>/<key>.mp3.
+// Other apps add screens with the sme_floor_modules hook: see "modules" near the end.
 
 const ASSETS = "/assets/sme_core/floor";
 const API = "/api/method/sme_core.floor.api.";
@@ -23,7 +24,13 @@ const state = {
   csrf: null,
   me: null,
   workers: null,
+  modules: [], // {key, script, i18n} from the server; loaded after sign-in
 };
+
+// Screens and home tiles that modules register (see registerModules).
+const moduleRoutes = {};
+const homeTiles = [];
+const moduleWords = new Map(); // i18n folder -> loaded?
 
 const app = document.getElementById("app");
 
@@ -91,7 +98,8 @@ class SignedOut extends Error {}
 
 async function api(method, params = {}, { post = false, retries = 2 } = {}) {
   const headers = { Accept: "application/json" };
-  let url = API + method;
+  // Bare names are floor methods; dotted names ("my_app.floor.x") belong to a module.
+  let url = method.includes(".") ? `/api/method/${method}` : API + method;
   const init = { method: post ? "POST" : "GET", headers, credentials: "same-origin" };
   if (post) {
     headers["Content-Type"] = "application/json";
@@ -127,6 +135,23 @@ async function loadLanguage(code) {
   if (!Object.keys(state.fallback).length) state.fallback = await get("en");
   state.words = code === "en" ? state.fallback : await get(code);
   document.documentElement.lang = code;
+  await loadModuleWords(code);
+}
+
+// Each module keeps its words in <its i18n folder>/<lang>.json; they join ours.
+async function loadModuleWords(code) {
+  for (const m of state.modules) {
+    if (!m.i18n) continue;
+    const get = async (c) => {
+      const r = await fetch(`${m.i18n}/${c}.json`).catch(() => null);
+      return r?.ok ? r.json() : {};
+    };
+    if (!moduleWords.has(m.i18n)) {
+      Object.assign(state.fallback, await get("en"));
+      moduleWords.set(m.i18n, true);
+    }
+    if (code !== "en") Object.assign(state.words, await get(code));
+  }
 }
 
 async function setLanguage(code) {
@@ -288,6 +313,15 @@ function showHome() {
         <span class="job__icon">${icon("search")}</span>
         <span class="job__label">${esc(t("find_stock"))}</span>
       </button>
+      ${homeTiles
+        .map(
+          (tile) => `<button class="job job--${esc(tile.kind || "move")}" data-go="${esc(tile.route)}" data-tile="${esc(tile.route)}">
+          <span class="job__icon">${icon(tile.icon)}</span>
+          <span class="job__label">${esc(t(tile.label))}</span>
+          <span class="job__badge" hidden></span>
+        </button>`
+        )
+        .join("")}
     </div>`,
     {
       title: "",
@@ -295,6 +329,20 @@ function showHome() {
         <button class="icon-btn" data-action="signout">${icon("logout", t("sign_out"))}</button>`,
     }
   );
+  // Badges (for example "3 machines need care") fill in after the screen shows.
+  homeTiles.forEach(async (tile) => {
+    if (!tile.badge) return;
+    try {
+      const n = await tile.badge();
+      const el = app.querySelector(`[data-tile="${CSS.escape(tile.route)}"] .job__badge`);
+      if (el && n) {
+        el.textContent = fmt(n);
+        el.hidden = false;
+      }
+    } catch {
+      /* a badge is a helper, never a blocker */
+    }
+  });
 }
 
 async function showFind() {
@@ -496,6 +544,7 @@ async function loadMe() {
     const me = await api("me", {}, { retries: 0 });
     state.me = me;
     state.csrf = me.csrf_token;
+    await registerModules(me.modules || []);
     return me;
   } catch {
     state.me = null;
@@ -516,7 +565,9 @@ async function render() {
     case "pin": return showPin(arg);
     case "find": return showFind();
     case "rack": return showRack(arg);
-    default: return showHome();
+    default:
+      if (moduleRoutes[name]) return moduleRoutes[name](arg);
+      return showHome();
   }
 }
 
@@ -532,6 +583,35 @@ app.addEventListener("click", async (e) => {
     go("who");
   }
 });
+
+// ---------- modules ----------
+// A module is an ES module file that exports register(floor). With `floor` it can add
+// routes (floor.route("machines", fn)) and a home tile (floor.tile({...})), and use the
+// same helpers as these screens so it looks and behaves the same.
+
+const floor = {
+  t, esc, icon, api, screen, go, say, toast, vibrate, empty, showError, avatar, fmt, state,
+  SignedOut,
+  route(name, fn) { moduleRoutes[name] = fn; },
+  tile({ route, icon: iconName, label, kind = "move", badge = null }) {
+    if (!homeTiles.some((x) => x.route === route)) homeTiles.push({ route, icon: iconName, label, kind, badge });
+  },
+};
+
+async function registerModules(list) {
+  const fresh = list.filter((m) => !state.modules.some((x) => x.script === m.script));
+  if (!fresh.length) return;
+  state.modules.push(...fresh);
+  await loadModuleWords(state.lang || "en");
+  for (const m of fresh) {
+    try {
+      const mod = await import(m.script);
+      await mod.register?.(floor);
+    } catch (err) {
+      console.error("Floor module failed to load", m.key, err);
+    }
+  }
+}
 
 async function boot() {
   const sprite = await fetch(`${ASSETS}/icons.svg`).then((r) => r.text()).catch(() => "");

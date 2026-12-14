@@ -46,6 +46,25 @@ files from Jin BBQ (none yet).
   drafts and marked `_status: draft` until native speakers check them.
 - Installer targets Ubuntu 24.04 on a mini PC (not Windows/WSL2).
 
+## Done: equipment and maintenance module (branch claude/project-thread-0sfglb)
+
+- New app `apps/sme_equipment`: SME Equipment, SME Equipment Task, SME Maintenance
+  Log; office buttons (label, manual, supplier email draft, care jobs); Machines
+  screens in the floor app (grid, detail with Done buttons, report problem, add by
+  two photos); nightly care status and to-dos; `planning.machines_down()` for the
+  production planner.
+- New in sme_core: `ai.py` + `SME AI Settings` (Off / Local model / Claude API),
+  `sme_floor_modules` hook so any app can add floor screens (`floor.route`, `floor.tile`).
+- Decision: own light doctypes, not ERPNext Asset Maintenance (needs fixed-asset
+  accounting; accounts stay in AutoCount). Optional `asset` link.
+- Sandbox and office PC install every app in `apps/`; `./dev/sandbox.sh test` runs all apps.
+- Verified: 26 new tests and the sme_core tests pass in the sandbox; screens checked
+  in a phone-size browser. NOT tested: real phone camera, a real local vision model
+  (Qwen3-VL via Ollama), the Claude API (no key here; calls are mocked in tests),
+  sending the email from a configured email account.
+- Open: native speakers must check the six-language words (`_status: draft`);
+  decide a real default address for the local model; consider a QR sticker per machine.
+
 ## Next
 
 1. Lee reviews the PR and the screenshots.
