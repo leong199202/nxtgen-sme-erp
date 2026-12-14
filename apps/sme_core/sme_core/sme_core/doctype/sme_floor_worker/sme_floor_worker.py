@@ -20,6 +20,4 @@ class SMEFloorWorker(Document):
 			self.locked_until = None
 		roles = set(frappe.get_roles(self.user))
 		if roles & PRIVILEGED_ROLES:
-			frappe.throw(
-				f"{self.user} has a manager role. Managers sign in with their password, not a PIN."
-			)
+			frappe.throw(f"{self.user} has a manager role. Managers sign in with their password, not a PIN.")

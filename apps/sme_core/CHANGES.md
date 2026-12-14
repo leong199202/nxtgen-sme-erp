@@ -1,5 +1,19 @@
 # Changes
 
+## 0.2.0 (December 2026): easier to fix, by any AI
+
+- SME Settings has a new **Help** menu: **Check system health** shows what is
+  fine and what needs attention, with what to do in plain words.
+  **Copy problem report for AI** gives one block of text (versions, checks,
+  failed requests, recent errors; passwords, keys, emails and phone numbers
+  removed) to paste into any AI assistant.
+- A failed request from an outside tool has a **Try again now** button.
+- When the system will not open: `deploy/office-pc/problem-report.sh`.
+- Rules for every AI tool point to one file (`AGENTS.md`); new guides
+  `docs/ARCHITECTURE.md` and `docs/FIXING.md`; `./dev/check.sh` runs every check.
+
+To undo: install the previous version with `update.sh`. No data changes.
+
 ## 0.1.0 (Phase 1, December 2026)
 
 - New **SME Settings** page: company, warehouses, carton size, order rules,

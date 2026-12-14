@@ -34,6 +34,11 @@ class TestInbox(IntegrationTestCase):
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
+		# retry_failed() commits, so clean up what these tests created.
+		frappe.db.delete("Integration Inbox", {"idempotency_key": ("like", "test-%")})
+		frappe.db.delete("Integration Inbox", {"endpoint": "member_app.test"})
+		frappe.db.set_single_value("SME Settings", "inbox_max_attempts", 5)
+		frappe.db.commit()
 
 	def test_ping_handler(self):
 		doc = inbox.receive("core.ping", {"a": 1}, key=f"test-ping-{frappe.generate_hash(length=8)}")
@@ -52,7 +57,9 @@ class TestInbox(IntegrationTestCase):
 		frappe.db.set_single_value("SME Settings", "inbox_max_attempts", 2)
 		todos_before = frappe.db.count("ToDo", {"description": "should be rolled back"})
 		with patch.object(inbox, "get_handler", side_effect=fake_get_handler):
-			doc = inbox.receive("member_app.test", {"fail": True}, key=f"test-fail-{frappe.generate_hash(length=8)}")
+			doc = inbox.receive(
+				"member_app.test", {"fail": True}, key=f"test-fail-{frappe.generate_hash(length=8)}"
+			)
 			doc.reload()
 			self.assertEqual(doc.status, "Failed")
 			self.assertIn("boom", doc.last_error)
@@ -61,6 +68,18 @@ class TestInbox(IntegrationTestCase):
 		self.assertEqual(doc.status, "Gave up")
 		self.assertEqual(doc.attempts, 2)
 		self.assertEqual(frappe.db.count("ToDo", {"description": "should be rolled back"}), todos_before)
+
+	def test_retry_now_after_fix(self):
+		payload = {"fail": True}
+		with patch.object(inbox, "get_handler", side_effect=fake_get_handler):
+			doc = inbox.receive(
+				"member_app.test", payload, key=f"test-retry-{frappe.generate_hash(length=8)}"
+			)
+			self.assertEqual(doc.status, "Failed")
+			# "Fix the cause": the next run of the handler succeeds.
+			doc.db_set("payload", frappe.as_json({"n": 7}))
+			result = inbox.retry_now(doc.name)
+		self.assertEqual(result["status"], "Done")
 
 	def test_unknown_endpoint_saves_nothing(self):
 		count = frappe.db.count("Integration Inbox")
@@ -73,7 +92,9 @@ class TestInbox(IntegrationTestCase):
 		self.assertEqual(frappe.get_roles(creds["user"]).count("SME Delivery Planner Integration"), 1)
 		self.assertNotIn("System Manager", frappe.get_roles(creds["user"]))
 		frappe.set_user(creds["user"])
-		self.assertEqual(v1._check_allowed("delivery_planner.stop_status"), "SME Delivery Planner Integration")
+		self.assertEqual(
+			v1._check_allowed("delivery_planner.stop_status"), "SME Delivery Planner Integration"
+		)
 		self.assertEqual(v1._check_allowed("core.ping"), "SME Delivery Planner Integration")
 		with self.assertRaises(frappe.PermissionError):
 			v1._check_allowed("member_app.order_submit")

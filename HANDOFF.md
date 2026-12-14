@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 14 Dec 2026, end of the Phase 1 build session.
+Last updated: 14 Dec 2026. Phase 1 merged (PR #1); "easy for any AI to fix" in PR #2.
 
 ## Goal
 
@@ -14,7 +14,7 @@ https://claude.ai/artifact/JfZspgbbSeJEF7brnYFnqM). Security framework:
 https://claude.ai/artifact/PNk7SLm7ev14aBF45M8eZy. Planning handoff:
 `/mnt/project-files/erp-plan/HANDOFF.md` (project files).
 
-## Done in Phase 1 (this PR)
+## Done in Phase 1 (PR #1, merged)
 
 - `apps/sme_core`: SME Settings (with Racks and AutoCount buttons), Integration
   Inbox + `/api/v1` (idempotent, savepoint, retries, per-tool roles, keys private
@@ -30,11 +30,23 @@ https://claude.ai/artifact/PNk7SLm7ev14aBF45M8eZy. Planning handoff:
   `docs/security.md`, screenshots in `docs/screenshots/`.
 
 Verified in the cloud build container: the sandbox installs on ERPNext
-v16.63.0; 15 tests pass (`./dev/sandbox.sh test`); `install.sh` ran end to end;
+v16.63.0; tests pass (`./dev/sandbox.sh test`); `install.sh` ran end to end;
 the gateway returned 200 for `ping` with a key, 401 without, 404 for desk,
 login, `/api/resource` and `/floor`; `backup.sh` and `restore.sh` worked.
 Not tested: real phones, a real Ubuntu mini PC, Cloudflare Tunnel, AutoCount
 files from Jin BBQ (none yet).
+
+## Done: easy for any AI to fix (PR #2)
+
+- One rules file `AGENTS.md`; pointer files for Claude, Gemini, Cursor, Copilot,
+  Cline, Windsurf (Codex reads AGENTS.md natively).
+- `docs/ARCHITECTURE.md` (map), `docs/FIXING.md` (symptom, cause, fix).
+- SME Settings > Help: **Check system health**, **Copy problem report for AI**
+  (`sme_core/support.py`, redacts keys, passwords, emails, phones);
+  `bench sme-problem-report`; `deploy/office-pc/problem-report.sh` for when the site is down.
+- Integration Inbox **Try again now** button.
+- `./dev/check.sh`: compile, ruff, JS syntax, JSON, shell syntax, sandbox tests (24 pass).
+- Translation completeness is a test now (`tests/test_floor_i18n.py`).
 
 ## Decisions made in this session
 
