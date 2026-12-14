@@ -29,4 +29,7 @@ if ! dc exec -T backend bash -c "cd /home/frappe/frappe-bench && bench --site $S
   echo "Back on the previous version. Last night's and today's backups are in $BACKUP_DIR."
   exit 1
 fi
+# A module added since the last update gets installed now.
+dc exec -T backend bash -c 'cd /home/frappe/frappe-bench && for a in $(sed -n "/^sme_core$/,\$p" sites/apps.txt | tail -n +2); do \
+  bench --site '"$SITE_NAME"' list-apps | grep -q "^$a" || bench --site '"$SITE_NAME"' install-app "$a"; done' >/dev/null
 echo "Updated."
