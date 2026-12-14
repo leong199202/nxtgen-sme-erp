@@ -1,0 +1,17 @@
+# The office PC image: official ERPNext v16 plus our sme_core app.
+# Built by install.sh / update.sh from the repo root:
+#   docker build -f deploy/office-pc/Containerfile -t nxtgen-erp:local .
+ARG ERPNEXT_IMAGE=frappe/erpnext:v16.63.0
+FROM ${ERPNEXT_IMAGE}
+
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+
+COPY --chown=frappe:root apps/sme_core apps/sme_core
+
+# sme_core has no Python packages of its own, so pip needs no network here.
+RUN ./env/bin/pip install --no-deps --no-build-isolation -e apps/sme_core 2>/dev/null \
+      || echo /home/frappe/frappe-bench/apps/sme_core > "$(./env/bin/python -c 'import site;print(site.getsitepackages()[0])')/sme_core.pth" \
+ && (grep -qx sme_core sites/apps.txt || printf '\nsme_core\n' >> sites/apps.txt) \
+ && sed -i '/^$/d' sites/apps.txt \
+ && ln -sfn /home/frappe/frappe-bench/apps/sme_core/sme_core/public assets/sme_core

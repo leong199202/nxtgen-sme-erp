@@ -1,0 +1,16 @@
+[project]
+name = "sme_core"
+authors = [{ name = "SME ERP contributors" }]
+description = "Core of the SME ERP: settings, integration inbox and API, custom fields, AutoCount master-data import"
+requires-python = ">=3.11"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"

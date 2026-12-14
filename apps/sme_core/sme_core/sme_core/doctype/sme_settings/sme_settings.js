@@ -1,0 +1,55 @@
+// Buttons on the SME Settings page, so an owner never needs the command line.
+
+const METHOD = "sme_core.sme_core.doctype.sme_settings.sme_settings.";
+
+function list(title, rows) {
+	if (!rows || !rows.length) return "";
+	const shown = rows.slice(0, 40).map((r) => `<li>${frappe.utils.escape_html(r)}</li>`).join("");
+	const more = rows.length > 40 ? `<li>... and ${rows.length - 40} more</li>` : "";
+	return `<p><b>${title}: ${rows.length}</b></p><ul>${shown}${more}</ul>`;
+}
+
+function showReport(title, report, dryRun) {
+	let html = dryRun
+		? `<p><b>Nothing has been saved yet.</b> This is what will happen.</p>`
+		: `<p><b>Done.</b></p>`;
+	if (report.created) {
+		html += list(dryRun ? "Will create" : "Created", report.created);
+		html += list("Already there", report.existing);
+	} else {
+		for (const [part, r] of Object.entries(report)) {
+			html += `<h4>${part === "customers" ? "Customers" : "Items"}</h4>`;
+			html += list(dryRun ? "Will add" : "Added", r.create);
+			html += list(dryRun ? "Will update" : "Updated", r.update);
+			html += list("Skipped", r.skipped);
+			html += list("Problems", r.errors);
+		}
+	}
+	frappe.msgprint({ title, message: html, wide: true });
+}
+
+frappe.ui.form.on("SME Settings", {
+	refresh(frm) {
+		frm.add_custom_button("Check rack list", () => run(frm, "create_racks", 1, "Rack check"), "Racks");
+		frm.add_custom_button("Create racks", () => run(frm, "create_racks", 0, "Racks"), "Racks");
+		frm.add_custom_button("Check files", () => run(frm, "import_autocount", 1, "AutoCount check"), "AutoCount");
+		frm.add_custom_button("Import now", () => {
+			frappe.confirm("Bring in the customers and items from the attached AutoCount files now?", () =>
+				run(frm, "import_autocount", 0, "AutoCount import")
+			);
+		}, "AutoCount");
+	},
+});
+
+function run(frm, method, dryRun, title) {
+	const go = () =>
+		frappe.call({
+			method: METHOD + method,
+			args: { dry_run: dryRun },
+			freeze: true,
+			freeze_message: dryRun ? "Checking..." : "Working...",
+			callback: (r) => r.message && showReport(title, r.message, dryRun),
+		});
+	if (frm.is_dirty()) frm.save().then(go);
+	else go();
+}

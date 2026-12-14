@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "display_name",
+  "photo",
+  "column_break_a",
+  "enabled",
+  "language",
+  "pin_section",
+  "pin",
+  "failed_attempts",
+  "locked_until"
+ ],
+ "fields": [
+  {"fieldname": "user", "fieldtype": "Link", "label": "User", "options": "User", "reqd": 1, "unique": 1, "description": "The user this worker signs in as. Give that user the role SME Floor Worker (or SME Supervisor) only."},
+  {"fieldname": "display_name", "fieldtype": "Data", "label": "Name shown under the photo", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "photo", "fieldtype": "Attach Image", "label": "Photo (face, used to sign in)"},
+  {"fieldname": "column_break_a", "fieldtype": "Column Break"},
+  {"default": "1", "fieldname": "enabled", "fieldtype": "Check", "label": "Can sign in", "in_list_view": 1},
+  {"fieldname": "language", "fieldtype": "Link", "label": "Language", "options": "Language", "in_list_view": 1},
+  {"fieldname": "pin_section", "fieldtype": "Section Break", "label": "PIN"},
+  {"fieldname": "pin", "fieldtype": "Password", "label": "4-digit PIN", "length": 8, "description": "Four digits. Saved encrypted; nobody can read it back."},
+  {"default": "0", "fieldname": "failed_attempts", "fieldtype": "Int", "label": "Wrong PINs in a row", "read_only": 1},
+  {"fieldname": "locked_until", "fieldtype": "Datetime", "label": "Locked until", "read_only": 1, "description": "After 5 wrong PINs the worker waits 15 minutes, or a supervisor clears this."}
+ ],
+ "image_field": "photo",
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Core",
+ "name": "SME Floor Worker",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "read": 1, "role": "SME Supervisor", "write": 1}
+ ],
+ "sort_field": "display_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "display_name",
+ "track_changes": 1
+}
