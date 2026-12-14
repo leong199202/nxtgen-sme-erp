@@ -13,7 +13,7 @@ case "${1:-}" in
       && bench set-config -g redis_queue redis://redis:6379 && bench set-config -g redis_socketio redis://redis:6379"
     # sme_core has no Python dependencies of its own, so a .pth path is enough (works offline).
     in_bench "echo /home/frappe/frappe-bench/apps/sme_core > \$(./env/bin/python -c 'import site;print(site.getsitepackages()[0])')/sme_core.pth \
-      && (grep -qx sme_core sites/apps.txt || printf "\\nsme_core\\n" >> sites/apps.txt) && sed -i "/^$/d" sites/apps.txt"
+      && (grep -qx sme_core sites/apps.txt || { echo; echo sme_core; } >> sites/apps.txt) && sed -i '/^\$/d' sites/apps.txt"
     if ! in_bench "test -d sites/$SITE"; then
       in_bench "bench new-site $SITE --db-root-password sandbox-root --admin-password admin \
         --mariadb-user-host-login-scope='%' --install-app erpnext --install-app sme_core"

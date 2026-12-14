@@ -36,6 +36,22 @@ login, `/api/resource` and `/floor`; `backup.sh` and `restore.sh` worked.
 Not tested: real phones, a real Ubuntu mini PC, Cloudflare Tunnel, AutoCount
 files from Jin BBQ (none yet).
 
+## Industry templates (thread "Create industry templates")
+
+- `apps/sme_core/sme_core/industry_templates/*.json` (food_meat, furniture,
+  chemical) + `setup/industry.py` + buttons on SME Settings (Industry menu).
+  Format and how to add an industry: `industry_templates/README.md`.
+- Tests: `tests/test_industry.py` (all files valid, apply twice, remove). All
+  13 sme_core tests pass in the sandbox.
+- `typical_equipment` in each template feeds the equipment/maintenance
+  thread; chosen key is stored in SME Settings `industry_template`.
+- Compliance text was written from public sources (DOSH CLASS/USECHH, DOE
+  scheduled waste, MTIB/MTCC, Food Hygiene Regs 2009): have a Malaysian
+  compliance person check it before selling. Translations are drafts.
+- Not tested: the SME Settings dialogs in a browser (only the Python path).
+- Next: plastics and metal templates, a first-run page that offers the
+  picker, pictures on the quality-check screens in the floor app.
+
 ## Decisions made in this session
 
 - Floor app is plain HTML/CSS/JS with no build step (easier for owners' AI
