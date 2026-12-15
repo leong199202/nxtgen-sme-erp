@@ -56,7 +56,7 @@ def create_roles():
 
 
 def create_uoms():
-	for uom, label in ((PACKET_UOM, "Packet"), (CARTON_UOM, "Carton")):
+	for uom in (PACKET_UOM, CARTON_UOM):
 		if not frappe.db.exists("UOM", uom):
 			frappe.get_doc(
 				{"doctype": "UOM", "uom_name": uom, "must_be_whole_number": 1, "enabled": 1}
@@ -109,21 +109,50 @@ def get_custom_fields() -> dict:
 	return {
 		"Customer": [
 			_f("sme_section", "SME ERP", "Section Break", "customer_name", collapsible=1),
-			_f("sme_autocount_code", "AutoCount debtor code", insert_after="sme_section", unique=1,
-			   in_standard_filter=1, search_index=1),
-			_f("sme_member_phone", "Member phone (login)", insert_after="sme_autocount_code",
-			   options="Phone", search_index=1),
-			_f("sme_source_id", "ID in member app", insert_after="sme_member_phone", read_only=1,
-			   search_index=1),
+			_f(
+				"sme_autocount_code",
+				"AutoCount debtor code",
+				insert_after="sme_section",
+				unique=1,
+				in_standard_filter=1,
+				search_index=1,
+			),
+			_f(
+				"sme_member_phone",
+				"Member phone (login)",
+				insert_after="sme_autocount_code",
+				options="Phone",
+				search_index=1,
+			),
+			_f(
+				"sme_source_id",
+				"ID in member app",
+				insert_after="sme_member_phone",
+				read_only=1,
+				search_index=1,
+			),
 		],
 		"Item": [
 			_f("sme_section", "SME ERP", "Section Break", "stock_uom", collapsible=1),
-			_f("sme_storage", "Storage", "Select", "sme_section", options="Dry\nChilled\nFrozen",
-			   default="Dry", in_standard_filter=1),
-			_f("sme_autocount_code", "AutoCount item code", insert_after="sme_storage", unique=1,
-			   search_index=1),
-			_f("sme_packets_per_carton", "Packets in one carton", "Int", "sme_autocount_code",
-			   non_negative=1),
+			_f(
+				"sme_storage",
+				"Storage",
+				"Select",
+				"sme_section",
+				options="Dry\nChilled\nFrozen",
+				default="Dry",
+				in_standard_filter=1,
+			),
+			_f(
+				"sme_autocount_code",
+				"AutoCount item code",
+				insert_after="sme_storage",
+				unique=1,
+				search_index=1,
+			),
+			_f(
+				"sme_packets_per_carton", "Packets in one carton", "Int", "sme_autocount_code", non_negative=1
+			),
 		],
 		"Address": [
 			_f("sme_lat", "Map latitude", "Float", "pincode", precision="7"),
@@ -150,19 +179,35 @@ def get_custom_fields() -> dict:
 			_f("sme_window_to", "Deliver by", "Time", "sme_window_from"),
 			_f("sme_col_break", "", "Column Break", "sme_window_to"),
 			_f("sme_staff_signature", "Staff signature", "Signature", "sme_col_break", allow_on_submit=1),
-			_f("sme_member_signature", "Customer signature", "Signature", "sme_staff_signature",
-			   allow_on_submit=1),
+			_f(
+				"sme_member_signature",
+				"Customer signature",
+				"Signature",
+				"sme_staff_signature",
+				allow_on_submit=1,
+			),
 			_f("sme_received_by", "Received by", "Data", "sme_member_signature", allow_on_submit=1),
-			_f("sme_signed_pdf", "Signed delivery order (PDF)", "Attach", "sme_received_by",
-			   allow_on_submit=1),
+			_f(
+				"sme_signed_pdf",
+				"Signed delivery order (PDF)",
+				"Attach",
+				"sme_received_by",
+				allow_on_submit=1,
+			),
 		],
 		"Delivery Note Item": [
 			_f("sme_party", "Party", "Data", "item_name", in_list_view=1, columns=1),
 			_f("sme_collected", "Collected", "Check", "sme_party", allow_on_submit=1),
 		],
 		"Warehouse": [
-			_f("sme_rack_code", "Rack code (on the QR label)", "Data", "parent_warehouse",
-			   search_index=1, in_standard_filter=1),
+			_f(
+				"sme_rack_code",
+				"Rack code (on the QR label)",
+				"Data",
+				"parent_warehouse",
+				search_index=1,
+				in_standard_filter=1,
+			),
 			_f("sme_level", "Rack level", "Int", "sme_rack_code"),
 		],
 	}

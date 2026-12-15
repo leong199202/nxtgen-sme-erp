@@ -27,7 +27,9 @@ def get_handler(endpoint: str):
 	return frappe.get_attr(paths[-1] if isinstance(paths, list) else paths)
 
 
-def receive(endpoint: str, payload: dict, key: str | None = None, source: str | None = None) -> "IntegrationInbox":
+def receive(
+	endpoint: str, payload: dict, key: str | None = None, source: str | None = None
+) -> "IntegrationInbox":
 	"""Save a request and process it once. Returns the inbox entry."""
 	get_handler(endpoint)  # refuse unknown endpoints before saving anything
 
@@ -121,3 +123,22 @@ def purge_old_done() -> None:
 	days = frappe.get_cached_doc("SME Settings").inbox_keep_days or 90
 	cutoff = add_days(now_datetime(), -days)
 	frappe.db.delete("Integration Inbox", {"status": "Done", "creation": ("<", cutoff)})
+
+
+@frappe.whitelist()
+def retry_now(name: str) -> dict:
+	"""Button on a failed request: try it again now, after the cause was fixed."""
+	frappe.only_for("System Manager")
+	doc = frappe.get_doc("Integration Inbox", name)
+	if doc.status not in ("Failed", "Gave up"):
+		frappe.throw("Only a failed request can be tried again.")
+	doc.db_set({"status": "Failed", "attempts": 0}, update_modified=False)
+	original = frappe.session.user
+	try:
+		# Run as the tool that sent it, so the same permissions apply.
+		frappe.set_user(doc.received_by or "Administrator")
+		process(doc)
+	finally:
+		frappe.set_user(original)
+	doc.reload()
+	return {"status": doc.status, "last_error": doc.last_error}

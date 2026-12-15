@@ -101,7 +101,9 @@ def create_rack_tree(text: str, company: str, dry_run: bool = False) -> dict:
 	import frappe
 
 	plan = parse_rack_spec(text)
-	root = frappe.db.get_value("Warehouse", {"company": company, "is_group": 1, "parent_warehouse": ("in", ("", None))}, "name")
+	root = frappe.db.get_value(
+		"Warehouse", {"company": company, "is_group": 1, "parent_warehouse": ("in", ("", None))}, "name"
+	)
 	if not root:
 		frappe.throw(f"Company {company} has no root warehouse group.")
 

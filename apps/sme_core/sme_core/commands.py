@@ -1,8 +1,8 @@
 """bench commands added by sme_core.
 
-    bench --site <site> sme-import-autocount --customers debtors.xlsx --items items.xlsx [--dry-run]
-    bench --site <site> sme-create-racks --company "Jin BBQ Meat Sdn Bhd" --file racks.txt [--dry-run]
-    bench --site <site> sme-create-api-user member_app
+bench --site <site> sme-import-autocount --customers debtors.xlsx --items items.xlsx [--dry-run]
+bench --site <site> sme-create-racks --company "Jin BBQ Meat Sdn Bhd" --file racks.txt [--dry-run]
+bench --site <site> sme-create-api-user member_app
 """
 
 import json
@@ -39,8 +39,16 @@ def _print_report(report: dict) -> None:
 
 
 @click.command("sme-import-autocount")
-@click.option("--customers", type=click.Path(exists=True, dir_okay=False), help="AutoCount Debtor Listing (.xlsx or .csv)")
-@click.option("--items", type=click.Path(exists=True, dir_okay=False), help="AutoCount Stock Item Listing (.xlsx or .csv)")
+@click.option(
+	"--customers",
+	type=click.Path(exists=True, dir_okay=False),
+	help="AutoCount Debtor Listing (.xlsx or .csv)",
+)
+@click.option(
+	"--items",
+	type=click.Path(exists=True, dir_okay=False),
+	help="AutoCount Stock Item Listing (.xlsx or .csv)",
+)
 @click.option("--dry-run", is_flag=True, help="Read and report only; write nothing")
 @pass_context
 def import_autocount(context, customers=None, items=None, dry_run=False):
@@ -54,14 +62,23 @@ def import_autocount(context, customers=None, items=None, dry_run=False):
 
 		report = run_import(customers=customers, items=items, dry_run=dry_run)
 		_print_report(report)
-		click.secho("\nDry run: nothing was written." if dry_run else "\nImport saved.", fg="yellow" if dry_run else "green")
+		click.secho(
+			"\nDry run: nothing was written." if dry_run else "\nImport saved.",
+			fg="yellow" if dry_run else "green",
+		)
 	finally:
 		frappe.destroy()
 
 
 @click.command("sme-create-racks")
 @click.option("--company", required=True)
-@click.option("--file", "path", required=True, type=click.Path(exists=True, dir_okay=False), help="Text file, one 'site / room / rack / levels' per line")
+@click.option(
+	"--file",
+	"path",
+	required=True,
+	type=click.Path(exists=True, dir_okay=False),
+	help="Text file, one 'site / room / rack / levels' per line",
+)
 @click.option("--dry-run", is_flag=True)
 @pass_context
 def create_racks(context, company, path, dry_run=False):
@@ -95,10 +112,26 @@ def create_api_user(context, tool, as_json=False):
 		if as_json:
 			click.echo(json.dumps(creds))
 		else:
-			click.secho(f"API user {creds['user']} is ready. Copy this now, it is not shown again:", fg="green")
+			click.secho(
+				f"API user {creds['user']} is ready. Copy this now, it is not shown again:", fg="green"
+			)
 			click.echo(f"  Authorization: token {creds['api_key']}:{creds['api_secret']}")
 	finally:
 		frappe.destroy()
 
 
-commands = [import_autocount, create_racks, create_api_user]
+@click.command("sme-problem-report")
+@pass_context
+def problem_report(context):
+	"""Print the health checks and recent errors, ready to paste into an AI assistant."""
+	frappe = _connect(context)
+	try:
+		frappe.set_user("Administrator")
+		from sme_core.support import build_report
+
+		click.echo(build_report())
+	finally:
+		frappe.destroy()
+
+
+commands = [import_autocount, create_racks, create_api_user, problem_report]

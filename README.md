@@ -24,7 +24,9 @@ and extendable with the owner's own AI agent.
 | `deploy/office-pc/` | Installer, backup, update and restore for the office PC ([guide](deploy/office-pc/README.md)) |
 | `dev/` | Throwaway sandbox for development and tests |
 | `module-template/` | Starting point for new modules |
-| `AGENTS.md` | Rules for AI agents (Claude Code reads it through `CLAUDE.md`) |
+| `AGENTS.md` | Rules for every AI agent (Claude, Codex, Cursor, Copilot, Gemini... all pointed here) |
+| `docs/ARCHITECTURE.md` | Map of the system and where each part lives |
+| `docs/FIXING.md` | How to get a problem report and fix common problems |
 | `DESIGN.md` | Design rules for the screens |
 | `docs/security.md` | What is exposed where, and how it is protected |
 | `HANDOFF.md` | Where the work stands and what comes next |
@@ -39,11 +41,22 @@ Needs Docker.
 bench --site sandbox.localhost execute sme_core.demo.load
 exit
 ./dev/sandbox.sh serve                    # open http://127.0.0.1:8000/floor
-./dev/sandbox.sh test                     # run the tests
+./dev/check.sh                            # every check: lint, syntax, translations, tests
 ```
 
 Demo workers (made up): Aung 4826, Sita 5937, Rahim 6048, Siti 7159.
 Desk login: Administrator / admin (sandbox only).
+
+## When something goes wrong
+
+Open **SME Settings > Help > Copy problem report for AI** and paste it into any AI
+assistant (or run `deploy/office-pc/problem-report.sh` if the system will not open).
+See [docs/FIXING.md](docs/FIXING.md).
+
+## Built on
+
+ERPNext v16 on the Frappe framework, both open source. `sme_core` is a Frappe
+app installed on top; ERPNext's own code is never edited, so upgrades stay clean.
 
 ## Licence
 
