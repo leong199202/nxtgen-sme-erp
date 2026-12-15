@@ -1,0 +1,44 @@
+/* Setup guide at /start. Builds on floor.css (same tokens, same big targets). */
+.step { display: grid; gap: var(--gap); padding-top: 8px; }
+.step__count { color: var(--ink-2); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; }
+.step h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+.step p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; }
+.field input[type="text"] {
+  min-height: var(--tap); padding: 0 16px; font: inherit; color: var(--ink);
+  background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-control);
+}
+.field input[type="text"]:focus-visible { border-color: var(--move); outline-offset: 2px; }
+.logo-pick { display: flex; align-items: center; gap: 12px; }
+.logo-pick img { height: 64px; max-width: 160px; object-fit: contain; border-radius: 8px; background: var(--surface); }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.swatch {
+  min-height: var(--tap); border: 0; border-radius: var(--r-control); cursor: pointer;
+  box-shadow: var(--shadow); transition: transform 120ms var(--ease);
+}
+.swatch:active { transform: scale(0.95); }
+.swatch[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset: 3px; }
+.preview {
+  display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--r-tile);
+  background: var(--surface); box-shadow: var(--shadow); border-top: 8px solid var(--brand);
+}
+.preview img { height: 40px; max-width: 100px; object-fit: contain; }
+.preview b { font-size: 1.2rem; }
+.mods { display: grid; gap: var(--gap); }
+.mod {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; text-align: left;
+  min-height: var(--tap); padding: 14px 16px; border: 0; border-radius: var(--r-tile);
+  background: var(--surface); box-shadow: var(--shadow); cursor: pointer; width: 100%;
+}
+.mod b { font-size: 1.05rem; }
+.mod small { grid-column: 1; color: var(--ink-2); font-size: 0.9rem; }
+.mod__state {
+  grid-row: 1 / span 2; grid-column: 2; min-width: 72px; padding: 8px 12px; text-align: center;
+  border-radius: var(--r-control); font-weight: 700; background: var(--ground); color: var(--ink-2);
+}
+.mod[aria-pressed="true"] .mod__state { background: var(--take-in); color: #fff; }
+.footer--row { display: flex; gap: var(--gap); }
+.footer--row .btn { flex: 1; }
+.done { text-align: center; padding: 32px 0; display: grid; gap: 12px; justify-items: center; }
+.done .icon { font-size: 72px; color: var(--take-in); }

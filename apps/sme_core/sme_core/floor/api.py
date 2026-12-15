@@ -29,6 +29,26 @@ def _require_floor_user() -> None:
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 @rate_limit(limit=120, seconds=60)
+def app_config() -> dict:
+	"""Name, colour and logo for the sign-in screens, and which modules are on.
+
+	Public on purpose (it is shown before sign-in), so it holds nothing private.
+	"""
+	from sme_core import config
+
+	b = config.brand()
+	return {
+		"name": b["name"],
+		"color": b["color"],
+		"ink": b["ink"],
+		"logo": b["logo"],
+		"language": b["language"],
+		"modules": [m["key"] for m in config.modules() if m["enabled"]],
+	}
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=120, seconds=60)
 def workers() -> list[dict]:
 	"""Photos and first names for the sign-in screen."""
 	rows = frappe.get_all(

@@ -4,6 +4,15 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "business_section",
+  "business_name",
+  "logo",
+  "column_break_brand",
+  "brand_color",
+  "setup_done",
+  "modules_section",
+  "modules_help",
+  "modules",
   "company",
   "column_break_main",
   "default_language",
@@ -26,6 +35,56 @@
   "autocount_items_file"
  ],
  "fields": [
+  {
+   "fieldname": "business_section",
+   "fieldtype": "Section Break",
+   "label": "Your business"
+  },
+  {
+   "fieldname": "business_name",
+   "fieldtype": "Data",
+   "label": "Business name",
+   "description": "Shown at the top of the staff screens and under the app icon."
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "column_break_brand",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#14212b",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Main colour",
+   "description": "The bar at the top of the staff screens. Action colours (green, blue, orange, red) never change."
+  },
+  {
+   "default": "0",
+   "fieldname": "setup_done",
+   "fieldtype": "Check",
+   "label": "Setup guide finished",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modules_section",
+   "fieldtype": "Section Break",
+   "label": "What is switched on"
+  },
+  {
+   "fieldname": "modules_help",
+   "fieldtype": "HTML",
+   "options": "<p>Tick the parts of the system your business uses. Switching one off hides its screens and stops its nightly jobs. Nothing is deleted, so you can switch it on again any time.</p>"
+  },
+  {
+   "fieldname": "modules",
+   "fieldtype": "Table",
+   "label": "Modules",
+   "options": "SME Module Switch"
+  },
   {
    "fieldname": "company",
    "fieldtype": "Link",

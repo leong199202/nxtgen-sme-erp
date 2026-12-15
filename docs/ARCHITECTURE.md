@@ -49,6 +49,8 @@ flowchart TB
 | `floor/api.py` | Server side of the floor app (sign in, racks, rack stock) | the floor app shows wrong data |
 | `floor/renderer.py`, `floor/shell.html` | Serves `/floor` with strict security headers | `/floor` does not load |
 | `public/floor/` | The floor app itself: `app.js`, `floor.css`, `i18n/`, `voice/`, `icons.svg`, `sw.js` | changing a screen (read `DESIGN.md`) |
+| `config.py` | Business name, colour, logo, language and which modules are on (`sme_modules` hook) | something should differ per business |
+| `start/` | The owner's setup guide at `/start` (`api.py`, `renderer.py`); screen in `public/start/` | the first-run guide misbehaves |
 | `support.py` | Health checks and the problem report | adding a health check |
 | `commands.py` | `bench sme-*` commands | scripting a task |
 | `demo.py` | Made-up demo data for the sandbox | trying screens |
