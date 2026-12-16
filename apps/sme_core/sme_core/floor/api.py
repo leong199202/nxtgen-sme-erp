@@ -8,8 +8,8 @@ import hmac
 
 import frappe
 from frappe.rate_limiter import rate_limit
-from frappe.utils import add_to_date, cint, flt, get_datetime, now_datetime
 from frappe.sessions import get_csrf_token
+from frappe.utils import add_to_date, cint, flt, get_datetime, now_datetime
 from frappe.utils.password import get_decrypted_password
 
 from sme_core.sme_core.doctype.sme_floor_worker.sme_floor_worker import PRIVILEGED_ROLES
@@ -29,6 +29,26 @@ def _require_floor_user() -> None:
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 @rate_limit(limit=120, seconds=60)
+def app_config() -> dict:
+	"""Name, colour and logo for the sign-in screens, and which modules are on.
+
+	Public on purpose (it is shown before sign-in), so it holds nothing private.
+	"""
+	from sme_core import config
+
+	b = config.brand()
+	return {
+		"name": b["name"],
+		"color": b["color"],
+		"ink": b["ink"],
+		"logo": b["logo"],
+		"language": b["language"],
+		"modules": [m["key"] for m in config.modules() if m["enabled"]],
+	}
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=120, seconds=60)
 def workers() -> list[dict]:
 	"""Photos and first names for the sign-in screen."""
 	rows = frappe.get_all(
@@ -37,10 +57,7 @@ def workers() -> list[dict]:
 		fields=["name", "display_name", "photo", "language"],
 		order_by="display_name asc",
 	)
-	return [
-		{"id": r.name, "name": r.display_name, "photo": r.photo, "language": r.language}
-		for r in rows
-	]
+	return [{"id": r.name, "name": r.display_name, "photo": r.photo, "language": r.language} for r in rows]
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
@@ -90,9 +107,15 @@ def sign_in(worker: str, pin: str) -> dict:
 @frappe.whitelist(methods=["GET"])
 def me() -> dict:
 	_require_floor_user()
-	worker = frappe.db.get_value(
-		"SME Floor Worker", {"user": frappe.session.user}, ["display_name", "photo", "language"], as_dict=True
-	) or {}
+	worker = (
+		frappe.db.get_value(
+			"SME Floor Worker",
+			{"user": frappe.session.user},
+			["display_name", "photo", "language"],
+			as_dict=True,
+		)
+		or {}
+	)
 	roles = set(frappe.get_roles())
 	return {
 		"user": frappe.session.user,
@@ -124,14 +147,18 @@ def racks() -> list[dict]:
 	parent_info = {
 		p.name: p
 		for p in frappe.get_all(
-			"Warehouse", filters={"name": ("in", list(parents) or [""])}, fields=["name", "warehouse_name", "parent_warehouse", "sme_rack_code"]
+			"Warehouse",
+			filters={"name": ("in", list(parents) or [""])},
+			fields=["name", "warehouse_name", "parent_warehouse", "sme_rack_code"],
 		)
 	}
 	room_names = {}
 	for p in parent_info.values():
 		# A rack group's parent is the room; a room-level rack's parent is the room itself.
 		room = p.parent_warehouse if p.warehouse_name.startswith("Rack ") else p.name
-		room_names[p.name] = frappe.db.get_value("Warehouse", room, "warehouse_name") if room else p.warehouse_name
+		room_names[p.name] = (
+			frappe.db.get_value("Warehouse", room, "warehouse_name") if room else p.warehouse_name
+		)
 	return [
 		{
 			"code": r.sme_rack_code,
@@ -152,7 +179,10 @@ def rack_stock(code: str) -> dict:
 	if ":" in code:
 		code = code.split(":", 1)[1]
 	wh = frappe.db.get_value(
-		"Warehouse", {"sme_rack_code": code, "is_group": 0}, ["name", "warehouse_name", "parent_warehouse"], as_dict=True
+		"Warehouse",
+		{"sme_rack_code": code, "is_group": 0},
+		["name", "warehouse_name", "parent_warehouse"],
+		as_dict=True,
 	)
 	if not wh:
 		return {"found": False, "code": code}
@@ -177,7 +207,9 @@ def rack_stock(code: str) -> dict:
 			item = info.get(b.item_code) or frappe._dict()
 			per_carton = cint(item.sme_packets_per_carton)
 			qty = flt(b.actual_qty)
-			cartons, loose = (divmod(int(qty), per_carton) if per_carton and qty > 0 and qty == int(qty) else (None, None))
+			cartons, loose = (
+				divmod(int(qty), per_carton) if per_carton and qty > 0 and qty == int(qty) else (None, None)
+			)
 			items.append(
 				{
 					"item_code": b.item_code,
@@ -190,7 +222,9 @@ def rack_stock(code: str) -> dict:
 					"loose": loose,
 				}
 			)
-	room = frappe.db.get_value("Warehouse", wh.parent_warehouse, "warehouse_name") if wh.parent_warehouse else ""
+	room = (
+		frappe.db.get_value("Warehouse", wh.parent_warehouse, "warehouse_name") if wh.parent_warehouse else ""
+	)
 	if room and room.startswith("Rack "):
 		grand = frappe.db.get_value("Warehouse", wh.parent_warehouse, "parent_warehouse")
 		room = frappe.db.get_value("Warehouse", grand, "warehouse_name") if grand else room

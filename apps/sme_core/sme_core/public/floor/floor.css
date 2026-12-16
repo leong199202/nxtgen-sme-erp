@@ -99,6 +99,7 @@ img { display: block; max-width: 100%; }
   min-height: 72px;
   padding: calc(env(safe-area-inset-top) + 8px) var(--pad) 8px;
   background: var(--ground);
+  border-top: 6px solid var(--brand, var(--ink));
 }
 .topbar h1 {
   flex: 1; margin: 0;
@@ -355,3 +356,8 @@ img { display: block; max-width: 100%; }
 :lang(my) .lang__native, :lang(bn) .lang__native, :lang(ne) .lang__native,
 .lang[lang="my"] .lang__native, .lang[lang="bn"] .lang__native, .lang[lang="ne"] .lang__native { line-height: 1.6; }
 :lang(my) .job__label, :lang(my) .hello__name, :lang(my) .topbar h1 { line-height: 1.6; }
+
+/* The business's own name and logo (SME Settings > Your business). */
+.brand { display: flex; align-items: center; gap: 12px; padding: 4px 0 16px; }
+.brand__logo { height: 44px; max-width: 120px; object-fit: contain; border-radius: 8px; }
+.brand__name { font-size: 1.15rem; font-weight: 700; color: var(--ink-2); text-wrap: balance; }

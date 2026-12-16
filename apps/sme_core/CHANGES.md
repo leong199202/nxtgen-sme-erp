@@ -1,5 +1,38 @@
 # Changes
 
+## 0.3.0 (December 2026): fits any business, not only the first one
+
+- New **setup guide** at `/start` (also **SME Settings > Setup guide**): four
+  questions, one per screen. Business name and logo, main colour, starting
+  language, and which modules are on. Words in English, Malay and Chinese
+  (Malay and Chinese are drafts; Burmese, Nepali and Bengali show English).
+- The staff screens now show your business: name and logo on the home screen,
+  your colour as the top bar, your name under the phone's app icon. Green,
+  blue, orange and red keep their meaning.
+- SME Settings has a new **Your business** section and a **What is switched on**
+  list. Switching a module off hides its screens and stops its nightly jobs.
+  Nothing is deleted.
+- Any module made from `module-template/` appears in that list by itself (the
+  `sme_modules` hook). New guide `docs/EXTENDING.md` for owners and AI helpers.
+- **Check system health** now also reports whether the setup guide was finished.
+
+To undo: install the previous version with `update.sh`. The three new fields
+and the module list stay in the database and do no harm.
+
+## 0.2.0 (December 2026): easier to fix, by any AI
+
+- SME Settings has a new **Help** menu: **Check system health** shows what is
+  fine and what needs attention, with what to do in plain words.
+  **Copy problem report for AI** gives one block of text (versions, checks,
+  failed requests, recent errors; passwords, keys, emails and phone numbers
+  removed) to paste into any AI assistant.
+- A failed request from an outside tool has a **Try again now** button.
+- When the system will not open: `deploy/office-pc/problem-report.sh`.
+- Rules for every AI tool point to one file (`AGENTS.md`); new guides
+  `docs/ARCHITECTURE.md` and `docs/FIXING.md`; `./dev/check.sh` runs every check.
+
+To undo: install the previous version with `update.sh`. No data changes.
+
 ## 0.1.0 (Phase 1, December 2026)
 
 - New **SME Settings** page: company, warehouses, carton size, order rules,

@@ -30,6 +30,12 @@ function showReport(title, report, dryRun) {
 
 frappe.ui.form.on("SME Settings", {
 	refresh(frm) {
+		frm.add_custom_button("Setup guide", () => window.open("/start", "_self"));
+		if (!frm.doc.setup_done) {
+			frm.dashboard.set_headline(
+				'New here? <a href="/start">Open the setup guide</a>: your business name, colour and what to switch on.'
+			);
+		}
 		frm.add_custom_button("Check rack list", () => run(frm, "create_racks", 1, "Rack check"), "Racks");
 		frm.add_custom_button("Create racks", () => run(frm, "create_racks", 0, "Racks"), "Racks");
 		frm.add_custom_button("Check files", () => run(frm, "import_autocount", 1, "AutoCount check"), "AutoCount");
@@ -38,8 +44,66 @@ frappe.ui.form.on("SME Settings", {
 				run(frm, "import_autocount", 0, "AutoCount import")
 			);
 		}, "AutoCount");
+		frm.add_custom_button("Check system health", () => showHealth(), "Help");
+		frm.add_custom_button("Copy problem report for AI", () => copyReport(), "Help");
 	},
 });
+
+const SUPPORT = "sme_core.support.";
+
+function showHealth() {
+	frappe.call({
+		method: SUPPORT + "get_health",
+		freeze: true,
+		freeze_message: "Checking...",
+		callback: ({ message: checks }) => {
+			const rows = checks
+				.map((c) => {
+					const colour = c.ok ? "green" : "red";
+					const word = c.ok ? "OK" : "Needs attention";
+					const fix = c.fix ? `<div class="text-muted">What to do: ${frappe.utils.escape_html(c.fix)}</div>` : "";
+					const detail = c.detail ? ` <span class="text-muted">(${frappe.utils.escape_html(c.detail)})</span>` : "";
+					return `<div style="margin-bottom:10px"><span class="indicator-pill ${colour}">${word}</span>
+						<b>${frappe.utils.escape_html(c.title)}</b>${detail}${fix}</div>`;
+				})
+				.join("");
+			const bad = checks.filter((c) => !c.ok).length;
+			frappe.msgprint({
+				title: bad ? `${bad} thing(s) need attention` : "Everything looks fine",
+				message: rows,
+				wide: true,
+			});
+		},
+	});
+}
+
+function copyReport() {
+	frappe.call({
+		method: SUPPORT + "get_problem_report",
+		freeze: true,
+		freeze_message: "Collecting...",
+		callback: ({ message: text }) => {
+			const d = new frappe.ui.Dialog({
+				title: "Problem report for your AI assistant",
+				size: "extra-large",
+				fields: [
+					{
+						fieldtype: "HTML",
+						options: `<p>1. Press <b>Copy</b>. 2. Open your AI assistant (Claude, ChatGPT, Gemini...).
+							3. Paste, then write what you were doing when it went wrong.
+							Passwords, keys, emails and phone numbers are already removed.</p>`,
+					},
+					{ fieldname: "report", fieldtype: "Code", options: "Markdown", read_only: 1, default: text },
+				],
+				primary_action_label: "Copy",
+				primary_action() {
+					frappe.utils.copy_to_clipboard(text);
+				},
+			});
+			d.show();
+		},
+	});
+}
 
 function run(frm, method, dryRun, title) {
 	const go = () =>

@@ -1,0 +1,7 @@
+---
+description: Rules for working on NxtGen SME ERP
+alwaysApply: true
+---
+Read AGENTS.md at the repository root before changing anything. It is the single
+source of rules for every AI agent. Then read docs/ARCHITECTURE.md for where
+things live and docs/FIXING.md for how to diagnose and fix problems.
