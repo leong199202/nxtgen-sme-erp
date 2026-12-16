@@ -1,5 +1,18 @@
 # Handoff
 
+## Production planner (sme_planning), 14 Dec 2026
+
+New app `apps/sme_planning` (PR from branch claude/project-thread-j5ixhm). Owner screen `/plan`, nightly learning, draft purchase lists. See `apps/sme_planning/README.md` and `CHANGES.md`.
+
+- Built on ERPNext BOM (exploded items), Bin, Item.lead_time_days / min_order_qty, Manufacture Stock Entries and Work Orders. Own doctypes: SME Planned Product (+ child SME Planned Material), SME Planning Settings. Runs with no AI.
+- Learning: factor = (n x observed + 3 x 1.0) / (n + 3), limited; owner can override.
+- Order-by day = (stock + already ordered) runs out, minus supplier days, minus safety days (working days stretched to calendar days by working_days_per_week).
+- Shared plumbing came from the equipment thread (sandbox and Containerfile load every app in `apps/`). I fixed `sme_core/demo.py` (a second demo load crashed on duplicate floor workers).
+- Not done: Burmese/Nepali/Bengali words (show English), voice lines, real phone test, a Work Order/Production Plan button (the screen only plans; owners still create Work Orders in ERPNext), machine downtime from the equipment module (`sme_equipment.planning.machines_down`) to lower daily output, multi-level "make the sub-recipe first" planning, per-supplier lead times (only the Item field is used).
+- Ask Lee: which working days per week and safety days suit Jin BBQ; whether purchase lists should go to a supplier by email later.
+
+Last updated: 14 Dec 2026, end of the Phase 1 build session.
+
 Last updated: 14 Dec 2026. Phase 1 merged (PR #1); "easy for any AI to fix" in PR #2.
 
 ## Done: fits any business (branch claude/project-thread-zdf0pv, 15 Dec 2026)

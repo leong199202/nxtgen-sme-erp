@@ -1,0 +1,12 @@
+{
+  "name": "sme_planning",
+  "title": "Production Planner",
+  "summary": "Shows how many of each product you can make from the stock you have, what material to order, the last day to order it, and how much you really made against plan. It learns your real losses from past production and adjusts the numbers.",
+  "screens": ["/plan"],
+  "doctypes": ["SME Planned Product", "SME Planned Material", "SME Planning Settings"],
+  "roles": ["SME Planner"],
+  "reads": ["Item", "BOM", "BOM Explosion Item", "Bin", "Warehouse", "Work Order", "Stock Entry", "Stock Entry Detail"],
+  "writes": ["SME Planned Product", "SME Planning Settings", "Material Request (draft, only when a person presses the button)", "Item.lead_time_days (only when a person changes it on the screen)", "Notification Log"],
+  "inbox_endpoints": [],
+  "needs_ai": false
+}

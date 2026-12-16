@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "SME Planned Material",
+ "module": "SME Planning",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "material",
+  "material_name",
+  "per_unit",
+  "uom",
+  "usage_factor",
+  "samples",
+  "usage_override"
+ ],
+ "fields": [
+  {
+   "fieldname": "material",
+   "fieldtype": "Link",
+   "label": "Material",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "material_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "material.item_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "per_unit",
+   "fieldtype": "Float",
+   "label": "Recipe amount for one unit",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_factor",
+   "fieldtype": "Float",
+   "label": "Really used vs recipe (learned)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "1",
+   "precision": "3",
+   "description": "1.06 means 6% more than the recipe is really used (trimming, spills, broken product)."
+  },
+  {
+   "fieldname": "samples",
+   "fieldtype": "Int",
+   "label": "Runs learned from",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usage_override",
+   "fieldtype": "Float",
+   "label": "Use this instead",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "3",
+   "description": "Leave 0 to let the planner learn. Type 1.05 to fix it at 5% more than the recipe."
+  }
+ ],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "modified": "2026-12-14 10:00:00.000000",
+ "creation": "2026-12-14 10:00:00.000000",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "permissions": []
+}

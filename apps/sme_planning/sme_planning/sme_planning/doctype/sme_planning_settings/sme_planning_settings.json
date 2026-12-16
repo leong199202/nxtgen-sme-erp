@@ -1,0 +1,150 @@
+{
+ "doctype": "DocType",
+ "name": "SME Planning Settings",
+ "module": "SME Planning",
+ "custom": 0,
+ "engine": "InnoDB",
+ "editable_grid": 1,
+ "field_order": [
+  "company",
+  "working_days_per_week",
+  "column_break_1",
+  "horizon_days",
+  "safety_days",
+  "default_lead_time_days",
+  "stock_section",
+  "material_warehouse",
+  "column_break_2",
+  "purchase_warehouse",
+  "learn_section",
+  "learn_days",
+  "column_break_3",
+  "notify",
+  "last_run"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "working_days_per_week",
+   "fieldtype": "Int",
+   "label": "Working days in a week",
+   "default": "6"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "horizon_days",
+   "fieldtype": "Int",
+   "label": "Plan ahead for (working days)",
+   "default": "10",
+   "description": "The purchase list orders enough to keep making for this many working days after the goods arrive."
+  },
+  {
+   "fieldname": "safety_days",
+   "fieldtype": "Int",
+   "label": "Extra days to be safe",
+   "default": "2",
+   "description": "Order this many working days earlier than needed, in case the supplier is late."
+  },
+  {
+   "fieldname": "default_lead_time_days",
+   "fieldtype": "Int",
+   "label": "Supplier needs (days) when not set on the item",
+   "default": "7"
+  },
+  {
+   "fieldname": "stock_section",
+   "fieldtype": "Section Break",
+   "label": "Where materials are"
+  },
+  {
+   "fieldname": "material_warehouse",
+   "fieldtype": "Link",
+   "label": "Materials are kept in",
+   "options": "Warehouse",
+   "description": "A group, like a whole factory, counts every room and rack in it. Leave empty to count every warehouse of the company."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_warehouse",
+   "fieldtype": "Link",
+   "label": "Deliver purchases to",
+   "options": "Warehouse",
+   "description": "Purchase lists ask for goods to arrive here. Leave empty to use the receiving warehouse from SME Settings."
+  },
+  {
+   "fieldname": "learn_section",
+   "fieldtype": "Section Break",
+   "label": "Learning"
+  },
+  {
+   "fieldname": "learn_days",
+   "fieldtype": "Int",
+   "label": "Learn from the last (days)",
+   "default": "60"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify",
+   "fieldtype": "Check",
+   "label": "Send me a note each morning when something must be ordered",
+   "default": "1"
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "Last nightly run",
+   "read_only": 1
+  }
+ ],
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "modified": "2026-12-14 10:00:00.000000",
+ "creation": "2026-12-14 10:00:00.000000",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "SME Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}
