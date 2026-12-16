@@ -2,6 +2,29 @@
 
 Last updated: 14 Dec 2026. Phase 1 merged (PR #1); "easy for any AI to fix" in PR #2.
 
+## Done: fits any business (branch claude/project-thread-zdf0pv, 15 Dec 2026)
+
+Lee: "build this with the ability to customize as I want this to be widely used."
+Read as: nothing business-specific in code; everything is a setting or a module.
+- `sme_core/config.py`: `brand()`, `modules()`, `is_enabled(key)`, `sync_modules()`.
+  Modules announce themselves with the `sme_modules` hook; the owner's On/Off is
+  the child table `SME Module Switch` on SME Settings. Core is always on.
+- SME Settings: Your business (name, logo, colour), What is switched on, `setup_done`.
+- `/start` setup guide (`sme_core/start/`, `public/start/`, en/ms/zh words).
+- Floor app: `floor.api.app_config` (public), brand bar/name/logo, manifest and
+  page title from settings, `moduleOn(key)` exported from `app.js`.
+- `docs/EXTENDING.md`, AGENTS.md rule "never hard-code a business choice".
+- 9 new tests in `tests/test_config.py`; sandbox: all sme_core tests pass; screens
+  checked at phone size (`docs/screenshots/setup-guide-*.png`).
+- Not done / next: add an `sme_modules` entry to `sme_planning` (PR #5) and
+  `sme_equipment` (PR #4) and call `is_enabled` in their nightly jobs and floor
+  tiles; the industry template picker (PR #3) should be a step in `/start`;
+  Burmese/Nepali/Bengali words for `/start`; logo upload only tested by code
+  review, not a real file. The planner already keeps working days and safety days
+  in SME Planning Settings (not hard-coded), so nothing to unhook there.
+- Heads up: `dev/sandbox.sh up` on this branch fails with `erpnextnsme_coren`
+  (printf bug); PR #4 and #5 contain the fix, so merge one of them first.
+
 ## Goal
 
 An easy-to-use, open-source ERP for Malaysian manufacturing SMEs on ERPNext v16:

@@ -70,6 +70,13 @@ def health_checks() -> list[dict]:
 		"Open SME Settings, pick the Company, save.",
 	)
 
+	add(
+		settings.setup_done,
+		"The setup guide was finished",
+		settings.business_name or "No business name yet",
+		"Open /start in your browser, or press Setup guide on SME Settings.",
+	)
+
 	racks = frappe.db.count("Warehouse", {"sme_rack_code": ("is", "set")})
 	add(
 		racks,

@@ -5,12 +5,15 @@
 /floor/manifest.webmanifest install details (name, icon, colours)
 """
 
+import json
+from html import escape
 from pathlib import Path
 
 import frappe
 from frappe.website.page_renderers.base_renderer import BaseRenderer
 
 import sme_core
+from sme_core import config
 
 HERE = Path(__file__).parent
 PUBLIC = HERE.parent / "public" / "floor"
@@ -21,6 +24,15 @@ FILES = {
 }
 
 
+def brand_manifest(text: str) -> str:
+	"""The install details with this business's name and colour."""
+	b = config.brand()
+	data = json.loads(text)
+	data["name"] = data["short_name"] = b["name"][:30]
+	data["theme_color"] = b["color"]
+	return json.dumps(data)
+
+
 class FloorPage(BaseRenderer):
 	def can_render(self):
 		return self.path == "floor" or self.path in FILES
@@ -28,14 +40,24 @@ class FloorPage(BaseRenderer):
 	def render(self):
 		if self.path in FILES:
 			path, mimetype = FILES[self.path]
-			response = self.build_response(path.read_text(encoding="utf-8"))
+			text = path.read_text(encoding="utf-8")
+			if self.path.endswith("manifest.webmanifest"):
+				text = brand_manifest(text)
+			response = self.build_response(text)
 			response.mimetype = mimetype
 			response.headers["Cache-Control"] = "no-cache"
 			if self.path.endswith("sw.js"):
 				response.headers["Service-Worker-Allowed"] = "/floor"
 			return response
 
-		html = (HERE / "shell.html").read_text(encoding="utf-8").replace("{{version}}", sme_core.__version__)
+		b = config.brand()
+		html = (
+			(HERE / "shell.html")
+			.read_text(encoding="utf-8")
+			.replace("{{version}}", sme_core.__version__)
+			.replace("{{title}}", escape(b["name"]))
+			.replace("{{color}}", b["color"])
+		)
 		response = self.build_response(html)
 		response.headers["Cache-Control"] = "no-cache"
 		response.headers["X-Frame-Options"] = "DENY"

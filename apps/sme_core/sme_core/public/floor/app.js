@@ -279,7 +279,7 @@ function showPin(workerId) {
 function showHome() {
   const me = state.me;
   screen(
-    `<div class="hello">
+    `${brandBlock()}<div class="hello">
       ${avatar(me.photo, me.name)}
       <div><div class="lang__latin">${esc(t("hello"))}</div><div class="hello__name">${esc(me.name)}</div></div>
     </div>
@@ -491,6 +491,31 @@ function go(route) {
   else location.hash = `#/${route}`;
 }
 
+// Name, colour and logo of this business, and which modules are switched on.
+// If the call fails the app still works with plain defaults.
+async function loadBrand() {
+  try {
+    const c = await api("app_config", {}, { retries: 1 });
+    state.brand = c;
+    document.documentElement.style.setProperty("--brand", c.color);
+    document.title = c.name;
+  } catch {
+    state.brand = null;
+  }
+}
+
+// Screens from other modules call this so a switched-off module shows no tile.
+export function moduleOn(key) {
+  return !state.brand || !state.brand.modules || state.brand.modules.includes(key);
+}
+
+function brandBlock() {
+  const b = state.brand;
+  if (!b) return "";
+  const logo = b.logo ? `<img class="brand__logo" src="${esc(b.logo)}" alt="">` : "";
+  return `<div class="brand">${logo}<span class="brand__name">${esc(b.name)}</span></div>`;
+}
+
 async function loadMe() {
   try {
     const me = await api("me", {}, { retries: 0 });
@@ -537,7 +562,7 @@ async function boot() {
   const sprite = await fetch(`${ASSETS}/icons.svg`).then((r) => r.text()).catch(() => "");
   document.getElementById("icons").innerHTML = sprite;
   await loadLanguage(state.lang || "en");
-  await loadMe();
+  await Promise.all([loadMe(), loadBrand()]);
   window.addEventListener("hashchange", render);
   render();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/floor/sw.js", { scope: "/floor" }).catch(() => {});

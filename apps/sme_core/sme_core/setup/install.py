@@ -39,6 +39,9 @@ def setup():
 	create_uoms()
 	create_languages()
 	create_custom_fields(get_custom_fields(), ignore_validate=True, update=True)
+	from sme_core.config import sync_modules
+
+	sync_modules()
 	frappe.db.commit()
 
 

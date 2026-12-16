@@ -30,6 +30,12 @@ function showReport(title, report, dryRun) {
 
 frappe.ui.form.on("SME Settings", {
 	refresh(frm) {
+		frm.add_custom_button("Setup guide", () => window.open("/start", "_self"));
+		if (!frm.doc.setup_done) {
+			frm.dashboard.set_headline(
+				'New here? <a href="/start">Open the setup guide</a>: your business name, colour and what to switch on.'
+			);
+		}
 		frm.add_custom_button("Check rack list", () => run(frm, "create_racks", 1, "Rack check"), "Racks");
 		frm.add_custom_button("Create racks", () => run(frm, "create_racks", 0, "Racks"), "Racks");
 		frm.add_custom_button("Check files", () => run(frm, "import_autocount", 1, "AutoCount check"), "AutoCount");
