@@ -16,6 +16,7 @@ from frappe import _
 from frappe.utils import cint, get_fullname, now_datetime, today
 
 from sme_core import ai
+from sme_core.config import is_enabled
 from sme_equipment import starters
 
 MAX_MANUAL_MB = 50
@@ -475,6 +476,8 @@ def add_tasks(name: str, tasks: str | list) -> dict:
 
 def daily() -> None:
 	"""Refresh every machine's care status and give overdue jobs a to-do."""
+	if not is_enabled("equipment"):
+		return
 	for name in frappe.get_all("SME Equipment", filters={"status": ("!=", "Retired")}, pluck="name"):
 		doc = frappe.get_doc("SME Equipment", name)
 		before = (doc.care_status, str(doc.next_due or ""))

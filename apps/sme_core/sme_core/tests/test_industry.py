@@ -20,7 +20,13 @@ COMPANY = "Industry Test Sdn Bhd"
 def _company():
 	if not frappe.db.exists("Company", COMPANY):
 		frappe.get_doc(
-			{"doctype": "Company", "company_name": COMPANY, "abbr": "ITS", "default_currency": "MYR", "country": "Malaysia"}
+			{
+				"doctype": "Company",
+				"company_name": COMPANY,
+				"abbr": "ITS",
+				"default_currency": "MYR",
+				"country": "Malaysia",
+			}
 		).insert()
 	return COMPANY
 
@@ -37,7 +43,9 @@ class TestTemplateFiles(IntegrationTestCase):
 			self.assertTrue(data["typical_equipment"], t["key"])
 			for lang in ("ms", "zh", "my", "ne", "bn"):
 				words = {w["name"] for w in data["workstations"]} | {o["name"] for o in data["operations"]}
-				self.assertEqual(set(data["translations"][lang]), words, f"{t['key']} {lang} is missing words")
+				self.assertEqual(
+					set(data["translations"][lang]), words, f"{t['key']} {lang} is missing words"
+				)
 
 	def test_bad_templates_are_refused(self):
 		good = load_template("furniture")
@@ -81,14 +89,22 @@ class TestApplyTemplate(IntegrationTestCase):
 			self.assertEqual(bom.docstatus, 0, f"{key}: BOM must stay a draft")
 			self.assertEqual(len(bom.operations), len(data["boms"][0]["operations"]))
 			self.assertTrue(bom.routing)
-			self.assertTrue(frappe.db.exists("Note", {"title": f"{data['title']}: rules to follow in Malaysia"}))
+			self.assertTrue(
+				frappe.db.exists("Note", {"title": f"{data['title']}: rules to follow in Malaysia"})
+			)
 			self.assertEqual(
-				frappe.db.get_value("Translation", {"language": "ms", "source_text": data["operations"][0]["name"], "context": "Operation"}, "translated_text"),
+				frappe.db.get_value(
+					"Translation",
+					{"language": "ms", "source_text": data["operations"][0]["name"], "context": "Operation"},
+					"translated_text",
+				),
 				data["translations"]["ms"][data["operations"][0]["name"]],
 			)
 			for i in data["items"]:
 				if i.get("lead_time_days"):
-					self.assertEqual(frappe.db.get_value("Item", i["code"], "lead_time_days"), i["lead_time_days"])
+					self.assertEqual(
+						frappe.db.get_value("Item", i["code"], "lead_time_days"), i["lead_time_days"]
+					)
 
 			again = apply_template(key, company, dry_run=False)
 			self.assertEqual(again["created"], [], f"{key}: second run must add nothing")

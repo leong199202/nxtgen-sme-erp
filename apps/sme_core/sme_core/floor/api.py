@@ -12,6 +12,7 @@ from frappe.sessions import get_csrf_token
 from frappe.utils import add_to_date, cint, flt, get_datetime, now_datetime
 from frappe.utils.password import get_decrypted_password
 
+from sme_core.config import is_enabled
 from sme_core.sme_core.doctype.sme_floor_worker.sme_floor_worker import PRIVILEGED_ROLES
 
 MAX_WRONG_PINS = 5
@@ -140,6 +141,9 @@ def floor_modules(roles: set[str]) -> list[dict]:
 			continue
 		allowed = set(m.get("roles") or [])
 		if allowed and not (allowed & roles) and "System Manager" not in roles:
+			continue
+		# A floor screen belongs to a module the owner can switch off ("module" defaults to "key").
+		if not is_enabled(m.get("module") or m.get("key") or ""):
 			continue
 		out.append({"key": m.get("key"), "script": m["script"], "i18n": m.get("i18n")})
 	return out

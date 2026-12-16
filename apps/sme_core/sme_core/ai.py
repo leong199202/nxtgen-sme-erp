@@ -125,9 +125,14 @@ def _ask_local(s, prompt, system, images, max_tokens) -> str:
 	content = [{"type": "text", "text": prompt}]
 	for data, mime in images:
 		content.append(
-			{"type": "image_url", "image_url": {"url": f"data:{mime};base64,{base64.b64encode(data).decode()}"}}
+			{
+				"type": "image_url",
+				"image_url": {"url": f"data:{mime};base64,{base64.b64encode(data).decode()}"},
+			}
 		)
-	messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": content}]
+	messages = ([{"role": "system", "content": system}] if system else []) + [
+		{"role": "user", "content": content}
+	]
 	r = requests.post(
 		f"{url}/chat/completions",
 		json={"model": s.local_model, "messages": messages, "max_tokens": max_tokens, "stream": False},
@@ -143,10 +148,22 @@ def _ask_claude(s, prompt, system, images, pdf, web, max_tokens) -> str:
 		raise AINotAvailable("No Claude API key set")
 	content = []
 	for data, mime in images:
-		content.append({"type": "image", "source": {"type": "base64", "media_type": mime, "data": base64.b64encode(data).decode()}})
+		content.append(
+			{
+				"type": "image",
+				"source": {"type": "base64", "media_type": mime, "data": base64.b64encode(data).decode()},
+			}
+		)
 	if pdf:
 		content.append(
-			{"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": base64.b64encode(pdf).decode()}}
+			{
+				"type": "document",
+				"source": {
+					"type": "base64",
+					"media_type": "application/pdf",
+					"data": base64.b64encode(pdf).decode(),
+				},
+			}
 		)
 	content.append({"type": "text", "text": prompt})
 	body = {

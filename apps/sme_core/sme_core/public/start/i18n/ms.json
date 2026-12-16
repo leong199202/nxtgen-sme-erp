@@ -23,5 +23,12 @@
   "done_help": "Pekerja boleh buka /floor di telefon. Semua ini boleh diubah di SME Settings.",
   "open_settings": "Buka SME Settings",
   "need_name": "Sila taip nama perniagaan anda.",
-  "failed": "Tidak dapat menyimpan. Sila cuba lagi."
+  "failed": "Tidak dapat menyimpan. Sila cuba lagi.",
+  "industry_title": "Perniagaan jenis apa?",
+  "industry_help": "Kami tambah mesin, langkah dan semakan biasa untuk industri anda. Anda boleh buangnya kemudian di SME Settings.",
+  "industry_skip": "Tidak pasti? Langkau. Tekan sekali lagi untuk batalkan pilihan.",
+  "industry_already": "Satu industri sudah disediakan. Anda boleh tukar di SME Settings.",
+  "industry_no_company": "Syarikat anda belum dibuat. Siapkan wizard ERPNext dahulu, kemudian tambah dari SME Settings > Industry.",
+  "pick": "Pilih",
+  "picked": "Dipilih"
 }

@@ -5,11 +5,14 @@ from __future__ import annotations
 import frappe
 from frappe.utils import now_datetime
 
+from sme_core.config import is_enabled
 from sme_planning.learn import learn_all, settings, sync_products
 from sme_planning.outlook import build
 
 
 def nightly() -> None:
+	if not is_enabled("planning"):
+		return
 	sync_products()
 	learn_all()
 	s = frappe.get_doc("SME Planning Settings")

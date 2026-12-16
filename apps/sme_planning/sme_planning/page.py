@@ -5,6 +5,8 @@ from pathlib import Path
 import frappe
 from frappe.website.page_renderers.base_renderer import BaseRenderer
 
+from sme_core.config import is_enabled
+
 import sme_planning
 
 HERE = Path(__file__).parent
@@ -12,7 +14,7 @@ HERE = Path(__file__).parent
 
 class PlanPage(BaseRenderer):
 	def can_render(self):
-		return self.path == "plan"
+		return self.path == "plan" and is_enabled("planning")
 
 	def render(self):
 		if frappe.session.user == "Guest":

@@ -24,7 +24,15 @@ from pathlib import Path
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "industry_templates"
 LANGS = ("ms", "zh", "my", "ne", "bn")
-HAZARDS = ("Flammable", "Corrosive", "Toxic", "Oxidiser", "Irritant", "Compressed gas", "Environmental hazard")
+HAZARDS = (
+	"Flammable",
+	"Corrosive",
+	"Toxic",
+	"Oxidiser",
+	"Irritant",
+	"Compressed gas",
+	"Environmental hazard",
+)
 STORAGE = ("Dry", "Chilled", "Frozen")
 ERPNEXT_WAREHOUSES = {"stores", "work in progress", "finished goods", "goods in transit"}
 REQUIRED = ("key", "title", "summary", "item_groups", "workstations", "operations", "items", "compliance")
@@ -72,7 +80,9 @@ def validate_template(t: dict) -> None:
 	ops = {o["name"] for o in t["operations"]}
 	for o in t["operations"]:
 		if o["workstation"] not in stations:
-			raise TemplateError(f"Operation {o['name']}: workstation {o['workstation']} is not in the template")
+			raise TemplateError(
+				f"Operation {o['name']}: workstation {o['workstation']} is not in the template"
+			)
 
 	checks = {q["name"] for q in t.get("quality_checks", [])}
 	for q in t.get("quality_checks", []):
@@ -81,7 +91,9 @@ def validate_template(t: dict) -> None:
 		for r in q["readings"]:
 			numeric = "min" in r or "max" in r
 			if numeric == ("value" in r):
-				raise TemplateError(f"Quality check {q['name']}, {r['parameter']}: give min/max or value, not both")
+				raise TemplateError(
+					f"Quality check {q['name']}, {r['parameter']}: give min/max or value, not both"
+				)
 
 	codes = set()
 	clash = groups & {i["name"] for i in t["items"]}
@@ -126,7 +138,9 @@ def validate_template(t: dict) -> None:
 		for line in plan.lines:
 			for label in (line.site, line.room):
 				if label.lower() in ERPNEXT_WAREHOUSES:
-					raise TemplateError(f"Racks line {line.line_no}: '{label}' is taken by ERPNext, use another name")
+					raise TemplateError(
+						f"Racks line {line.line_no}: '{label}' is taken by ERPNext, use another name"
+					)
 
 	for e in t.get("typical_equipment", []):
 		if not e.get("name") or not e.get("tasks"):
@@ -143,7 +157,9 @@ def validate_template(t: dict) -> None:
 			raise TemplateError(f"Translations: unknown language {lang}")
 		unknown = set(table) - words
 		if unknown:
-			raise TemplateError(f"Translations ({lang}) for words not in the template: {', '.join(sorted(unknown))}")
+			raise TemplateError(
+				f"Translations ({lang}) for words not in the template: {', '.join(sorted(unknown))}"
+			)
 
 
 # ---------------------------------------------------------------- writing
@@ -188,7 +204,11 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 	run = _Run(dry_run)
 
 	for u in t.get("uoms", []):
-		run.make("UOM", u["name"], {"uom_name": u["name"], "must_be_whole_number": int(u.get("whole", 0)), "enabled": 1})
+		run.make(
+			"UOM",
+			u["name"],
+			{"uom_name": u["name"], "must_be_whole_number": int(u.get("whole", 0)), "enabled": 1},
+		)
 
 	# Parents first: the template lists them in order, but be safe.
 	pending = list(t["item_groups"])
@@ -199,7 +219,11 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 			if parent != "All Item Groups" and not (frappe.db.exists("Item Group", parent) or dry_run):
 				continue
 			is_group = any(x.get("parent") == g["name"] for x in t["item_groups"])
-			run.make("Item Group", g["name"], {"item_group_name": g["name"], "parent_item_group": parent, "is_group": int(is_group)})
+			run.make(
+				"Item Group",
+				g["name"],
+				{"item_group_name": g["name"], "parent_item_group": parent, "is_group": int(is_group)},
+			)
 			pending.remove(g)
 			progressed = True
 		if not progressed:
@@ -218,7 +242,11 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 		)
 
 	for o in t["operations"]:
-		run.make("Operation", o["name"], {"name": o["name"], "workstation": o["workstation"], "description": o.get("description", "")})
+		run.make(
+			"Operation",
+			o["name"],
+			{"name": o["name"], "workstation": o["workstation"], "description": o.get("description", "")},
+		)
 
 	for q in t.get("quality_checks", []):
 		for r in q["readings"]:
@@ -247,7 +275,9 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 	if any(i.get("batches") for i in t["items"]):
 		switches.append(("Stock Settings", "enable_serial_and_batch_no_for_item", "turn on batch numbers"))
 	if any(b.get("operations") for b in t.get("boms", [])):
-		switches.append(("Manufacturing Settings", "enable_operations_and_job_cards", "turn on work steps and job cards"))
+		switches.append(
+			("Manufacturing Settings", "enable_operations_and_job_cards", "turn on work steps and job cards")
+		)
 	for doctype, field, words in switches:
 		if frappe.get_meta(doctype).has_field(field) and not frappe.db.get_single_value(doctype, field):
 			run.created.append(f"{doctype}: {words}")
@@ -280,19 +310,28 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 			doc["sme_packets_per_carton"] = int(i["per_carton"])
 			doc["uoms"] = [{"uom": "CTN", "conversion_factor": int(i["per_carton"])}]
 		if i.get("qc_on_receive"):
-			doc.update({"inspection_required_before_purchase": 1, "quality_inspection_template": i["qc_on_receive"]})
+			doc.update(
+				{"inspection_required_before_purchase": 1, "quality_inspection_template": i["qc_on_receive"]}
+			)
 		if i.get("qc_on_delivery"):
-			doc.update({"inspection_required_before_delivery": 1, "quality_inspection_template": i["qc_on_delivery"]})
+			doc.update(
+				{"inspection_required_before_delivery": 1, "quality_inspection_template": i["qc_on_delivery"]}
+			)
 		run.make("Item", i["code"], doc, label=f"Item: {i['code']} {i['name']}")
 
 	rates = {i["code"]: float(i.get("rate", 0)) for i in t["items"]}
 	uoms = {i["code"]: i["uom"] for i in t["items"]}
 	stations = {o["name"]: o["workstation"] for o in t["operations"]}
 	for b in t.get("boms", []):
-		ops = [{"operation": op, "workstation": stations[op], "time_in_mins": mins} for op, mins in b.get("operations", [])]
+		ops = [
+			{"operation": op, "workstation": stations[op], "time_in_mins": mins}
+			for op, mins in b.get("operations", [])
+		]
 		routing = None
 		if ops:
-			routing = run.make("Routing", f"{b['item']} steps", {"routing_name": f"{b['item']} steps", "operations": ops})
+			routing = run.make(
+				"Routing", f"{b['item']} steps", {"routing_name": f"{b['item']} steps", "operations": ops}
+			)
 		# One template BOM per item and company; an owner's own BOMs are left alone.
 		run.make(
 			"BOM",
@@ -305,7 +344,9 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 				"with_operations": int(bool(ops)),
 				"routing": routing if not dry_run else None,
 				"operations": ops,
-				"items": [{"item_code": c, "qty": q, "uom": uoms[c], "rate": rates[c]} for c, q in b["items"]],
+				"items": [
+					{"item_code": c, "qty": q, "uom": uoms[c], "rate": rates[c]} for c, q in b["items"]
+				],
 				"description": b.get("note", ""),
 			},
 			exists_filters={"item": b["item"], "company": company, "docstatus": ("<", 2)},
@@ -325,7 +366,13 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 				run.log += [["Warehouse", n] for n in report["created"]]
 
 	note_title = f"{t['title']}: rules to follow in Malaysia"
-	run.make("Note", note_title, {"title": note_title, "public": 1, "content": compliance_html(t)}, exists_filters={"title": note_title}, label=f"Note: {note_title}")
+	run.make(
+		"Note",
+		note_title,
+		{"title": note_title, "public": 1, "content": compliance_html(t)},
+		exists_filters={"title": note_title},
+		label=f"Note: {note_title}",
+	)
 
 	# A context keeps these from changing the same word elsewhere in ERPNext
 	# ("Filter" the operation is not the "Filter" button). Screens ask for them
@@ -340,13 +387,25 @@ def apply_template(key: str, company: str, dry_run: bool = True) -> dict:
 			run.make(
 				"Translation",
 				f"{lang}: {source}",
-				{"language": lang, "source_text": source, "context": ctx, "translated_text": text,
-				 "contribution_status": "Pending"},
+				{
+					"language": lang,
+					"source_text": source,
+					"context": ctx,
+					"translated_text": text,
+					"contribution_status": "Pending",
+				},
 				exists_filters={"language": lang, "source_text": source, "context": ctx},
 				label=f"Translation ({lang}): {source}",
 			)
 
-	return {"template": t["title"], "dry_run": dry_run, "created": run.created, "existing": run.existing, "skipped": run.skipped, "log": run.log}
+	return {
+		"template": t["title"],
+		"dry_run": dry_run,
+		"created": run.created,
+		"existing": run.existing,
+		"skipped": run.skipped,
+		"log": run.log,
+	}
 
 
 def compliance_html(t: dict) -> str:
@@ -368,7 +427,8 @@ def compliance_html(t: dict) -> str:
 		parts.append("<p><b>Machines that usually need regular checks</b></p><ul>")
 		for e in t["typical_equipment"]:
 			checks = "; ".join(
-				f"{c['task']} (every {c['every_days']} days{', required by law' if c.get('legal') else ''})" for c in e["tasks"]
+				f"{c['task']} (every {c['every_days']} days{', required by law' if c.get('legal') else ''})"
+				for c in e["tasks"]
 			)
 			parts.append(f"<li><b>{escape(e['name'])}</b>: {escape(checks)}</li>")
 		parts.append("</ul>")
@@ -376,8 +436,20 @@ def compliance_html(t: dict) -> str:
 
 
 # Delete newest first, so a BOM goes before its items and an item before its group.
-UNDO_ORDER = ["Translation", "Note", "BOM", "Routing", "Item", "Quality Inspection Template",
-			  "Quality Inspection Parameter", "Operation", "Workstation", "Warehouse", "Item Group", "UOM"]
+UNDO_ORDER = [
+	"Translation",
+	"Note",
+	"BOM",
+	"Routing",
+	"Item",
+	"Quality Inspection Template",
+	"Quality Inspection Parameter",
+	"Operation",
+	"Workstation",
+	"Warehouse",
+	"Item Group",
+	"UOM",
+]
 
 
 def remove_template(log: list[list[str]]) -> dict:
