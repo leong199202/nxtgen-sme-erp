@@ -22,7 +22,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 CUSTOMER_ALIASES = {
-	"code": ["debtor code", "acc no", "acc no.", "account no", "account no.", "accno", "debtor account", "code"],
+	"code": [
+		"debtor code",
+		"acc no",
+		"acc no.",
+		"account no",
+		"account no.",
+		"accno",
+		"debtor account",
+		"code",
+	],
 	"name": ["company name", "debtor name", "name", "customer name"],
 	"phone": ["phone", "phone1", "phone 1", "mobile", "mobile no", "contact no", "tel"],
 	"email": ["email", "email address", "e-mail"],
@@ -107,7 +116,9 @@ def find_header_row(rows: list[list], aliases: dict[str, list[str]], limit: int 
 	for i, row in enumerate(rows[:limit]):
 		if "code" in map_columns([str(c or "") for c in row], aliases):
 			return i
-	raise ValueError("Could not find a header row with a code column (for example 'Debtor Code' or 'Item Code').")
+	raise ValueError(
+		"Could not find a header row with a code column (for example 'Debtor Code' or 'Item Code')."
+	)
 
 
 def _cell(row: list, idx: int | None):
@@ -230,7 +241,9 @@ def parse_items(rows: list[list], default_per_carton: int = 20) -> Parsed:
 				"name": str(name)[:140],
 				"group": str(group) if group else None,
 				"uom": uom,
-				"per_carton": int(per_carton) if per_carton and per_carton > 1 else (default_per_carton if uom == "PKT" else None),
+				"per_carton": int(per_carton)
+				if per_carton and per_carton > 1
+				else (default_per_carton if uom == "PKT" else None),
 				"price": _number(_cell(row, cols.get("price"))),
 				"storage": storage_from_text(_cell(row, cols.get("storage")), group, name) or "Dry",
 				"barcode": _cell(row, cols.get("barcode")),
@@ -333,8 +346,16 @@ def _ensure_tree_node(doctype: str, value, parent_root: str) -> str | None:
 	value = str(value).strip()
 	if frappe.db.exists(doctype, value):
 		return value
-	field = {"Customer Group": "customer_group_name", "Territory": "territory_name", "Item Group": "item_group_name"}[doctype]
-	parent_field = {"Customer Group": "parent_customer_group", "Territory": "parent_territory", "Item Group": "parent_item_group"}[doctype]
+	field = {
+		"Customer Group": "customer_group_name",
+		"Territory": "territory_name",
+		"Item Group": "item_group_name",
+	}[doctype]
+	parent_field = {
+		"Customer Group": "parent_customer_group",
+		"Territory": "parent_territory",
+		"Item Group": "parent_item_group",
+	}[doctype]
 	frappe.get_doc({"doctype": doctype, field: value, parent_field: parent_root, "is_group": 0}).insert()
 	return value
 
@@ -344,9 +365,9 @@ def import_items(parsed: Parsed, dry_run: bool = True) -> dict:
 
 	report = {"create": [], "update": [], "skipped": list(parsed.skipped), "errors": []}
 	for rec in parsed.records:
-		existing = frappe.db.get_value("Item", {"sme_autocount_code": rec["code"]}, "name") or frappe.db.exists(
-			"Item", rec["code"]
-		)
+		existing = frappe.db.get_value(
+			"Item", {"sme_autocount_code": rec["code"]}, "name"
+		) or frappe.db.exists("Item", rec["code"])
 		action = "update" if existing else "create"
 		report[action].append(f"{rec['code']} {rec['name']}")
 		if dry_run:
@@ -355,7 +376,9 @@ def import_items(parsed: Parsed, dry_run: bool = True) -> dict:
 		try:
 			if not frappe.db.exists("UOM", rec["uom"]):
 				frappe.get_doc({"doctype": "UOM", "uom_name": rec["uom"], "must_be_whole_number": 1}).insert()
-			group = _ensure_tree_node("Item Group", rec["group"], "All Item Groups") or _leaf("Item Group", None)
+			group = _ensure_tree_node("Item Group", rec["group"], "All Item Groups") or _leaf(
+				"Item Group", None
+			)
 			if existing:
 				doc = frappe.get_doc("Item", existing)
 				doc.item_name = rec["name"]
@@ -391,7 +414,13 @@ def _set_price(item_code: str, rate: float, uom: str) -> None:
 	if not frappe.db.exists("Price List", price_list):
 		return
 	frappe.get_doc(
-		{"doctype": "Item Price", "item_code": item_code, "price_list": price_list, "price_list_rate": rate, "uom": uom}
+		{
+			"doctype": "Item Price",
+			"item_code": item_code,
+			"price_list": price_list,
+			"price_list_rate": rate,
+			"uom": uom,
+		}
 	).insert()
 
 

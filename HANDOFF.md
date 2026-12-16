@@ -1,6 +1,29 @@
 # Handoff
 
-Last updated: 14 Dec 2026, end of the Phase 1 build session.
+Last updated: 14 Dec 2026. Phase 1 merged (PR #1); "easy for any AI to fix" in PR #2.
+
+## Done: fits any business (branch claude/project-thread-zdf0pv, 15 Dec 2026)
+
+Lee: "build this with the ability to customize as I want this to be widely used."
+Read as: nothing business-specific in code; everything is a setting or a module.
+- `sme_core/config.py`: `brand()`, `modules()`, `is_enabled(key)`, `sync_modules()`.
+  Modules announce themselves with the `sme_modules` hook; the owner's On/Off is
+  the child table `SME Module Switch` on SME Settings. Core is always on.
+- SME Settings: Your business (name, logo, colour), What is switched on, `setup_done`.
+- `/start` setup guide (`sme_core/start/`, `public/start/`, en/ms/zh words).
+- Floor app: `floor.api.app_config` (public), brand bar/name/logo, manifest and
+  page title from settings, `moduleOn(key)` exported from `app.js`.
+- `docs/EXTENDING.md`, AGENTS.md rule "never hard-code a business choice".
+- 9 new tests in `tests/test_config.py`; sandbox: all sme_core tests pass; screens
+  checked at phone size (`docs/screenshots/setup-guide-*.png`).
+- Not done / next: add an `sme_modules` entry to `sme_planning` (PR #5) and
+  `sme_equipment` (PR #4) and call `is_enabled` in their nightly jobs and floor
+  tiles; the industry template picker (PR #3) should be a step in `/start`;
+  Burmese/Nepali/Bengali words for `/start`; logo upload only tested by code
+  review, not a real file. The planner already keeps working days and safety days
+  in SME Planning Settings (not hard-coded), so nothing to unhook there.
+- Heads up: `dev/sandbox.sh up` on this branch fails with `erpnextnsme_coren`
+  (printf bug); PR #4 and #5 contain the fix, so merge one of them first.
 
 ## Goal
 
@@ -14,7 +37,7 @@ https://claude.ai/artifact/JfZspgbbSeJEF7brnYFnqM). Security framework:
 https://claude.ai/artifact/PNk7SLm7ev14aBF45M8eZy. Planning handoff:
 `/mnt/project-files/erp-plan/HANDOFF.md` (project files).
 
-## Done in Phase 1 (this PR)
+## Done in Phase 1 (PR #1, merged)
 
 - `apps/sme_core`: SME Settings (with Racks and AutoCount buttons), Integration
   Inbox + `/api/v1` (idempotent, savepoint, retries, per-tool roles, keys private
@@ -30,11 +53,23 @@ https://claude.ai/artifact/PNk7SLm7ev14aBF45M8eZy. Planning handoff:
   `docs/security.md`, screenshots in `docs/screenshots/`.
 
 Verified in the cloud build container: the sandbox installs on ERPNext
-v16.63.0; 15 tests pass (`./dev/sandbox.sh test`); `install.sh` ran end to end;
+v16.63.0; tests pass (`./dev/sandbox.sh test`); `install.sh` ran end to end;
 the gateway returned 200 for `ping` with a key, 401 without, 404 for desk,
 login, `/api/resource` and `/floor`; `backup.sh` and `restore.sh` worked.
 Not tested: real phones, a real Ubuntu mini PC, Cloudflare Tunnel, AutoCount
 files from Jin BBQ (none yet).
+
+## Done: easy for any AI to fix (PR #2)
+
+- One rules file `AGENTS.md`; pointer files for Claude, Gemini, Cursor, Copilot,
+  Cline, Windsurf (Codex reads AGENTS.md natively).
+- `docs/ARCHITECTURE.md` (map), `docs/FIXING.md` (symptom, cause, fix).
+- SME Settings > Help: **Check system health**, **Copy problem report for AI**
+  (`sme_core/support.py`, redacts keys, passwords, emails, phones);
+  `bench sme-problem-report`; `deploy/office-pc/problem-report.sh` for when the site is down.
+- Integration Inbox **Try again now** button.
+- `./dev/check.sh`: compile, ruff, JS syntax, JSON, shell syntax, sandbox tests (24 pass).
+- Translation completeness is a test now (`tests/test_floor_i18n.py`).
 
 ## Decisions made in this session
 

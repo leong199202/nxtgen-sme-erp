@@ -16,7 +16,13 @@ sme_inbox_handlers = {
 }
 
 # The floor app at /floor (phone screens for factory and store workers).
-page_renderer = ["sme_core.floor.renderer.FloorPage"]
+# /start is the owner's first-run setup guide (business name, colour, modules).
+page_renderer = ["sme_core.floor.renderer.FloorPage", "sme_core.start.renderer.StartPage"]
+
+# Other apps announce themselves with this hook so the owner can switch them on
+# or off (SME Settings, /start). One dict per module; see docs/EXTENDING.md.
+#   sme_modules = [{"key": "planning", "title": "Production planner",
+#                   "description": "What to order and by when", "default_on": 1}]
 
 # Other apps add their own floor screens (a tile on the home screen plus routes) with
 #   sme_floor_modules = [{"key": "machines", "script": "/assets/<app>/floor/<file>.js",

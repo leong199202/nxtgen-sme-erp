@@ -20,4 +20,7 @@ class TestInstall(IntegrationTestCase):
 		for doctype, fields in get_custom_fields().items():
 			meta = frappe.get_meta(doctype)
 			for f in fields:
-				self.assertTrue(meta.has_field(f["fieldname"]) or f["fieldtype"] in ("Column Break",), f"{doctype}.{f['fieldname']}")
+				self.assertTrue(
+					meta.has_field(f["fieldname"]) or f["fieldtype"] in ("Column Break",),
+					f"{doctype}.{f['fieldname']}",
+				)

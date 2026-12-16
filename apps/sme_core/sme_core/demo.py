@@ -60,7 +60,13 @@ def _setup_company():
 		)
 	else:
 		frappe.get_doc(
-			{"doctype": "Company", "company_name": COMPANY, "abbr": ABBR, "default_currency": "MYR", "country": "Malaysia"}
+			{
+				"doctype": "Company",
+				"company_name": COMPANY,
+				"abbr": ABBR,
+				"default_currency": "MYR",
+				"country": "Malaysia",
+			}
 		).insert()
 
 
@@ -129,7 +135,13 @@ def load():
 			).insert(ignore_permissions=True)
 		if not frappe.db.exists("SME Floor Worker", email):
 			frappe.get_doc(
-				{"doctype": "SME Floor Worker", "user": email, "display_name": name, "language": lang, "pin": pin}
+				{
+					"doctype": "SME Floor Worker",
+					"user": email,
+					"display_name": name,
+					"language": lang,
+					"pin": pin,
+				}
 			).insert(ignore_permissions=True)
 	frappe.db.commit()
 	print(f"Demo loaded: {COMPANY}, racks, {len(ITEMS)} items with stock, {len(WORKERS)} workers.")
