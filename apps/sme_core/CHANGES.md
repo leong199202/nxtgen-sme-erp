@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The setup guide at /start has a new step, "What kind of business is it?", that
+  sets up an industry template (food, furniture, chemical) when you press Finish.
+  Skip it if unsure. To undo: SME Settings > Industry > Remove template.
+- Machines and maintenance and the Production planner now show in the setup
+  guide's On/Off list. Off stops their screens and night jobs; data stays.
 - New **SME AI Settings** page: choose Off, a Local model (Ollama on a PC in the
   office) or the Claude API. Off by default. Every module must still work with
   it off. Used by modules through `sme_core.ai`.

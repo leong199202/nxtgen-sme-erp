@@ -18,6 +18,16 @@ COMPANY = "Industry Test Sdn Bhd"
 
 
 def _company():
+	# A fresh sandbox has not run ERPNext's first-run wizard, which makes this warehouse type.
+	if not frappe.db.exists("Warehouse Type", "Transit"):
+		frappe.get_doc({"doctype": "Warehouse Type", "name": "Transit"}).insert()
+	for uom in ("Cubic Foot", "Kg", "Litre", "Meter", "Nos", "PKT", "Sheet"):
+		if not frappe.db.exists("UOM", uom):
+			frappe.get_doc({"doctype": "UOM", "uom_name": uom}).insert()
+	if not frappe.db.exists("Item Group", "All Item Groups"):
+		frappe.get_doc({"doctype": "Item Group", "item_group_name": "All Item Groups", "is_group": 1}).insert(
+			ignore_permissions=True
+		)
 	if not frappe.db.exists("Company", COMPANY):
 		frappe.get_doc(
 			{

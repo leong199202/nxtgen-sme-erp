@@ -1,5 +1,14 @@
 # Handoff
 
+## Done: equipment, planner and industry templates merged, all switchable (16 Dec 2026)
+
+Branch claude/project-thread-500w5h = main + PR #3 (industry templates) + PR #4 (equipment) + PR #5 (planner), conflicts resolved, one PR. Merge this one and close #3, #4, #5.
+- `sme_modules` hook added to `sme_equipment` (key `equipment`) and `sme_planning` (key `planning`). Switched off = daily care job, nightly planner job, `/plan` page and the Machines floor tile stop; data stays. Floor hook entries may carry `"module": "<key>"` to name their switch.
+- `/start` now has 5 steps: name, colour, language, **industry**, modules. Industry cards come from `sme_core.setup.industry.list_templates()`. On Finish the picked template is applied only if a Company exists and none is applied yet (result in `save()["industry"]`: applied / already / no_company / skipped). Undo: SME Settings > Industry > Remove template.
+- Tests: `./dev/sandbox.sh test` passes for sme_core (24), sme_equipment (26), sme_planning (15). The industry test now makes the records a fresh sandbox lacks (Transit warehouse type, root Item Group, stock UOMs).
+- Heads up: `dockerd` must be running for the sandbox; in a cloud session start it with `dockerd &`.
+- Not done: Burmese/Nepali/Bengali words for `/start` (en/ms/zh only, ms/zh industry words are machine drafts); applying a template after the wizard when no Company exists yet is a manual step in SME Settings. Any 3D on the frontend must use three.js (Lee, 16 Dec); none added here.
+
 ## Production planner (sme_planning), 14 Dec 2026
 
 New app `apps/sme_planning` (PR from branch claude/project-thread-j5ixhm). Owner screen `/plan`, nightly learning, draft purchase lists. See `apps/sme_planning/README.md` and `CHANGES.md`.
