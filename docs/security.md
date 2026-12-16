@@ -46,6 +46,16 @@ the live office PC.
   an optional cloud copy with rclone. `update.sh` backs up first and rolls back
   if the database update fails.
 
+## Optional AI helper
+
+`SME AI Settings` is off by default and only System Managers can change it. The
+Claude API key is stored encrypted. Photos and manuals go to the Claude API only
+if the owner chooses it; with "Local model" they stay in the office. The office PC
+needs outbound internet only for the Claude API and for saving manuals. Saving a
+manual refuses private and local addresses, follows at most 3 redirects, accepts only
+PDF files up to 50 MB and keeps them as private files. Emails are drafts: the system
+never sends one on its own.
+
 ## Open items
 
 - ERP-xx scans (ZAP on `/floor` and `/api/v1`, dependency audit) after Lee's go-ahead.

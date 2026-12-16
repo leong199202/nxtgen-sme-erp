@@ -1,0 +1,350 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "photo",
+  "equipment_name",
+  "kind",
+  "status",
+  "care_status",
+  "next_due",
+  "cb_main",
+  "nameplate_photo",
+  "details_checked",
+  "location",
+  "looked_after_by",
+  "details_section",
+  "brand",
+  "model",
+  "serial_no",
+  "cb_details",
+  "year_made",
+  "power",
+  "workstation",
+  "asset",
+  "supplier_section",
+  "supplier",
+  "supplier_contact_name",
+  "supplier_email",
+  "supplier_phone",
+  "cb_supplier",
+  "purchase_date",
+  "warranty_until",
+  "manual_section",
+  "manual_status",
+  "manual_file",
+  "manual_url",
+  "cb_manual",
+  "manual_asked_on",
+  "manual_notes",
+  "care_section",
+  "care_help",
+  "tasks",
+  "ai_section",
+  "ai_notes",
+  "ai_read_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo of the machine"
+  },
+  {
+   "fieldname": "equipment_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "in_list_view": 1,
+   "bold": 1,
+   "description": "What people call it, for example Mixer 2 or Big compressor"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Data",
+   "label": "Type of machine",
+   "in_standard_filter": 1,
+   "description": "For example Air compressor, Blast freezer, CNC router"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Working\nNeeds attention\nNot working\nRetired",
+   "default": "Working",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "care_status",
+   "fieldtype": "Select",
+   "label": "Care",
+   "options": "OK\nDue soon\nOverdue\nNo care plan",
+   "default": "No care plan",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "next_due",
+   "fieldtype": "Date",
+   "label": "Next care job due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nameplate_photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo of the label (nameplate)"
+  },
+  {
+   "fieldname": "details_checked",
+   "fieldtype": "Check",
+   "label": "Details checked by the office",
+   "default": "0",
+   "description": "New machines added from a phone stay unticked until someone checks the details below."
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Where it is"
+  },
+  {
+   "fieldname": "looked_after_by",
+   "fieldtype": "Link",
+   "label": "Looked after by",
+   "options": "User",
+   "description": "Gets a to-do when a care job is overdue."
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Label details"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Brand / maker",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "label": "Serial number"
+  },
+  {
+   "fieldname": "cb_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year_made",
+   "fieldtype": "Int",
+   "label": "Year made"
+  },
+  {
+   "fieldname": "power",
+   "fieldtype": "Data",
+   "label": "Power / voltage",
+   "description": "As written on the label, for example 7.5 kW 415 V"
+  },
+  {
+   "fieldname": "workstation",
+   "fieldtype": "Link",
+   "label": "Workstation (for production planning)",
+   "options": "Workstation"
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Fixed asset (optional)",
+   "options": "Asset",
+   "description": "Only if you also keep this machine as an asset in ERPNext."
+  },
+  {
+   "fieldname": "supplier_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "supplier_contact_name",
+   "fieldtype": "Data",
+   "label": "Contact person"
+  },
+  {
+   "fieldname": "supplier_email",
+   "fieldtype": "Data",
+   "label": "Supplier email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "supplier_phone",
+   "fieldtype": "Data",
+   "label": "Supplier phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "cb_supplier",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Bought on"
+  },
+  {
+   "fieldname": "warranty_until",
+   "fieldtype": "Date",
+   "label": "Warranty until"
+  },
+  {
+   "fieldname": "manual_section",
+   "fieldtype": "Section Break",
+   "label": "Instruction manual"
+  },
+  {
+   "fieldname": "manual_status",
+   "fieldtype": "Select",
+   "label": "Manual",
+   "options": "Not looked for yet\nFound online\nNot found online\nAsked supplier\nHave a copy",
+   "default": "Not looked for yet",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "manual_file",
+   "fieldtype": "Attach",
+   "label": "Manual file (PDF)"
+  },
+  {
+   "fieldname": "manual_url",
+   "fieldtype": "Data",
+   "label": "Manual link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "cb_manual",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manual_asked_on",
+   "fieldtype": "Date",
+   "label": "Asked the supplier on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manual_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes on the manual",
+   "description": "Where it was found, or what the supplier said."
+  },
+  {
+   "fieldname": "care_section",
+   "fieldtype": "Section Break",
+   "label": "Care plan (recommended maintenance)"
+  },
+  {
+   "fieldname": "care_help",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted'>Each row is a job that should be done again and again, like oiling, cleaning a filter or a yearly inspection. Use <b>Suggest care jobs</b> to start from the manual or from common practice, then change the times to suit your factory.</p>"
+  },
+  {
+   "fieldname": "tasks",
+   "fieldtype": "Table",
+   "label": "Care jobs",
+   "options": "SME Equipment Task"
+  },
+  {
+   "fieldname": "ai_section",
+   "fieldtype": "Section Break",
+   "label": "What the AI read",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ai_notes",
+   "fieldtype": "Small Text",
+   "label": "AI notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_read_on",
+   "fieldtype": "Datetime",
+   "label": "Read on",
+   "read_only": 1
+  }
+ ],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Equipment",
+ "name": "SME Equipment",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "EQ-.#####",
+ "title_field": "equipment_name",
+ "image_field": "photo",
+ "show_title_field_in_link": 1,
+ "search_fields": "equipment_name,kind,location,brand,model",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "role": "Maintenance Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "role": "SME Supervisor"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "role": "Maintenance User"
+  },
+  {
+   "read": 1,
+   "role": "SME Floor Worker"
+  },
+  {
+   "read": 1,
+   "role": "Manufacturing User"
+  },
+  {
+   "read": 1,
+   "role": "Stock User"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Service worker for the floor app: makes it installable and lets the screens
 // open on a weak Wi-Fi signal. Data calls always go to the server.
-const CACHE = "sme-floor-v1";
+const CACHE = "sme-floor-v2";
 const SHELL = [
   "/floor",
   "/assets/sme_core/floor/floor.css",
@@ -24,7 +24,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/")) return; // live data only
-  const isFloorAsset = url.pathname === "/floor" || url.pathname.startsWith("/assets/sme_core/floor/");
+  // Our own floor files and every module's floor files (/assets/<app>/floor/...).
+  const isFloorAsset = url.pathname === "/floor" || /^\/assets\/[a-z0-9_]+\/floor\//.test(url.pathname);
   if (!isFloorAsset) return;
   // Network first, so updates arrive at once; the cache is the fallback when Wi-Fi drops.
   e.respondWith(

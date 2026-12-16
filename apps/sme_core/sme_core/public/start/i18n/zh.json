@@ -23,5 +23,12 @@
   "done_help": "员工可以在手机打开 /floor。这里的一切都可以在 SME Settings 修改。",
   "open_settings": "打开 SME Settings",
   "need_name": "请输入公司名称。",
-  "failed": "无法保存，请再试一次。"
+  "failed": "无法保存，请再试一次。",
+  "industry_title": "你的生意属于哪一行？",
+  "industry_help": "我们会加入这一行常用的机器、工序和检查。以后可在 SME Settings 里移除。",
+  "industry_skip": "不确定？可以跳过。再点一次可取消选择。",
+  "industry_already": "已经设置了一个行业。可在 SME Settings 里更改。",
+  "industry_no_company": "还没有建立公司。请先完成 ERPNext 首次设置向导，再从 SME Settings > Industry 添加。",
+  "pick": "选择",
+  "picked": "已选"
 }

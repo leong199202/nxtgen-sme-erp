@@ -156,6 +156,24 @@ def get_custom_fields() -> dict:
 			_f(
 				"sme_packets_per_carton", "Packets in one carton", "Int", "sme_autocount_code", non_negative=1
 			),
+			_f(
+				"sme_hazard",
+				"Chemical hazard",
+				"Select",
+				"sme_packets_per_carton",
+				options="\nFlammable\nCorrosive\nToxic\nOxidiser\nIrritant\nCompressed gas\nEnvironmental hazard",
+				in_standard_filter=1,
+				description="Fill in for chemicals, paints, solvents and gases. Leave empty for safe items.",
+			),
+			_f(
+				"sme_sds",
+				"Safety Data Sheet (SDS)",
+				"Attach",
+				"sme_hazard",
+				depends_on="sme_hazard",
+				description="The supplier's SDS, in Bahasa Melayu and English.",
+			),
+			_f("sme_sds_date", "Date printed on the SDS", "Date", "sme_sds", depends_on="sme_hazard"),
 		],
 		"Address": [
 			_f("sme_lat", "Map latitude", "Float", "pincode", precision="7"),

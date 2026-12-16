@@ -81,3 +81,21 @@ class TestSettings(IntegrationTestCase):
 				api.status()
 		finally:
 			frappe.set_user("Administrator")
+
+
+class TestModuleRegistration(IntegrationTestCase):
+	"""Equipment and planner announce themselves, so the owner can switch them off."""
+
+	def test_modules_are_registered_when_installed(self):
+		keys = {m["key"] for m in config.registered_modules()}
+		installed = set(frappe.get_installed_apps())
+		if "sme_equipment" in installed:
+			self.assertIn("equipment", keys)
+		if "sme_planning" in installed:
+			self.assertIn("planning", keys)
+
+	def test_industry_step_lists_templates(self):
+		from sme_core.start.api import industry_list
+
+		keys = {i["key"] for i in industry_list()}
+		self.assertTrue({"food_meat", "furniture", "chemical"} <= keys)

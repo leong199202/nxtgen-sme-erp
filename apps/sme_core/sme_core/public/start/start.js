@@ -7,7 +7,7 @@ const app = document.getElementById("app");
 const csrf = document.querySelector('meta[name="csrf-token"]').content;
 // No green, blue, orange or red here: those colours already mean something on the floor (DESIGN.md).
 const COLORS = ["#14212b", "#7a2e6e", "#157480", "#4a4a4a", "#5b3a1e", "#3b3b98", "#6b2d3c", "#0f5c63"];
-const STEPS = ["name", "colour", "lang", "modules"];
+const STEPS = ["name", "colour", "lang", "industry", "modules"];
 
 const state = { step: 0, data: null, words: {}, saving: false, error: "" };
 
@@ -53,7 +53,7 @@ function paint() {
   if (state.step >= STEPS.length) return paintDone();
   const name = STEPS[state.step];
   const last = state.step === STEPS.length - 1;
-  const body = { name: bodyName, colour: bodyColour, lang: bodyLang, modules: bodyModules }[name]();
+  const body = { name: bodyName, colour: bodyColour, lang: bodyLang, industry: bodyIndustry, modules: bodyModules }[name]();
   app.innerHTML = `
     <header class="topbar"><h1>${esc(t("step", { n: state.step + 1, total: STEPS.length }))}</h1></header>
     <section class="body screen-enter"><div class="step">${body}
@@ -99,6 +99,22 @@ function bodyLang() {
       .join("")}</div>`;
 }
 
+function bodyIndustry() {
+  const d = state.data;
+  const list = d.industries || [];
+  if (d.industry_done) return `${heading("industry_title", "industry_help")}<p>${esc(t("industry_already"))}</p>`;
+  return `${heading("industry_title", "industry_help")}
+    ${d.company ? "" : `<div class="notice"><span>${esc(t("industry_no_company"))}</span></div>`}
+    <div class="mods">${list
+      .map(
+        (i) => `<button class="mod" data-industry="${esc(i.key)}" aria-pressed="${i.key === d.industry}">
+          <b>${esc(i.title)}</b><small>${esc(i.summary)}</small>
+          <span class="mod__state">${esc(t(i.key === d.industry ? "picked" : "pick"))}</span></button>`
+      )
+      .join("")}</div>
+    <p class="hint">${esc(t("industry_skip"))}</p>`;
+}
+
 function bodyModules() {
   const mods = state.data.modules;
   return `${heading("modules_title", "modules_help")}
@@ -142,6 +158,12 @@ function wire(name) {
   app.querySelectorAll("[data-lang]").forEach((b) =>
     b.addEventListener("click", async () => { d.language = b.dataset.lang; await loadWords(d.language); paint(); })
   );
+  app.querySelectorAll("[data-industry]").forEach((b) =>
+    b.addEventListener("click", () => {
+      d.industry = d.industry === b.dataset.industry ? "" : b.dataset.industry;
+      paint();
+    })
+  );
   app.querySelectorAll("[data-mod]").forEach((b) =>
     b.addEventListener("click", () => {
       const m = d.modules.find((x) => x.key === b.dataset.mod);
@@ -182,7 +204,7 @@ async function next() {
   paint();
   try {
     const modules = Object.fromEntries(d.modules.map((m) => [m.key, m.enabled ? 1 : 0]));
-    await call("save", { business_name: d.business_name, brand_color: d.brand_color, language: d.language, modules: JSON.stringify(modules) }, true);
+    await call("save", { business_name: d.business_name, brand_color: d.brand_color, language: d.language, modules: JSON.stringify(modules), industry: d.company ? d.industry || "" : "" }, true);
     state.step = STEPS.length;
   } catch (e) {
     state.error = e.message && e.message !== "failed" ? e.message : t("failed");

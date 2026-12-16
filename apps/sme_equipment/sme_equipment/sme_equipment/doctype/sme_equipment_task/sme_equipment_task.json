@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "task",
+  "every",
+  "unit",
+  "last_done",
+  "next_due",
+  "cb",
+  "source",
+  "legal",
+  "how"
+ ],
+ "fields": [
+  {
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Job",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "every",
+   "fieldtype": "Int",
+   "label": "Every",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "Days\nWeeks\nMonths\nYears",
+   "default": "Months",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "last_done",
+   "fieldtype": "Date",
+   "label": "Last done",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "next_due",
+   "fieldtype": "Date",
+   "label": "Next due",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Where this comes from",
+   "options": "Our own\nManual\nSupplier\nLaw\nCommon practice\nAI suggestion",
+   "default": "Our own",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "legal",
+   "fieldtype": "Check",
+   "label": "Required by law",
+   "default": "0"
+  },
+  {
+   "fieldname": "how",
+   "fieldtype": "Small Text",
+   "label": "How to do it"
+  }
+ ],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Equipment",
+ "name": "SME Equipment Task",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

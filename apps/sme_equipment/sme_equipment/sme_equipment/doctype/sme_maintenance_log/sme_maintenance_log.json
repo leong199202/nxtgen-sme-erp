@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "equipment",
+  "equipment_name",
+  "date",
+  "kind",
+  "task",
+  "outcome",
+  "cb",
+  "done_by",
+  "outside_company",
+  "photo",
+  "details_section",
+  "notes",
+  "parts_used",
+  "cb2",
+  "downtime_hours",
+  "cost"
+ ],
+ "fields": [
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Link",
+   "label": "Machine",
+   "options": "SME Equipment",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "equipment_name",
+   "fieldtype": "Data",
+   "label": "Machine name",
+   "fetch_from": "equipment.equipment_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "What happened",
+   "options": "Care job\nRepair\nBreakdown\nCleaning\nInspection",
+   "default": "Care job",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Care job",
+   "description": "Name of the care job from the machine's care plan, if this was one."
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "OK\nProblem found\nMachine stopped",
+   "default": "OK",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "done_by",
+   "fieldtype": "Link",
+   "label": "Done by",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "outside_company",
+   "fieldtype": "Data",
+   "label": "Done by an outside company"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "parts_used",
+   "fieldtype": "Small Text",
+   "label": "Parts used"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "downtime_hours",
+   "fieldtype": "Float",
+   "label": "Machine stopped for (hours)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost (parts and labour)",
+   "non_negative": 1
+  }
+ ],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Equipment",
+ "name": "SME Maintenance Log",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "ML-.YYYY.-.#####",
+ "title_field": "equipment_name",
+ "image_field": "photo",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "role": "Maintenance Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "role": "SME Supervisor"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "role": "Maintenance User"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "SME Floor Worker",
+   "if_owner": 1
+  }
+ ]
+}

@@ -1,0 +1,590 @@
+{
+ "key": "chemical",
+ "version": 1,
+ "title": "Chemical processing",
+ "summary": "For blending and filling chemicals such as detergents, cleaners, coatings and adhesives. Adds separate stores for flammables, acids and alkalis, weighing, mixing, testing and filling steps, batch QC checks, hazard and SDS fields on items, and the Malaysian rules (CLASS, USECHH, scheduled waste, Bomba).",
+ "uoms": [
+  {
+   "name": "Drum",
+   "whole": 1
+  },
+  {
+   "name": "Pail",
+   "whole": 1
+  },
+  {
+   "name": "IBC Tank",
+   "whole": 1
+  }
+ ],
+ "item_groups": [
+  {
+   "name": "Raw Chemicals"
+  },
+  {
+   "name": "Solvents",
+   "parent": "Raw Chemicals"
+  },
+  {
+   "name": "Acids and Alkalis",
+   "parent": "Raw Chemicals"
+  },
+  {
+   "name": "Surfactants",
+   "parent": "Raw Chemicals"
+  },
+  {
+   "name": "Resins and Polymers",
+   "parent": "Raw Chemicals"
+  },
+  {
+   "name": "Additives and Fragrances",
+   "parent": "Raw Chemicals"
+  },
+  {
+   "name": "Chemical Packaging"
+  },
+  {
+   "name": "Intermediates"
+  },
+  {
+   "name": "Finished Chemicals"
+  }
+ ],
+ "workstations": [
+  {
+   "name": "Weighing Station",
+   "hour_rate": 10
+  },
+  {
+   "name": "Mixing Tank",
+   "hour_rate": 25,
+   "description": "Mixing tank with agitator, 1000 L."
+  },
+  {
+   "name": "Filter Unit",
+   "hour_rate": 12
+  },
+  {
+   "name": "QC Lab",
+   "hour_rate": 20
+  },
+  {
+   "name": "Filling Machine",
+   "hour_rate": 18
+  },
+  {
+   "name": "Labelling Station",
+   "hour_rate": 10
+  }
+ ],
+ "operations": [
+  {
+   "name": "Weigh and charge",
+   "workstation": "Weighing Station",
+   "description": "Weigh each raw material and add it in the order on the batch sheet. Wear gloves and goggles."
+  },
+  {
+   "name": "Mix",
+   "workstation": "Mixing Tank"
+  },
+  {
+   "name": "Adjust pH and thickness",
+   "workstation": "Mixing Tank"
+  },
+  {
+   "name": "Filter",
+   "workstation": "Filter Unit"
+  },
+  {
+   "name": "Test and release",
+   "workstation": "QC Lab",
+   "description": "Keep a retained sample of every batch."
+  },
+  {
+   "name": "Fill",
+   "workstation": "Filling Machine"
+  },
+  {
+   "name": "Cap and label",
+   "workstation": "Labelling Station",
+   "description": "Label with GHS hazard pictograms, batch number and date."
+  }
+ ],
+ "quality_checks": [
+  {
+   "name": "Incoming chemical",
+   "readings": [
+    {
+     "parameter": "Certificate of Analysis received",
+     "value": "Yes"
+    },
+    {
+     "parameter": "SDS in Bahasa Melayu and English received",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Container sealed with hazard label",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "name": "Dishwashing liquid batch release",
+   "readings": [
+    {
+     "parameter": "pH",
+     "min": 6.0,
+     "max": 8.0
+    },
+    {
+     "parameter": "Viscosity (cP)",
+     "min": 1500,
+     "max": 4000
+    },
+    {
+     "parameter": "Active matter (%)",
+     "min": 15,
+     "max": 20
+    },
+    {
+     "parameter": "Fill volume (ml)",
+     "min": 1000,
+     "max": 1015
+    },
+    {
+     "parameter": "Colour, smell and clarity match standard",
+     "value": "Yes"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "code": "RM-LABSA-96",
+   "name": "LABSA 96% (sulphonic acid)",
+   "group": "Surfactants",
+   "uom": "Kg",
+   "rate": 6.2,
+   "lead_time_days": 14,
+   "hazard": "Corrosive",
+   "batches": 1,
+   "qc_on_receive": "Incoming chemical"
+  },
+  {
+   "code": "RM-NAOH-32",
+   "name": "Caustic soda solution 32%",
+   "group": "Acids and Alkalis",
+   "uom": "Kg",
+   "rate": 1.6,
+   "lead_time_days": 7,
+   "hazard": "Corrosive",
+   "batches": 1,
+   "qc_on_receive": "Incoming chemical"
+  },
+  {
+   "code": "RM-SLES-70",
+   "name": "SLES 70%",
+   "group": "Surfactants",
+   "uom": "Kg",
+   "rate": 7.5,
+   "lead_time_days": 14,
+   "hazard": "Irritant",
+   "batches": 1,
+   "qc_on_receive": "Incoming chemical"
+  },
+  {
+   "code": "RM-NACL",
+   "name": "Industrial salt",
+   "group": "Additives and Fragrances",
+   "uom": "Kg",
+   "rate": 0.6,
+   "lead_time_days": 7
+  },
+  {
+   "code": "RM-FRAG-LEM",
+   "name": "Lemon fragrance",
+   "group": "Additives and Fragrances",
+   "uom": "Kg",
+   "rate": 45.0,
+   "lead_time_days": 21,
+   "hazard": "Flammable",
+   "batches": 1,
+   "qc_on_receive": "Incoming chemical"
+  },
+  {
+   "code": "RM-WATER-DI",
+   "name": "Deionised water",
+   "group": "Raw Chemicals",
+   "uom": "Kg",
+   "rate": 0.02,
+   "bought": 0
+  },
+  {
+   "code": "PK-BTL-1L",
+   "name": "HDPE bottle 1 L with cap",
+   "group": "Chemical Packaging",
+   "uom": "Nos",
+   "rate": 0.55,
+   "lead_time_days": 14
+  },
+  {
+   "code": "PK-LBL-DW1L",
+   "name": "Label for dishwashing liquid 1 L",
+   "group": "Chemical Packaging",
+   "uom": "Nos",
+   "rate": 0.08,
+   "lead_time_days": 10
+  },
+  {
+   "code": "FG-DW-1L",
+   "name": "Dishwashing liquid lemon 1 L",
+   "group": "Finished Chemicals",
+   "uom": "Nos",
+   "per_carton": 12,
+   "bought": 0,
+   "sold": 1,
+   "shelf_life_days": 730,
+   "batches": 1,
+   "hazard": "Irritant",
+   "qc_on_delivery": "Dishwashing liquid batch release"
+  }
+ ],
+ "boms": [
+  {
+   "item": "FG-DW-1L",
+   "quantity": 1000,
+   "note": "Sample formula for a 1000 kg batch (1000 bottles). Change it to your own formula before using it.",
+   "items": [
+    [
+     "RM-LABSA-96",
+     120
+    ],
+    [
+     "RM-NAOH-32",
+     40
+    ],
+    [
+     "RM-SLES-70",
+     50
+    ],
+    [
+     "RM-NACL",
+     15
+    ],
+    [
+     "RM-FRAG-LEM",
+     3
+    ],
+    [
+     "RM-WATER-DI",
+     772
+    ],
+    [
+     "PK-BTL-1L",
+     1000
+    ],
+    [
+     "PK-LBL-DW1L",
+     1000
+    ]
+   ],
+   "operations": [
+    [
+     "Weigh and charge",
+     30
+    ],
+    [
+     "Mix",
+     60
+    ],
+    [
+     "Adjust pH and thickness",
+     30
+    ],
+    [
+     "Filter",
+     20
+    ],
+    [
+     "Test and release",
+     30
+    ],
+    [
+     "Fill",
+     120
+    ],
+    [
+     "Cap and label",
+     60
+    ]
+   ]
+  }
+ ],
+ "racks": "Factory / Raw Chemical Store / R / 3\nFactory / Flammable Store / X / 2\nFactory / Acid Store / Q / 2\nFactory / Alkali Store / K / 2\nFactory / Packaging Store / P / 4\nFactory / Quarantine\nFactory / Finished Goods Store / G / 3\nFactory / Scheduled Waste Store\nFactory / Dispatch",
+ "compliance": [
+  {
+   "title": "Labels and Safety Data Sheets (CLASS Regulations 2013)",
+   "what": "Every hazardous chemical you make or sell needs a GHS label and a 16-section Safety Data Sheet in Bahasa Melayu and English. Attach the SDS to each item here and keep it up to date.",
+   "who": "DOSH / JKKP, Chemical Management Division",
+   "link": "https://dosh.gov.my/en/pengurusan-kimia/"
+  },
+  {
+   "title": "Chemical inventory to DOSH",
+   "what": "Makers and importers of hazardous chemicals above the yearly quantity limit must report them to DOSH's chemical inventory each year. Check whether your volumes are above the limit.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Chemicals hazardous to health (USECHH Regulations 2000)",
+   "what": "Keep a register of all hazardous chemicals used. Get a Chemical Health Risk Assessment (CHRA) from a registered assessor and review it at least every 5 years. Fumes extraction (LEV) is tested every 12 months. Some chemicals need air monitoring and health checks for workers.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Scheduled waste (Environmental Quality (Scheduled Wastes) Regulations 2005)",
+   "what": "Off-spec batches, sludge, contaminated containers and rags are scheduled waste. Store them in a labelled, roofed area for no more than 180 days (and under 20 tonnes), record each movement in eSWIS, and hand over only to a licensed contractor.",
+   "who": "Department of Environment (DOE / JAS)",
+   "link": "https://faolex.fao.org/docs/pdf/mal54629.pdf"
+  },
+  {
+   "title": "Wastewater",
+   "what": "Washing water from tanks must be treated before it leaves the factory (Industrial Effluent Regulations 2009).",
+   "who": "Department of Environment (DOE / JAS)"
+  },
+  {
+   "title": "Storage and fire",
+   "what": "Keep flammables, acids, alkalis and oxidisers in separate areas with spill bunds. Get a Bomba fire certificate; large stores of flammables may need Bomba approval for storage.",
+   "who": "Bomba (JBPM)"
+  },
+  {
+   "title": "Poisons and controlled chemicals",
+   "what": "Some chemicals need a licence (Poisons Act 1952) or are controlled precursors. Check your raw material list.",
+   "who": "Pharmacy Enforcement Division, KKM"
+  },
+  {
+   "title": "Major hazard sites (CIMAH Regulations 1996)",
+   "what": "If you store large quantities of certain hazardous chemicals, you must notify DOSH and prepare an emergency plan. Check the quantities.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Workplace safety (OSHA 1994, amended 2022)",
+   "what": "With 5 or more workers, appoint a safety and health coordinator. Give goggles, gloves and aprons; keep eyewash and safety showers working. Boilers and pressure vessels need DOSH certificates of fitness.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Transport of dangerous goods",
+   "what": "Lorries carrying dangerous goods need the right labels, documents and trained drivers.",
+   "who": "Road Transport Department (JPJ) and APAD"
+  }
+ ],
+ "typical_equipment": [
+  {
+   "name": "Mixing tank with agitator",
+   "kind": "mixing_tank",
+   "tasks": [
+    {
+     "task": "Clean between batches",
+     "every_days": 1
+    },
+    {
+     "task": "Check gearbox oil and seals",
+     "every_days": 180
+    }
+   ]
+  },
+  {
+   "name": "Transfer pumps",
+   "kind": "pump",
+   "tasks": [
+    {
+     "task": "Check for leaks",
+     "every_days": 7
+    },
+    {
+     "task": "Change seals",
+     "every_days": 365
+    }
+   ]
+  },
+  {
+   "name": "Filling machine",
+   "kind": "filling_machine",
+   "tasks": [
+    {
+     "task": "Check fill volume with a measuring cylinder",
+     "every_days": 1
+    },
+    {
+     "task": "Change nozzles and O-rings",
+     "every_days": 90
+    }
+   ]
+  },
+  {
+   "name": "pH meter",
+   "kind": "ph_meter",
+   "tasks": [
+    {
+     "task": "Calibrate with buffer solutions",
+     "every_days": 1
+    }
+   ]
+  },
+  {
+   "name": "Viscometer",
+   "kind": "viscometer",
+   "tasks": [
+    {
+     "task": "Check with standard oil",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "Weighing scale",
+   "kind": "scale",
+   "tasks": [
+    {
+     "task": "Check with a known weight",
+     "every_days": 7
+    },
+    {
+     "task": "Calibration by an accredited lab",
+     "every_days": 365
+    }
+   ]
+  },
+  {
+   "name": "Fume extraction (LEV)",
+   "kind": "lev",
+   "tasks": [
+    {
+     "task": "Check airflow indicator",
+     "every_days": 7
+    },
+    {
+     "task": "Examination and test by a registered hygiene technician",
+     "every_days": 365,
+     "legal": true
+    }
+   ]
+  },
+  {
+   "name": "Eyewash and safety shower",
+   "kind": "eyewash",
+   "tasks": [
+    {
+     "task": "Run water and check it works",
+     "every_days": 7
+    }
+   ]
+  },
+  {
+   "name": "Air compressor and receiver",
+   "kind": "air_compressor",
+   "tasks": [
+    {
+     "task": "Drain water from tank",
+     "every_days": 1
+    },
+    {
+     "task": "Certificate of fitness inspection by DOSH",
+     "every_days": 450,
+     "legal": true
+    }
+   ]
+  },
+  {
+   "name": "Fire extinguisher",
+   "kind": "fire_extinguisher",
+   "tasks": [
+    {
+     "task": "Check pressure gauge and seal",
+     "every_days": 30
+    },
+    {
+     "task": "Yearly service by a Bomba-approved company",
+     "every_days": 365,
+     "legal": true
+    }
+   ]
+  }
+ ],
+ "translations": {
+  "_status": "draft: machine translation, needs a native speaker",
+  "ms": {
+   "Weighing Station": "Stesen Penimbangan",
+   "Mixing Tank": "Tangki Pengadun",
+   "Filter Unit": "Unit Penapis",
+   "QC Lab": "Makmal QC",
+   "Filling Machine": "Mesin Pengisian",
+   "Labelling Station": "Stesen Pelabelan",
+   "Weigh and charge": "Timbang dan masukkan",
+   "Mix": "Adun",
+   "Adjust pH and thickness": "Laraskan pH dan kepekatan",
+   "Filter": "Tapis",
+   "Test and release": "Uji dan luluskan",
+   "Fill": "Isi",
+   "Cap and label": "Tutup dan label"
+  },
+  "zh": {
+   "Weighing Station": "称量站",
+   "Mixing Tank": "搅拌罐",
+   "Filter Unit": "过滤装置",
+   "QC Lab": "质检实验室",
+   "Filling Machine": "灌装机",
+   "Labelling Station": "贴标站",
+   "Weigh and charge": "称量投料",
+   "Mix": "搅拌",
+   "Adjust pH and thickness": "调节pH和稠度",
+   "Filter": "过滤",
+   "Test and release": "检验放行",
+   "Fill": "灌装",
+   "Cap and label": "封盖贴标"
+  },
+  "my": {
+   "Weighing Station": "ချိန်တွယ်နေရာ",
+   "Mixing Tank": "ရောမွှေကန်",
+   "Filter Unit": "စစ်ထုတ်စက်",
+   "QC Lab": "QC ဓာတ်ခွဲခန်း",
+   "Filling Machine": "ဖြည့်စက်",
+   "Labelling Station": "တံဆိပ်ကပ်နေရာ",
+   "Weigh and charge": "ချိန်ပြီး ထည့်ပါ",
+   "Mix": "ရောမွှေပါ",
+   "Adjust pH and thickness": "pH နှင့် အပျစ်အကျဲ ညှိပါ",
+   "Filter": "စစ်ထုတ်ပါ",
+   "Test and release": "စစ်ဆေးပြီး ခွင့်ပြုပါ",
+   "Fill": "ဖြည့်ပါ",
+   "Cap and label": "အဖုံးပိတ်ပြီး တံဆိပ်ကပ်ပါ"
+  },
+  "ne": {
+   "Weighing Station": "तौल्ने ठाउँ",
+   "Mixing Tank": "मिसाउने ट्याङ्की",
+   "Filter Unit": "छान्ने मेसिन",
+   "QC Lab": "QC प्रयोगशाला",
+   "Filling Machine": "भर्ने मेसिन",
+   "Labelling Station": "लेबल लगाउने ठाउँ",
+   "Weigh and charge": "तौलेर हाल्नुहोस्",
+   "Mix": "मिसाउनुहोस्",
+   "Adjust pH and thickness": "pH र बाक्लोपन मिलाउनुहोस्",
+   "Filter": "छान्नुहोस्",
+   "Test and release": "जाँचेर पास गर्नुहोस्",
+   "Fill": "भर्नुहोस्",
+   "Cap and label": "बिर्को लगाएर लेबल टाँस्नुहोस्"
+  },
+  "bn": {
+   "Weighing Station": "ওজন স্টেশন",
+   "Mixing Tank": "মিক্সিং ট্যাংক",
+   "Filter Unit": "ছাঁকনি ইউনিট",
+   "QC Lab": "কিউসি ল্যাব",
+   "Filling Machine": "ভরাট মেশিন",
+   "Labelling Station": "লেবেল স্টেশন",
+   "Weigh and charge": "ওজন করে ঢালুন",
+   "Mix": "মেশান",
+   "Adjust pH and thickness": "পিএইচ ও ঘনত্ব ঠিক করুন",
+   "Filter": "ছাঁকুন",
+   "Test and release": "পরীক্ষা করে ছাড়পত্র দিন",
+   "Fill": "ভরুন",
+   "Cap and label": "ঢাকনা লাগিয়ে লেবেল দিন"
+  }
+ }
+}

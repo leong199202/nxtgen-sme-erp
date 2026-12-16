@@ -1,0 +1,577 @@
+{
+ "key": "furniture",
+ "version": 1,
+ "title": "Furniture making",
+ "summary": "For wooden furniture (rubberwood, panels, MDF). Adds timber and board stores, sawing, planing, CNC, sanding, assembly, spraying and packing steps, moisture and finish checks, and the Malaysian rules (MTIB, timber certification, wood dust, noise, spray paint waste).",
+ "uoms": [
+  {
+   "name": "Sheet",
+   "whole": 1
+  }
+ ],
+ "item_groups": [
+  {
+   "name": "Timber and Boards"
+  },
+  {
+   "name": "Solid Timber",
+   "parent": "Timber and Boards"
+  },
+  {
+   "name": "Panels and Boards",
+   "parent": "Timber and Boards"
+  },
+  {
+   "name": "Hardware and Fittings"
+  },
+  {
+   "name": "Finishing Materials"
+  },
+  {
+   "name": "Adhesives"
+  },
+  {
+   "name": "Abrasives"
+  },
+  {
+   "name": "Furniture Packaging"
+  },
+  {
+   "name": "Furniture Components"
+  },
+  {
+   "name": "Finished Furniture"
+  }
+ ],
+ "workstations": [
+  {
+   "name": "Saw Station",
+   "hour_rate": 15,
+   "description": "Rip saw, cross-cut saw and panel saw."
+  },
+  {
+   "name": "Planer and Moulder",
+   "hour_rate": 18
+  },
+  {
+   "name": "CNC Router",
+   "hour_rate": 45
+  },
+  {
+   "name": "Sanding Station",
+   "hour_rate": 14
+  },
+  {
+   "name": "Assembly Bench",
+   "hour_rate": 11
+  },
+  {
+   "name": "Spray Booth",
+   "hour_rate": 22,
+   "description": "Lacquer and paint spraying. Flammable area."
+  },
+  {
+   "name": "Drying Area",
+   "hour_rate": 2,
+   "capacity": 20
+  },
+  {
+   "name": "Packing Station",
+   "hour_rate": 10
+  }
+ ],
+ "operations": [
+  {
+   "name": "Cut to size",
+   "workstation": "Saw Station"
+  },
+  {
+   "name": "Plane and mould",
+   "workstation": "Planer and Moulder"
+  },
+  {
+   "name": "CNC machining",
+   "workstation": "CNC Router"
+  },
+  {
+   "name": "Sand",
+   "workstation": "Sanding Station"
+  },
+  {
+   "name": "Assemble",
+   "workstation": "Assembly Bench"
+  },
+  {
+   "name": "Spray finish",
+   "workstation": "Spray Booth"
+  },
+  {
+   "name": "Dry",
+   "workstation": "Drying Area"
+  },
+  {
+   "name": "Check and pack",
+   "workstation": "Packing Station"
+  }
+ ],
+ "quality_checks": [
+  {
+   "name": "Incoming timber",
+   "readings": [
+    {
+     "parameter": "Wood moisture content (%)",
+     "min": 8,
+     "max": 12,
+     "help": "Use a moisture meter on 3 pieces per bundle."
+    },
+    {
+     "parameter": "No rot, splits or insect holes",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "name": "Finished furniture release",
+   "readings": [
+    {
+     "parameter": "Size within 2 mm of drawing (mm off)",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "parameter": "Does not wobble, joints tight",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Finish smooth, no runs or bubbles",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Carton, corner guards and label correct",
+     "value": "Yes"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "code": "RM-RW-25",
+   "name": "Rubberwood timber 25 mm (kiln dried)",
+   "group": "Solid Timber",
+   "uom": "Cubic Foot",
+   "rate": 38.0,
+   "lead_time_days": 14,
+   "qc_on_receive": "Incoming timber"
+  },
+  {
+   "code": "RM-MDF-18",
+   "name": "MDF board 18 mm 4 x 8 ft",
+   "group": "Panels and Boards",
+   "uom": "Sheet",
+   "rate": 85.0,
+   "lead_time_days": 7
+  },
+  {
+   "code": "RM-SCREW-35",
+   "name": "Wood screw 35 mm",
+   "group": "Hardware and Fittings",
+   "uom": "Nos",
+   "rate": 0.05,
+   "lead_time_days": 7
+  },
+  {
+   "code": "RM-GLUE-PVA",
+   "name": "PVA wood glue",
+   "group": "Adhesives",
+   "uom": "Kg",
+   "rate": 9.5,
+   "lead_time_days": 7
+  },
+  {
+   "code": "RM-LAQ-NC",
+   "name": "NC lacquer clear",
+   "group": "Finishing Materials",
+   "uom": "Litre",
+   "rate": 16.0,
+   "lead_time_days": 7,
+   "hazard": "Flammable"
+  },
+  {
+   "code": "RM-THIN-NC",
+   "name": "Lacquer thinner",
+   "group": "Finishing Materials",
+   "uom": "Litre",
+   "rate": 8.0,
+   "lead_time_days": 7,
+   "hazard": "Flammable"
+  },
+  {
+   "code": "RM-SAND-120",
+   "name": "Sandpaper grit 120",
+   "group": "Abrasives",
+   "uom": "Nos",
+   "rate": 0.8,
+   "lead_time_days": 7
+  },
+  {
+   "code": "PK-CTN-CHAIR",
+   "name": "Carton box for dining chair",
+   "group": "Furniture Packaging",
+   "uom": "Nos",
+   "rate": 6.5,
+   "lead_time_days": 10
+  },
+  {
+   "code": "FG-CHAIR-DIN",
+   "name": "Rubberwood dining chair",
+   "group": "Finished Furniture",
+   "uom": "Nos",
+   "bought": 0,
+   "sold": 1,
+   "qc_on_delivery": "Finished furniture release"
+  }
+ ],
+ "boms": [
+  {
+   "item": "FG-CHAIR-DIN",
+   "quantity": 1,
+   "note": "Sample recipe for one chair. Change it to your own drawing and cutting list before using it.",
+   "items": [
+    [
+     "RM-RW-25",
+     0.9
+    ],
+    [
+     "RM-SCREW-35",
+     16
+    ],
+    [
+     "RM-GLUE-PVA",
+     0.05
+    ],
+    [
+     "RM-LAQ-NC",
+     0.3
+    ],
+    [
+     "RM-THIN-NC",
+     0.15
+    ],
+    [
+     "RM-SAND-120",
+     2
+    ],
+    [
+     "PK-CTN-CHAIR",
+     1
+    ]
+   ],
+   "operations": [
+    [
+     "Cut to size",
+     15
+    ],
+    [
+     "Plane and mould",
+     10
+    ],
+    [
+     "CNC machining",
+     8
+    ],
+    [
+     "Sand",
+     20
+    ],
+    [
+     "Assemble",
+     25
+    ],
+    [
+     "Spray finish",
+     10
+    ],
+    [
+     "Dry",
+     120
+    ],
+    [
+     "Check and pack",
+     8
+    ]
+   ]
+  }
+ ],
+ "racks": "Factory / Timber Yard\nFactory / Board Store / B / 3\nFactory / Hardware Store / H / 5\nFactory / Paint Store / L / 2\nFactory / WIP Area\nFactory / Finished Goods Store / G / 3\nFactory / Dispatch",
+ "compliance": [
+  {
+   "title": "MTIB registration",
+   "what": "Timber and furniture businesses, and anyone exporting timber products from Peninsular Malaysia, register with the Malaysian Timber Industry Board and get export licences through it.",
+   "who": "MTIB (Lembaga Perindustrian Kayu Malaysia)",
+   "link": "https://importlicensing.wto.org/content/timber-and-timber-products"
+  },
+  {
+   "title": "Legal and certified timber",
+   "what": "Keep supplier invoices and timber legality papers for every lot. Buyers in Europe, the US, Japan and Australia often ask for MTCS / PEFC chain of custody certification. Record which lot went into which order.",
+   "who": "Malaysian Timber Certification Council (MTCC)",
+   "link": "https://mtc.com.my/?p=16812"
+  },
+  {
+   "title": "Wood dust (USECHH Regulations 2000)",
+   "what": "Wood dust harms the lungs. Do a Chemical Health Risk Assessment (CHRA) with a registered assessor, fit dust extraction (LEV), have it tested by a registered hygiene technician every 12 months, and give masks.",
+   "who": "DOSH / JKKP",
+   "link": "https://dosh.gov.my/en/pengurusan-kimia/"
+  },
+  {
+   "title": "Noise (Noise Exposure Regulations 2019)",
+   "what": "Saws, planers and routers are loud. Do a noise risk assessment with a competent person, mark loud areas and give ear protection.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Paints, lacquers and thinners (CLASS Regulations 2013)",
+   "what": "Keep the supplier's Safety Data Sheet (Bahasa Melayu and English) for every paint, lacquer, thinner and glue, attach it to the item, and keep the labels on the tins. Store them in a separate flammable store away from sparks.",
+   "who": "DOSH / JKKP and Bomba"
+  },
+  {
+   "title": "Spray waste is scheduled waste",
+   "what": "Paint sludge, used thinner, dirty rags and empty paint tins are scheduled waste. Store for no more than 180 days, label them, report in eSWIS, and give them only to a licensed contractor.",
+   "who": "Department of Environment (DOE / JAS)",
+   "link": "https://faolex.fao.org/docs/pdf/mal54629.pdf"
+  },
+  {
+   "title": "Workplace safety (OSHA 1994, amended 2022)",
+   "what": "With 5 or more workers, appoint a safety and health coordinator. Guard saws and cutters and train workers before they use them. Air receivers (compressor tanks) need a DOSH certificate of fitness.",
+   "who": "DOSH / JKKP"
+  },
+  {
+   "title": "Export packaging and boards",
+   "what": "Wooden pallets and crates for export need ISPM 15 heat treatment and stamp. Some buyers ask for low formaldehyde boards (E1 or E0).",
+   "who": "Your buyer, and MTIB"
+  },
+  {
+   "title": "Fire certificate and business licence",
+   "what": "Fire certificate from Bomba, and a business licence from your local council (PBT). Wood dust and solvents make fire risk high: keep extinguishers checked.",
+   "who": "Bomba (JBPM) and your local council"
+  }
+ ],
+ "typical_equipment": [
+  {
+   "name": "Panel saw / table saw",
+   "kind": "saw",
+   "tasks": [
+    {
+     "task": "Check blade guard and riving knife",
+     "every_days": 1
+    },
+    {
+     "task": "Sharpen or change blade",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "CNC router",
+   "kind": "cnc_router",
+   "tasks": [
+    {
+     "task": "Clean dust and lubricate rails",
+     "every_days": 7
+    },
+    {
+     "task": "Check spindle, belts and vacuum table",
+     "every_days": 90
+    }
+   ]
+  },
+  {
+   "name": "Planer / moulder",
+   "kind": "planer",
+   "tasks": [
+    {
+     "task": "Sharpen knives",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "Wide belt sander",
+   "kind": "sander",
+   "tasks": [
+    {
+     "task": "Check belt and tracking",
+     "every_days": 7
+    }
+   ]
+  },
+  {
+   "name": "Dust extraction system (LEV)",
+   "kind": "dust_extractor",
+   "tasks": [
+    {
+     "task": "Empty bags and check filters",
+     "every_days": 7
+    },
+    {
+     "task": "Examination and test by a registered hygiene technician",
+     "every_days": 365,
+     "legal": true
+    }
+   ]
+  },
+  {
+   "name": "Spray booth",
+   "kind": "spray_booth",
+   "tasks": [
+    {
+     "task": "Change filters",
+     "every_days": 7
+    },
+    {
+     "task": "Check fan and earthing",
+     "every_days": 90
+    }
+   ]
+  },
+  {
+   "name": "Air compressor and receiver",
+   "kind": "air_compressor",
+   "tasks": [
+    {
+     "task": "Drain water from tank",
+     "every_days": 1
+    },
+    {
+     "task": "Change oil and filter",
+     "every_days": 90
+    },
+    {
+     "task": "Certificate of fitness inspection by DOSH",
+     "every_days": 450,
+     "legal": true
+    }
+   ]
+  },
+  {
+   "name": "Forklift",
+   "kind": "forklift",
+   "tasks": [
+    {
+     "task": "Daily pre-use check",
+     "every_days": 1
+    },
+    {
+     "task": "Service",
+     "every_days": 180
+    }
+   ]
+  },
+  {
+   "name": "Fire extinguisher",
+   "kind": "fire_extinguisher",
+   "tasks": [
+    {
+     "task": "Check pressure gauge and seal",
+     "every_days": 30
+    },
+    {
+     "task": "Yearly service by a Bomba-approved company",
+     "every_days": 365,
+     "legal": true
+    }
+   ]
+  }
+ ],
+ "translations": {
+  "_status": "draft: machine translation, needs a native speaker",
+  "ms": {
+   "Saw Station": "Stesen Gergaji",
+   "Planer and Moulder": "Mesin Ketam dan Pembentuk",
+   "CNC Router": "Mesin Penghala CNC",
+   "Sanding Station": "Stesen Kertas Pasir",
+   "Assembly Bench": "Meja Pemasangan",
+   "Spray Booth": "Kebuk Sembur Cat",
+   "Drying Area": "Kawasan Pengeringan",
+   "Packing Station": "Stesen Pembungkusan",
+   "Cut to size": "Potong ikut saiz",
+   "Plane and mould": "Ketam dan bentuk",
+   "CNC machining": "Kerja mesin CNC",
+   "Sand": "Gosok kertas pasir",
+   "Assemble": "Pasang",
+   "Spray finish": "Sembur cat",
+   "Dry": "Keringkan",
+   "Check and pack": "Periksa dan bungkus"
+  },
+  "zh": {
+   "Saw Station": "锯木站",
+   "Planer and Moulder": "刨床和线条机",
+   "CNC Router": "CNC雕刻机",
+   "Sanding Station": "砂光站",
+   "Assembly Bench": "组装台",
+   "Spray Booth": "喷漆房",
+   "Drying Area": "晾干区",
+   "Packing Station": "包装站",
+   "Cut to size": "开料",
+   "Plane and mould": "刨光成型",
+   "CNC machining": "CNC加工",
+   "Sand": "砂光",
+   "Assemble": "组装",
+   "Spray finish": "喷漆",
+   "Dry": "晾干",
+   "Check and pack": "检查包装"
+  },
+  "my": {
+   "Saw Station": "လွှစက်နေရာ",
+   "Planer and Moulder": "ရန်ဘောစက်နှင့် ပုံဖော်စက်",
+   "CNC Router": "CNC စက်",
+   "Sanding Station": "ကော်ပတ်တိုက်နေရာ",
+   "Assembly Bench": "တပ်ဆင်ခုံ",
+   "Spray Booth": "ဆေးမှုတ်ခန်း",
+   "Drying Area": "အခြောက်ခံနေရာ",
+   "Packing Station": "ထုပ်ပိုးနေရာ",
+   "Cut to size": "အရွယ်အစားအတိုင်း ဖြတ်ပါ",
+   "Plane and mould": "ရန်ဘောတိုက်ပြီး ပုံဖော်ပါ",
+   "CNC machining": "CNC ဖြင့် ပြုလုပ်ပါ",
+   "Sand": "ကော်ပတ်တိုက်ပါ",
+   "Assemble": "တပ်ဆင်ပါ",
+   "Spray finish": "ဆေးမှုတ်ပါ",
+   "Dry": "အခြောက်ခံပါ",
+   "Check and pack": "စစ်ဆေးပြီး ထုပ်ပိုးပါ"
+  },
+  "ne": {
+   "Saw Station": "आरा मेसिन ठाउँ",
+   "Planer and Moulder": "रन्दा र मोल्डर मेसिन",
+   "CNC Router": "CNC राउटर",
+   "Sanding Station": "स्यान्डिङ गर्ने ठाउँ",
+   "Assembly Bench": "जोड्ने टेबल",
+   "Spray Booth": "रङ स्प्रे कोठा",
+   "Drying Area": "सुकाउने ठाउँ",
+   "Packing Station": "प्याकिङ गर्ने ठाउँ",
+   "Cut to size": "नाप अनुसार काट्नुहोस्",
+   "Plane and mould": "रन्दा लगाएर आकार दिनुहोस्",
+   "CNC machining": "CNC मा काम गर्नुहोस्",
+   "Sand": "स्यान्डपेपरले घोट्नुहोस्",
+   "Assemble": "जोड्नुहोस्",
+   "Spray finish": "रङ स्प्रे गर्नुहोस्",
+   "Dry": "सुकाउनुहोस्",
+   "Check and pack": "जाँचेर प्याक गर्नुहोस्"
+  },
+  "bn": {
+   "Saw Station": "করাত স্টেশন",
+   "Planer and Moulder": "রেন্দা ও মোল্ডার মেশিন",
+   "CNC Router": "সিএনসি রাউটার",
+   "Sanding Station": "শিরিষ ঘষার জায়গা",
+   "Assembly Bench": "জোড়া লাগানোর টেবিল",
+   "Spray Booth": "রং স্প্রে ঘর",
+   "Drying Area": "শুকানোর জায়গা",
+   "Packing Station": "প্যাকিং স্টেশন",
+   "Cut to size": "মাপ মতো কাটুন",
+   "Plane and mould": "রেন্দা দিয়ে আকার দিন",
+   "CNC machining": "সিএনসি দিয়ে কাজ করুন",
+   "Sand": "শিরিষ কাগজে ঘষুন",
+   "Assemble": "জোড়া লাগান",
+   "Spray finish": "রং স্প্রে করুন",
+   "Dry": "শুকাতে দিন",
+   "Check and pack": "পরীক্ষা করে প্যাক করুন"
+  }
+ }
+}

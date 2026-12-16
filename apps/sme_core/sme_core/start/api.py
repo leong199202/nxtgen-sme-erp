@@ -8,6 +8,13 @@ from sme_core import config
 from sme_core.setup.install import LANGUAGES
 
 
+def industry_list() -> list[dict]:
+	"""The industries the owner can pick, for the setup guide."""
+	from sme_core.setup.industry import list_templates
+
+	return list_templates()
+
+
 def _only_owner() -> None:
 	frappe.only_for("System Manager")
 
@@ -25,13 +32,17 @@ def status() -> dict:
 		"language": b["language"],
 		"languages": [{"code": c, "name": n} for c, n in LANGUAGES.items()],
 		"company": s.company or "",
+		"industries": industry_list(),
+		"industry_done": s.industry_template or "",
 		"modules": [m for m in config.modules() if m["key"] != config.CORE_KEY],
 		"done": bool(s.setup_done),
 	}
 
 
 @frappe.whitelist(methods=["POST"])
-def save(business_name: str, brand_color: str = "", language: str = "en", modules: str = "{}") -> dict:
+def save(
+	business_name: str, brand_color: str = "", language: str = "en", modules: str = "{}", industry: str = ""
+) -> dict:
 	"""Save the guide's answers. `modules` is JSON like {"planning": 1, "equipment": 0}."""
 	_only_owner()
 	name = (business_name or "").strip()
@@ -59,4 +70,19 @@ def save(business_name: str, brand_color: str = "", language: str = "en", module
 	s.setup_done = 1
 	s.save()
 	frappe.clear_cache()
-	return {"ok": True}
+
+	# The industry is the last, optional choice. Pressing Finish is the owner's go-ahead.
+	# Nothing is set up twice, and it needs the Company (made by the ERPNext first-run wizard).
+	industry_result = "skipped"
+	industry = (industry or "").strip()
+	if industry:
+		if s.industry_template:
+			industry_result = "already"
+		elif not s.company:
+			industry_result = "no_company"
+		else:
+			from sme_core.sme_core.doctype.sme_settings.sme_settings import apply_industry_template
+
+			apply_industry_template(industry, dry_run=0)
+			industry_result = "applied"
+	return {"ok": True, "industry": industry_result}

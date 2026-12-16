@@ -1,5 +1,20 @@
 # Changes
 
+## Unreleased
+
+- The setup guide at /start has a new step, "What kind of business is it?", that
+  sets up an industry template (food, furniture, chemical) when you press Finish.
+  Skip it if unsure. To undo: SME Settings > Industry > Remove template.
+- Machines and maintenance and the Production planner now show in the setup
+  guide's On/Off list. Off stops their screens and night jobs; data stays.
+- New **SME AI Settings** page: choose Off, a Local model (Ollama on a PC in the
+  office) or the Claude API. Off by default. Every module must still work with
+  it off. Used by modules through `sme_core.ai`.
+- The floor app can load screens from other apps (`sme_floor_modules` hook).
+- Sandbox and the office PC image now include every app in `apps/`.
+  Also fixes a sandbox start-up bug on a fresh database.
+To undo: set AI helper to Off; nothing else changes for existing screens.
+
 ## 0.3.0 (December 2026): fits any business, not only the first one
 
 - New **setup guide** at `/start` (also **SME Settings > Setup guide**): four
@@ -32,6 +47,31 @@ and the module list stay in the database and do no harm.
   `docs/ARCHITECTURE.md` and `docs/FIXING.md`; `./dev/check.sh` runs every check.
 
 To undo: install the previous version with `update.sh`. No data changes.
+
+## 0.2.0 (Industry templates, December 2026)
+
+- **SME Settings > Industry > Pick a template**: choose Food and meat,
+  Furniture making or Chemical processing. You first see everything it will
+  add; nothing is saved until you press **Set it up**.
+- A template adds units, item groups, machines (workstations), work steps,
+  quality checks, sample materials with a **draft** recipe (BOM) and steps
+  (routing), a starting rack layout (only if you have no racks yet), and a
+  public Note listing the Malaysian rules that usually apply (Food Act, MTIB,
+  CLASS/USECHH, scheduled waste and so on) with the agency to ask.
+- Machine and step names come with Malay, Chinese, Burmese, Nepali and Bengali
+  drafts, to be checked by a native speaker.
+- It turns on batch numbers and work steps in ERPNext only if the template
+  needs them. Nothing is submitted and no stock or money changes. Running it
+  again adds only what is missing.
+- New item fields **Chemical hazard**, **Safety Data Sheet** and its date, for
+  chemicals, paints and solvents.
+- Each template also lists typical machines with recommended check intervals
+  (`typical_equipment`), for the equipment and maintenance module.
+- Fixed `dev/sandbox.sh` writing a broken `apps.txt` line on first run.
+
+To undo: **Industry > Remove template** deletes what the template made,
+except anything you have used (submitted recipes, stock, orders), which stays.
+The compliance notes are a checklist, not legal advice.
 
 ## 0.1.0 (Phase 1, December 2026)
 

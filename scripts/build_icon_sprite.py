@@ -14,6 +14,8 @@ NAMES = [
 	"language", "user", "backspace", "check", "x", "map-pin", "search", "qrcode", "scan", "camera",
 	"arrow-left", "logout", "package", "snowflake", "temperature", "volume", "refresh", "alert-triangle",
 	"wifi-off", "building-warehouse", "stack-2", "lock", "home", "photo", "box", "circle-check",
+	# Machines and maintenance (sme_equipment)
+	"tool", "book", "mail", "calendar-due", "plus", "clock", "history", "settings",
 ]
 OUT = Path(__file__).resolve().parent.parent / "apps/sme_core/sme_core/public/floor/icons.svg"
 

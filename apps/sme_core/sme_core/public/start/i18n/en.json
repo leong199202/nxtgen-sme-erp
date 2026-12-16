@@ -22,5 +22,12 @@
   "done_help": "Staff can open /floor on their phones. Everything here can be changed in SME Settings.",
   "open_settings": "Open SME Settings",
   "need_name": "Please type the name of your business.",
-  "failed": "Could not save. Please try again."
+  "failed": "Could not save. Please try again.",
+  "industry_title": "What kind of business is it?",
+  "industry_help": "We add the usual machines, steps and checks for your industry. You can remove them later in SME Settings.",
+  "industry_skip": "Not sure? Skip this. Tap a picked one again to un-pick it.",
+  "industry_already": "An industry is already set up. You can change it in SME Settings.",
+  "industry_no_company": "Your company is not created yet. Finish the ERPNext first-run wizard, then add this from SME Settings > Industry.",
+  "pick": "Pick",
+  "picked": "Picked"
 }

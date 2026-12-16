@@ -1,5 +1,27 @@
 # Handoff
 
+## Done: equipment, planner and industry templates merged, all switchable (16 Dec 2026)
+
+Branch claude/project-thread-500w5h = main + PR #3 (industry templates) + PR #4 (equipment) + PR #5 (planner), conflicts resolved, one PR. Merge this one and close #3, #4, #5.
+- `sme_modules` hook added to `sme_equipment` (key `equipment`) and `sme_planning` (key `planning`). Switched off = daily care job, nightly planner job, `/plan` page and the Machines floor tile stop; data stays. Floor hook entries may carry `"module": "<key>"` to name their switch.
+- `/start` now has 5 steps: name, colour, language, **industry**, modules. Industry cards come from `sme_core.setup.industry.list_templates()`. On Finish the picked template is applied only if a Company exists and none is applied yet (result in `save()["industry"]`: applied / already / no_company / skipped). Undo: SME Settings > Industry > Remove template.
+- Tests: `./dev/sandbox.sh test` passes for sme_core (24), sme_equipment (26), sme_planning (15). The industry test now makes the records a fresh sandbox lacks (Transit warehouse type, root Item Group, stock UOMs).
+- Heads up: `dockerd` must be running for the sandbox; in a cloud session start it with `dockerd &`.
+- Not done: Burmese/Nepali/Bengali words for `/start` (en/ms/zh only, ms/zh industry words are machine drafts); applying a template after the wizard when no Company exists yet is a manual step in SME Settings. Any 3D on the frontend must use three.js (Lee, 16 Dec); none added here.
+
+## Production planner (sme_planning), 14 Dec 2026
+
+New app `apps/sme_planning` (PR from branch claude/project-thread-j5ixhm). Owner screen `/plan`, nightly learning, draft purchase lists. See `apps/sme_planning/README.md` and `CHANGES.md`.
+
+- Built on ERPNext BOM (exploded items), Bin, Item.lead_time_days / min_order_qty, Manufacture Stock Entries and Work Orders. Own doctypes: SME Planned Product (+ child SME Planned Material), SME Planning Settings. Runs with no AI.
+- Learning: factor = (n x observed + 3 x 1.0) / (n + 3), limited; owner can override.
+- Order-by day = (stock + already ordered) runs out, minus supplier days, minus safety days (working days stretched to calendar days by working_days_per_week).
+- Shared plumbing came from the equipment thread (sandbox and Containerfile load every app in `apps/`). I fixed `sme_core/demo.py` (a second demo load crashed on duplicate floor workers).
+- Not done: Burmese/Nepali/Bengali words (show English), voice lines, real phone test, a Work Order/Production Plan button (the screen only plans; owners still create Work Orders in ERPNext), machine downtime from the equipment module (`sme_equipment.planning.machines_down`) to lower daily output, multi-level "make the sub-recipe first" planning, per-supplier lead times (only the Item field is used).
+- Ask Lee: which working days per week and safety days suit Jin BBQ; whether purchase lists should go to a supplier by email later.
+
+Last updated: 14 Dec 2026, end of the Phase 1 build session.
+
 Last updated: 14 Dec 2026. Phase 1 merged (PR #1); "easy for any AI to fix" in PR #2.
 
 ## Done: fits any business (branch claude/project-thread-zdf0pv, 15 Dec 2026)
@@ -71,6 +93,22 @@ files from Jin BBQ (none yet).
 - `./dev/check.sh`: compile, ruff, JS syntax, JSON, shell syntax, sandbox tests (24 pass).
 - Translation completeness is a test now (`tests/test_floor_i18n.py`).
 
+## Industry templates (thread "Create industry templates")
+
+- `apps/sme_core/sme_core/industry_templates/*.json` (food_meat, furniture,
+  chemical) + `setup/industry.py` + buttons on SME Settings (Industry menu).
+  Format and how to add an industry: `industry_templates/README.md`.
+- Tests: `tests/test_industry.py` (all files valid, apply twice, remove). All
+  13 sme_core tests pass in the sandbox.
+- `typical_equipment` in each template feeds the equipment/maintenance
+  thread; chosen key is stored in SME Settings `industry_template`.
+- Compliance text was written from public sources (DOSH CLASS/USECHH, DOE
+  scheduled waste, MTIB/MTCC, Food Hygiene Regs 2009): have a Malaysian
+  compliance person check it before selling. Translations are drafts.
+- Not tested: the SME Settings dialogs in a browser (only the Python path).
+- Next: plastics and metal templates, a first-run page that offers the
+  picker, pictures on the quality-check screens in the floor app.
+
 ## Decisions made in this session
 
 - Floor app is plain HTML/CSS/JS with no build step (easier for owners' AI
@@ -80,6 +118,25 @@ files from Jin BBQ (none yet).
 - Translations for Burmese, Nepali and Bengali (also Malay and Chinese) are
   drafts and marked `_status: draft` until native speakers check them.
 - Installer targets Ubuntu 24.04 on a mini PC (not Windows/WSL2).
+
+## Done: equipment and maintenance module (branch claude/project-thread-0sfglb)
+
+- New app `apps/sme_equipment`: SME Equipment, SME Equipment Task, SME Maintenance
+  Log; office buttons (label, manual, supplier email draft, care jobs); Machines
+  screens in the floor app (grid, detail with Done buttons, report problem, add by
+  two photos); nightly care status and to-dos; `planning.machines_down()` for the
+  production planner.
+- New in sme_core: `ai.py` + `SME AI Settings` (Off / Local model / Claude API),
+  `sme_floor_modules` hook so any app can add floor screens (`floor.route`, `floor.tile`).
+- Decision: own light doctypes, not ERPNext Asset Maintenance (needs fixed-asset
+  accounting; accounts stay in AutoCount). Optional `asset` link.
+- Sandbox and office PC install every app in `apps/`; `./dev/sandbox.sh test` runs all apps.
+- Verified: 26 new tests and the sme_core tests pass in the sandbox; screens checked
+  in a phone-size browser. NOT tested: real phone camera, a real local vision model
+  (Qwen3-VL via Ollama), the Claude API (no key here; calls are mocked in tests),
+  sending the email from a configured email account.
+- Open: native speakers must check the six-language words (`_status: draft`);
+  decide a real default address for the local model; consider a QR sticker per machine.
 
 ## Next
 
