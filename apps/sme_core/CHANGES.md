@@ -43,6 +43,31 @@ and the module list stay in the database and do no harm.
 
 To undo: install the previous version with `update.sh`. No data changes.
 
+## 0.2.0 (Industry templates, December 2026)
+
+- **SME Settings > Industry > Pick a template**: choose Food and meat,
+  Furniture making or Chemical processing. You first see everything it will
+  add; nothing is saved until you press **Set it up**.
+- A template adds units, item groups, machines (workstations), work steps,
+  quality checks, sample materials with a **draft** recipe (BOM) and steps
+  (routing), a starting rack layout (only if you have no racks yet), and a
+  public Note listing the Malaysian rules that usually apply (Food Act, MTIB,
+  CLASS/USECHH, scheduled waste and so on) with the agency to ask.
+- Machine and step names come with Malay, Chinese, Burmese, Nepali and Bengali
+  drafts, to be checked by a native speaker.
+- It turns on batch numbers and work steps in ERPNext only if the template
+  needs them. Nothing is submitted and no stock or money changes. Running it
+  again adds only what is missing.
+- New item fields **Chemical hazard**, **Safety Data Sheet** and its date, for
+  chemicals, paints and solvents.
+- Each template also lists typical machines with recommended check intervals
+  (`typical_equipment`), for the equipment and maintenance module.
+- Fixed `dev/sandbox.sh` writing a broken `apps.txt` line on first run.
+
+To undo: **Industry > Remove template** deletes what the template made,
+except anything you have used (submitted recipes, stock, orders), which stays.
+The compliance notes are a checklist, not legal advice.
+
 ## 0.1.0 (Phase 1, December 2026)
 
 - New **SME Settings** page: company, warehouses, carton size, order rules,

@@ -1,0 +1,532 @@
+{
+ "key": "food_meat",
+ "version": 1,
+ "title": "Food and meat processing",
+ "summary": "For sausage, BBQ meat, cold cuts and other chilled or frozen food. Adds cold rooms and freezers, mincing, mixing, filling, cooking and packing steps, temperature checks, and the Malaysian food rules (Food Act, food hygiene, MeSTI, DVS, halal if you need it).",
+ "uoms": [
+  {
+   "name": "Tray",
+   "whole": 1
+  }
+ ],
+ "item_groups": [
+  {
+   "name": "Meat and Poultry"
+  },
+  {
+   "name": "Casings"
+  },
+  {
+   "name": "Spices and Seasonings"
+  },
+  {
+   "name": "Food Packaging"
+  },
+  {
+   "name": "Finished Food"
+  },
+  {
+   "name": "Sausages",
+   "parent": "Finished Food"
+  },
+  {
+   "name": "BBQ and Marinated Meat",
+   "parent": "Finished Food"
+  },
+  {
+   "name": "Cold Cuts",
+   "parent": "Finished Food"
+  }
+ ],
+ "workstations": [
+  {
+   "name": "Receiving and Weighing",
+   "hour_rate": 10,
+   "description": "Check temperature and weight of meat when it arrives."
+  },
+  {
+   "name": "Mincer",
+   "hour_rate": 14,
+   "description": "Meat mincer (grinder)."
+  },
+  {
+   "name": "Mixer",
+   "hour_rate": 14,
+   "description": "Mixer or tumbler for meat, spices and ice."
+  },
+  {
+   "name": "Sausage Filler",
+   "hour_rate": 15,
+   "description": "Filler and linker."
+  },
+  {
+   "name": "Smokehouse Oven",
+   "hour_rate": 30,
+   "description": "Cooking and smoking chamber."
+  },
+  {
+   "name": "Blast Freezer",
+   "hour_rate": 25,
+   "description": "Freezes product fast before cold storage."
+  },
+  {
+   "name": "Vacuum Packer",
+   "hour_rate": 12,
+   "description": "Vacuum packing and labelling."
+  }
+ ],
+ "operations": [
+  {
+   "name": "Mince meat",
+   "workstation": "Mincer"
+  },
+  {
+   "name": "Mix and season",
+   "workstation": "Mixer"
+  },
+  {
+   "name": "Fill casings",
+   "workstation": "Sausage Filler"
+  },
+  {
+   "name": "Cook and smoke",
+   "workstation": "Smokehouse Oven",
+   "description": "Cook until the core reaches at least 72 °C."
+  },
+  {
+   "name": "Cool down",
+   "workstation": "Receiving and Weighing",
+   "description": "Cool quickly in the chiller before packing."
+  },
+  {
+   "name": "Freeze",
+   "workstation": "Blast Freezer"
+  },
+  {
+   "name": "Pack and label",
+   "workstation": "Vacuum Packer",
+   "description": "Label must show name, ingredients, weight, expiry date and maker."
+  }
+ ],
+ "quality_checks": [
+  {
+   "name": "Incoming chilled meat",
+   "readings": [
+    {
+     "parameter": "Meat core temperature (°C)",
+     "min": -2,
+     "max": 4,
+     "help": "Chilled meat must arrive at 4 °C or colder."
+    },
+    {
+     "parameter": "Smell and colour normal",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Packaging clean and not torn",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "name": "Finished sausage release",
+   "readings": [
+    {
+     "parameter": "Cooked core temperature (°C)",
+     "min": 72,
+     "max": 95,
+     "help": "Measure the thickest piece."
+    },
+    {
+     "parameter": "Metal detector passed",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Vacuum seal tight",
+     "value": "Yes"
+    },
+    {
+     "parameter": "Label and expiry date correct",
+     "value": "Yes"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "code": "RM-PORK-SH",
+   "name": "Pork shoulder (chilled)",
+   "group": "Meat and Poultry",
+   "uom": "Kg",
+   "storage": "Chilled",
+   "rate": 17.5,
+   "lead_time_days": 2,
+   "shelf_life_days": 5,
+   "batches": 1,
+   "qc_on_receive": "Incoming chilled meat"
+  },
+  {
+   "code": "RM-PORK-FAT",
+   "name": "Pork back fat (frozen)",
+   "group": "Meat and Poultry",
+   "uom": "Kg",
+   "storage": "Frozen",
+   "rate": 9.0,
+   "lead_time_days": 2,
+   "batches": 1
+  },
+  {
+   "code": "RM-CASING-HOG",
+   "name": "Natural hog casing",
+   "group": "Casings",
+   "uom": "Meter",
+   "storage": "Chilled",
+   "rate": 0.35,
+   "lead_time_days": 14
+  },
+  {
+   "code": "RM-SPICE-SAUS",
+   "name": "Sausage spice mix",
+   "group": "Spices and Seasonings",
+   "uom": "Kg",
+   "rate": 28.0,
+   "lead_time_days": 7
+  },
+  {
+   "code": "RM-CURE-SALT",
+   "name": "Curing salt",
+   "group": "Spices and Seasonings",
+   "uom": "Kg",
+   "rate": 12.0,
+   "lead_time_days": 7
+  },
+  {
+   "code": "PK-VAC-500",
+   "name": "Vacuum bag for 500 g",
+   "group": "Food Packaging",
+   "uom": "Nos",
+   "rate": 0.18,
+   "lead_time_days": 10
+  },
+  {
+   "code": "FG-SAUS-500",
+   "name": "Smoked pork sausage 500 g",
+   "group": "Sausages",
+   "uom": "PKT",
+   "storage": "Frozen",
+   "per_carton": 20,
+   "bought": 0,
+   "sold": 1,
+   "shelf_life_days": 180,
+   "batches": 1,
+   "qc_on_delivery": "Finished sausage release"
+  }
+ ],
+ "boms": [
+  {
+   "item": "FG-SAUS-500",
+   "quantity": 100,
+   "note": "Sample recipe for 100 packets (50 kg). Change it to your own recipe before using it.",
+   "items": [
+    [
+     "RM-PORK-SH",
+     38
+    ],
+    [
+     "RM-PORK-FAT",
+     12
+    ],
+    [
+     "RM-SPICE-SAUS",
+     1.5
+    ],
+    [
+     "RM-CURE-SALT",
+     0.25
+    ],
+    [
+     "RM-CASING-HOG",
+     160
+    ],
+    [
+     "PK-VAC-500",
+     100
+    ]
+   ],
+   "operations": [
+    [
+     "Mince meat",
+     20
+    ],
+    [
+     "Mix and season",
+     25
+    ],
+    [
+     "Fill casings",
+     40
+    ],
+    [
+     "Cook and smoke",
+     120
+    ],
+    [
+     "Cool down",
+     60
+    ],
+    [
+     "Freeze",
+     180
+    ],
+    [
+     "Pack and label",
+     45
+    ]
+   ]
+  }
+ ],
+ "racks": "Factory / Cold Room / A / 3\nFactory / Cold Room / B / 3\nFactory / Freezer Room / F / 4\nFactory / Dry Store / D / 4\nFactory / Packaging Store / P / 3\nFactory / Dispatch",
+ "compliance": [
+  {
+   "title": "Food Act 1983 and Food Regulations 1985",
+   "what": "Every pack needs a label in Bahasa Melayu (other languages allowed too): product name, ingredients, net weight, expiry or use-by date, and your company name and address. Keep production and batch records so you can recall a batch.",
+   "who": "Food Safety and Quality Division, Ministry of Health (KKM)",
+   "link": "https://moh.gov.my/en/corporate-info/division-information/food-safety-and-quality-programme"
+  },
+  {
+   "title": "Food Hygiene Regulations 2009",
+   "what": "Register the food premises with the Ministry of Health unless your local council already licenses it. Every food handler attends a food handler training course and gets the typhoid injection. Keep cleaning and pest control records. Check for the latest amendments.",
+   "who": "District health office (Pejabat Kesihatan Daerah)",
+   "link": "https://faolex.fao.org/docs/pdf/mal91581.pdf"
+  },
+  {
+   "title": "MeSTI or HACCP certificate",
+   "what": "Supermarkets and exporters usually ask for MeSTI (Makanan Selamat Tanggungjawab Industri) or HACCP. Your temperature checks and batch records here are the evidence for the audit.",
+   "who": "Food Safety and Quality Division, KKM"
+  },
+  {
+   "title": "Veterinary Health Mark (VHM) for meat products",
+   "what": "Factories that process meat usually need DVS approval (VHM), especially to sell to supermarkets or export.",
+   "who": "Department of Veterinary Services (DVS / Jabatan Perkhidmatan Veterinar)"
+  },
+  {
+   "title": "Halal, only if you sell halal food",
+   "what": "Halal certificate from JAKIM or the state religious office. Non-halal factories must not use the word halal and should label pork products clearly.",
+   "who": "JAKIM / JAIN"
+  },
+  {
+   "title": "Cold chain records",
+   "what": "Write down chiller and freezer temperatures at least twice a day. Chilled at 4 °C or colder, frozen at -18 °C or colder.",
+   "who": "Your own HACCP or MeSTI plan"
+  },
+  {
+   "title": "Workplace safety (OSHA 1994, amended 2022)",
+   "what": "With 5 or more workers, appoint a safety and health coordinator. Guard mincers and fillers, and train workers on them. Ammonia refrigeration and boilers need their own DOSH certificates.",
+   "who": "Department of Occupational Safety and Health (DOSH / JKKP)"
+  },
+  {
+   "title": "Weighing scales",
+   "what": "Scales used to sell by weight must be verified (stamped) every year.",
+   "who": "Metrology Corporation Malaysia, under the Weights and Measures Act 1972"
+  },
+  {
+   "title": "Fire certificate and business licence",
+   "what": "Fire certificate from Bomba for the factory, and a business licence from your local council (PBT).",
+   "who": "Bomba (JBPM) and your local council"
+  }
+ ],
+ "typical_equipment": [
+  {
+   "name": "Blast freezer",
+   "kind": "blast_freezer",
+   "tasks": [
+    {
+     "task": "Check and write down the temperature",
+     "every_days": 1
+    },
+    {
+     "task": "Service compressor, clean coils, check gas",
+     "every_days": 90
+    }
+   ]
+  },
+  {
+   "name": "Cold room / chiller",
+   "kind": "cold_room",
+   "tasks": [
+    {
+     "task": "Check and write down the temperature",
+     "every_days": 1
+    },
+    {
+     "task": "Check door seals and defrost",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "Meat mincer",
+   "kind": "mincer",
+   "tasks": [
+    {
+     "task": "Strip and clean",
+     "every_days": 1
+    },
+    {
+     "task": "Sharpen or replace knife and plate",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "Sausage filler",
+   "kind": "sausage_filler",
+   "tasks": [
+    {
+     "task": "Strip and clean",
+     "every_days": 1
+    },
+    {
+     "task": "Check seals and grease",
+     "every_days": 30
+    }
+   ]
+  },
+  {
+   "name": "Smokehouse oven",
+   "kind": "smokehouse",
+   "tasks": [
+    {
+     "task": "Clean smoke residue",
+     "every_days": 7
+    },
+    {
+     "task": "Check temperature probe against a reference thermometer",
+     "every_days": 90
+    }
+   ]
+  },
+  {
+   "name": "Vacuum packer",
+   "kind": "vacuum_packer",
+   "tasks": [
+    {
+     "task": "Clean sealing bar and check seal tape",
+     "every_days": 7
+    },
+    {
+     "task": "Change vacuum pump oil",
+     "every_days": 180
+    }
+   ]
+  },
+  {
+   "name": "Metal detector",
+   "kind": "metal_detector",
+   "tasks": [
+    {
+     "task": "Test with the test pieces at the start of each shift",
+     "every_days": 1
+    }
+   ]
+  },
+  {
+   "name": "Weighing scale",
+   "kind": "scale",
+   "tasks": [
+    {
+     "task": "Check with a known weight",
+     "every_days": 7
+    },
+    {
+     "task": "Yearly verification (stamp) by Metrology Corporation",
+     "every_days": 365,
+     "legal": true
+    }
+   ]
+  }
+ ],
+ "translations": {
+  "_status": "draft: machine translation, needs a native speaker",
+  "ms": {
+   "Receiving and Weighing": "Penerimaan dan Penimbangan",
+   "Mincer": "Mesin Pengisar Daging",
+   "Mixer": "Mesin Pengadun",
+   "Sausage Filler": "Mesin Pengisi Sosej",
+   "Smokehouse Oven": "Ketuhar Salai",
+   "Blast Freezer": "Pembeku Kilat",
+   "Vacuum Packer": "Mesin Pembungkus Vakum",
+   "Mince meat": "Kisar daging",
+   "Mix and season": "Gaul dan perasakan",
+   "Fill casings": "Isi sarung sosej",
+   "Cook and smoke": "Masak dan salai",
+   "Cool down": "Sejukkan",
+   "Freeze": "Bekukan",
+   "Pack and label": "Bungkus dan label"
+  },
+  "zh": {
+   "Receiving and Weighing": "收货称重",
+   "Mincer": "绞肉机",
+   "Mixer": "搅拌机",
+   "Sausage Filler": "灌肠机",
+   "Smokehouse Oven": "烟熏炉",
+   "Blast Freezer": "速冻机",
+   "Vacuum Packer": "真空包装机",
+   "Mince meat": "绞肉",
+   "Mix and season": "搅拌调味",
+   "Fill casings": "灌肠",
+   "Cook and smoke": "蒸煮烟熏",
+   "Cool down": "冷却",
+   "Freeze": "冷冻",
+   "Pack and label": "包装贴标"
+  },
+  "my": {
+   "Receiving and Weighing": "ပစ္စည်းလက်ခံ၍ ချိန်တွယ်ခြင်း",
+   "Mincer": "အသားကြိတ်စက်",
+   "Mixer": "ရောမွှေစက်",
+   "Sausage Filler": "ဝက်အူချောင်းသွတ်စက်",
+   "Smokehouse Oven": "မီးခိုးတိုက်မီးဖို",
+   "Blast Freezer": "အမြန်အေးခဲစက်",
+   "Vacuum Packer": "လေစုပ်ထုပ်ပိုးစက်",
+   "Mince meat": "အသားကြိတ်ပါ",
+   "Mix and season": "ရောမွှေပြီး အရသာထည့်ပါ",
+   "Fill casings": "အူထဲသို့ သွတ်ပါ",
+   "Cook and smoke": "ချက်ပြီး မီးခိုးတိုက်ပါ",
+   "Cool down": "အအေးခံပါ",
+   "Freeze": "ရေခဲအောင်လုပ်ပါ",
+   "Pack and label": "ထုပ်ပိုးပြီး တံဆိပ်ကပ်ပါ"
+  },
+  "ne": {
+   "Receiving and Weighing": "सामान लिने र तौल्ने",
+   "Mincer": "मासु पिस्ने मेसिन",
+   "Mixer": "मिसाउने मेसिन",
+   "Sausage Filler": "ससेज भर्ने मेसिन",
+   "Smokehouse Oven": "धुवाँ दिने चुलो",
+   "Blast Freezer": "छिटो जमाउने फ्रिजर",
+   "Vacuum Packer": "भ्याकुम प्याक गर्ने मेसिन",
+   "Mince meat": "मासु पिस्नुहोस्",
+   "Mix and season": "मिसाएर मसला हाल्नुहोस्",
+   "Fill casings": "खोलमा भर्नुहोस्",
+   "Cook and smoke": "पकाएर धुवाँ दिनुहोस्",
+   "Cool down": "चिसो पार्नुहोस्",
+   "Freeze": "जमाउनुहोस्",
+   "Pack and label": "प्याक गरेर लेबल लगाउनुहोस्"
+  },
+  "bn": {
+   "Receiving and Weighing": "মাল গ্রহণ ও ওজন",
+   "Mincer": "মাংস কিমা মেশিন",
+   "Mixer": "মিক্সার মেশিন",
+   "Sausage Filler": "সসেজ ভরার মেশিন",
+   "Smokehouse Oven": "ধোঁয়া দেওয়ার চুলা",
+   "Blast Freezer": "দ্রুত হিমায়ন ফ্রিজার",
+   "Vacuum Packer": "ভ্যাকুয়াম প্যাকিং মেশিন",
+   "Mince meat": "মাংস কিমা করুন",
+   "Mix and season": "মিশিয়ে মসলা দিন",
+   "Fill casings": "খোসায় ভরুন",
+   "Cook and smoke": "রান্না করে ধোঁয়া দিন",
+   "Cool down": "ঠান্ডা করুন",
+   "Freeze": "হিমায়িত করুন",
+   "Pack and label": "প্যাক করে লেবেল লাগান"
+  }
+ }
+}

@@ -26,6 +26,12 @@
   "inbox_section",
   "inbox_max_attempts",
   "inbox_keep_days",
+  "industry_section",
+  "industry_help",
+  "industry_template",
+  "column_break_industry",
+  "industry_applied_on",
+  "industry_log",
   "setup_section",
   "setup_help",
   "racks_text",
@@ -162,6 +168,40 @@
    "non_negative": 1
   },
   {
+   "fieldname": "industry_section",
+   "fieldtype": "Section Break",
+   "label": "Industry template",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "industry_help",
+   "fieldtype": "HTML",
+   "options": "<p>A template sets up a new factory in one go: units, item groups, machines (workstations), work steps, quality checks, sample materials with a draft recipe (BOM), a starting rack layout and a checklist of Malaysian rules. Press <b>Industry &gt; Pick a template</b> at the top. You see everything first; nothing is saved until you press <b>Set it up</b>. Nothing is submitted and no stock or money changes.</p>"
+  },
+  {
+   "fieldname": "industry_template",
+   "fieldtype": "Data",
+   "label": "Template in use",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_industry",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "industry_applied_on",
+   "fieldtype": "Datetime",
+   "label": "Set up on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "industry_log",
+   "fieldtype": "Long Text",
+   "label": "Records the template made",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
    "fieldname": "setup_section",
    "fieldtype": "Section Break",
    "label": "Racks",
@@ -201,7 +241,7 @@
   }
  ],
  "issingle": 1,
- "modified": "2026-12-14 00:00:00.000000",
+ "modified": "2026-12-14 03:00:00.000000",
  "modified_by": "Administrator",
  "module": "SME Core",
  "name": "SME Settings",

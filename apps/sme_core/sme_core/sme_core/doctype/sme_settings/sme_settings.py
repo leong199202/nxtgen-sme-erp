@@ -1,3 +1,5 @@
+import json
+
 import frappe
 from frappe.model.document import Document
 
@@ -46,3 +48,53 @@ def import_autocount(dry_run: int = 1) -> dict:
 		return run_import(customers=customers, items=items, dry_run=bool(int(dry_run)))
 	except ValueError as e:
 		frappe.throw(str(e))
+
+
+@frappe.whitelist()
+def industry_templates() -> list[dict]:
+	"""Button on SME Settings: the industries an owner can pick."""
+	frappe.only_for("System Manager")
+	from sme_core.setup.industry import list_templates
+
+	return list_templates()
+
+
+@frappe.whitelist()
+def apply_industry_template(template: str, dry_run: int = 1) -> dict:
+	"""Button on SME Settings: check, or set up, one industry template."""
+	frappe.only_for("System Manager")
+	from sme_core.setup.industry import TemplateError, apply_template
+
+	settings = frappe.get_single("SME Settings")
+	try:
+		report = apply_template(template, settings.company, dry_run=bool(int(dry_run)))
+	except TemplateError as e:
+		frappe.throw(str(e))
+	if not report["dry_run"]:
+		log = json.loads(settings.industry_log or "[]") + report["log"]
+		settings.industry_template = template
+		settings.industry_applied_on = frappe.utils.now_datetime()
+		settings.industry_log = json.dumps(log)
+		settings.save()
+	report.pop("log", None)
+	return report
+
+
+@frappe.whitelist()
+def remove_industry_template() -> dict:
+	"""Button on SME Settings: take back what the template made, except anything in use."""
+	frappe.only_for("System Manager")
+	from sme_core.setup.industry import remove_template
+
+	settings = frappe.get_single("SME Settings")
+	log = json.loads(settings.industry_log or "[]")
+	if not log:
+		frappe.throw("No template records to remove.")
+	report = remove_template(log)
+	still_there = [r for r in log if frappe.db.exists(r[0], r[1])]
+	settings.industry_log = json.dumps(still_there)
+	if not still_there:
+		settings.industry_template = None
+		settings.industry_applied_on = None
+	settings.save()
+	return report
