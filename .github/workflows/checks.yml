@@ -50,5 +50,6 @@ jobs:
           curl -fsSLO $B/notofonts.github.io/main/fonts/NotoSansTamil/hinted/ttf/NotoSansTamil-Regular.ttf
           curl -fsSLO $B/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
       - name: Pre-fetch the Tamil model
-        run: python -c "import numpy as np; from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR; RapidOCR(params={'Rec.lang_type': LangRec.TA, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(np.full((64, 256, 3), 255, dtype='uint8'))"
+        run: |
+          python -c "import numpy as np; from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR; RapidOCR(params={'Rec.lang_type': LangRec.TA, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(np.full((64, 256, 3), 255, dtype='uint8'))"
       - run: python scripts/try_photo_reader.py /tmp/fonts
