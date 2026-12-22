@@ -254,6 +254,7 @@ img { display: block; max-width: 100%; }
 }
 .job:active { transform: translateY(2px); }
 .job--move { background: var(--move); }
+.job--take-in { background: var(--take-in); }
 .job__icon { display: grid; place-items: center; width: 96px; height: 96px; border-radius: var(--r-control); background: rgb(247 249 250 / 0.16); font-size: 60px; }
 .job__label { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
 

@@ -1,5 +1,13 @@
 # Handoff
 
+## Done: Windows trial launcher and first trial run (22 Dec 2026)
+
+- `deploy/trial-windows/`: `Start-ERP-Trial.bat` (build image from `deploy/office-pc/Containerfile`, start the office compose under project `nxtgen-trial` on port 8080, make site, load demo data, open browser), `Stop-ERP-Trial.bat`, `Delete-Trial-And-Start-Clean.bat`, `READ-ME-FIRST.txt`. Logic is in `trial.ps1` and `trial-setup.sh`. Random admin password in `deploy/trial-windows/.env` (git-ignored).
+- TRIED: `trial.ps1 start` run with PowerShell 7 on Ubuntu with real Docker: full build, site, demo data, ping, `/start`, `/plan`, `/floor` PIN sign-in all worked. NOT TRIED: real Windows, Docker Desktop, the `.bat` wrappers, Windows paths, the "Docker not installed / not running" branches, phones on Wi-Fi, real handwriting.
+- Found and fixed: "Read a paper" home tile had no colour (white on pale); test `test_floor_tiles.py` added. Desk showed a socket.io "Invalid origin" console error under `localhost:8080`; trial setup now sets `host_name`.
+- Seen, not fixed: `/plan` is empty on demo data (no recipes in demo, so "Nothing to order"); the floor home says "Our factory" until /start is finished; first-trial Tamil model download is skipped if the build has no internet.
+- Next: Lee tries it on his PC and reports; consider adding a demo recipe so `/plan` shows something.
+
 ## Done: read a paper from a photo, no AI needed (PR 8, 22 Dec 2026)
 
 - Built-in reader `ocr_builtin.py` (RapidOCR + ONNX, Apache-2.0) is the default; AI helper is optional

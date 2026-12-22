@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .impeccable/
 node_modules/
+deploy/trial-windows/.env

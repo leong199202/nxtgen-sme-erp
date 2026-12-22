@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fix: the "Read a paper" tile was nearly invisible** (white text on a pale card). It is now green like other stock-in buttons. A test now checks every home tile colour has a style. To undo: revert `floor.css`.
+- **Windows trial.** `deploy/trial-windows/`: double-click `Start-ERP-Trial.bat` to run the whole system with made-up data on a Windows PC (needs Docker Desktop). `Stop-ERP-Trial.bat` stops it, `Delete-Trial-And-Start-Clean.bat` removes it. Nothing else on the PC changes. See its `READ-ME-FIRST.txt`.
 - **Read a paper from a photo, with no AI needed.** A new floor tile "Read a paper": take a
   photo of a supplier delivery order, check what was read (doubtful writing is red), fix it
   with big plus and minus buttons or by tapping the right item's picture, then press
