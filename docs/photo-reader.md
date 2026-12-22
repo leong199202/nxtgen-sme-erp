@@ -22,9 +22,9 @@ RapidOCR "model licence and attribution" page again before a release, as model f
 
 - English, Chinese, Malay: the standard model reads clean printed text well. Tested on a made-up
   printed page: all three read correctly in under a second.
-- Tamil: a second model (`ta_PP-OCRv5_rec_mobile`) is fetched when the image is built. **Not
-  tested yet**: the cloud session could not download it. PaddleOCR states 94.2% on its own printed
-  Tamil test set and says nothing about handwriting.
+- Tamil: a second model (`ta_PP-OCRv5_rec_mobile`) is fetched when the image is built. A made-up
+  printed Tamil line was read correctly on GitHub (job "reader", `scripts/try_photo_reader.py`).
+  PaddleOCR states 94.2% on its own printed Tamil test set and says nothing about handwriting.
 - **Handwriting is the weak spot.** PaddleOCR's own benchmark for PP-OCRv5 handwriting is only
   about 0.4 to 0.6. That is why: low-confidence writing is shown in red, a person must check every
   draft, and teaching exists. Very bad handwriting may need the AI helper, or may not be readable.

@@ -7,9 +7,10 @@
 - Floor screens: `public/floor/paper.js` + `paper.css`, words in `public/floor/paper/i18n` (non-English
   are machine drafts: need native-speaker check). Tile hidden if no reader works.
 - Teaching: `ocr.teach/forget`, doctype SME Handwriting Sample; lessons fix the reading afterwards (both readers).
-- Tried here: printed English/Malay/Chinese read correctly with the standard model. NOT tried: Tamil model
-  (download blocked in the cloud), any real handwriting, the Frappe tests (no Docker). Run `./dev/check.sh`.
-- GitHub Actions now runs `./dev/check.sh --quick` on pull requests.
+- GitHub Actions (.github/workflows/checks.yml) runs 3 jobs on every PR: quick checks, the full Frappe test
+  suite in the sandbox, and a reader trial on a made-up printed page (EN/MS/ZH/TA all read correctly).
+  NOT tried: any real handwriting.
+- Input: camera, phone gallery, retake; the photo stays above the lines while checking.
 - Next: real Tamil and messy-handwriting samples (keep out of this public repo); decide the first paper
   (suggested: supplier delivery order, built); other papers via `paper.py`; store cropped images with lessons
   for future fine-tuning; `writer` per worker for per-person lessons (needs worker id in `me()`).
