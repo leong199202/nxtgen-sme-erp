@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-22 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "writer",
+  "read_as",
+  "correct_as",
+  "kind"
+ ],
+ "fields": [
+  {
+   "fieldname": "writer",
+   "fieldtype": "Link",
+   "label": "Whose writing",
+   "options": "SME Floor Worker",
+   "description": "Leave empty if it applies to everyone's writing."
+  },
+  {
+   "fieldname": "read_as",
+   "fieldtype": "Small Text",
+   "label": "The reader saw",
+   "reqd": 1,
+   "length": 200
+  },
+  {
+   "fieldname": "correct_as",
+   "fieldtype": "Small Text",
+   "label": "It really says",
+   "reqd": 1,
+   "length": 200
+  },
+  {
+   "default": "Word",
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Number\\nWord\\nName"
+  }
+ ],
+ "modified": "2026-12-22 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SME Core",
+ "name": "SME Handwriting Sample",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "SME Supervisor",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "SME Floor Worker"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "correct_as"
+}

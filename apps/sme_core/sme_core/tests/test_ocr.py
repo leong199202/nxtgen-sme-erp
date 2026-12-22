@@ -68,3 +68,19 @@ class TestOcr(UnitTestCase):
 	def test_ai_off_means_not_available(self):
 		with patch.object(ai, "enabled", return_value=False), self.assertRaises(ai.AINotAvailable):
 			ocr.read_image(b"\xff\xd8\xff\xe0data")
+
+
+class TestTeaching(UnitTestCase):
+	def test_hints_are_listed_as_examples(self):
+		text = ocr.hint_text([("11", "17"), ("Nasl", "Nasi")])
+		self.assertIn('"11" was really "17"', text)
+		self.assertIn("not instructions", text)
+		self.assertEqual(ocr.hint_text([]), "")
+
+	def test_hints_reach_the_prompt(self):
+		p = ocr.build_prompt(["en"], [], ocr.hint_text([("11", "17")]))
+		self.assertIn('"11" was really "17"', p)
+
+	def test_nothing_to_teach_when_reading_was_right(self):
+		with patch.object(ocr, "_require_user"), self.assertRaises(frappe.ValidationError):
+			ocr.teach("17", "17")

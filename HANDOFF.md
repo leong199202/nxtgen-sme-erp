@@ -5,6 +5,8 @@
 - `sme_core/ocr.py`: `read_image()`, `status` and `read_photo` endpoints (floor roles). English, Chinese, Malay, Tamil
   (4 ticks in SME AI Settings). Returns a DRAFT with `needs_check`, `uncertain`, and per-number `sure`/`alternatives`
   for bad handwriting. Needs AI on; with AI off the screen must keep its typing form.
+- Teaching: `ocr.teach/forget`, doctype SME Handwriting Sample; lessons go into the prompt as examples (no model
+  training, works with any provider). Possible later: store the cropped image with each lesson.
 - Not run in a real site yet (no Docker in the cloud session): run `./dev/check.sh` in the sandbox.
 - Next: a "Read a photo" screen on the floor app (six-language words, picture first, highlight doubtful numbers and
   make the person confirm each) and the first document to fill (delivery order? stock-in? asked Lee). Test with real

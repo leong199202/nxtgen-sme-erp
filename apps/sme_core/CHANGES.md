@@ -10,6 +10,12 @@
   It uses the AI helper, so it needs SME AI Settings set to Local model or Claude
   API; with AI off, screens keep the typing form. SME AI Settings has four ticks
   for which languages to read. To undo: set AI helper to Off.
+- **Teach the reader at any time.** When a reading is wrong, a person says what it
+  really says (`sme_core.ocr.teach`). The lesson is saved as an *SME Handwriting
+  Sample* (whose writing, what it saw, what it really says) and is used on every
+  later photo, that writer's first. No retraining and no waiting. A supervisor can
+  remove a wrong lesson (SME Handwriting Sample list, or `forget`). Last 40 lessons
+  are used per writer. To undo: delete the samples.
 
 - The setup guide at /start has a new step, "What kind of business is it?", that
   sets up an industry template (food, furniture, chemical) when you press Finish.

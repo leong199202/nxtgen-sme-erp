@@ -80,7 +80,51 @@ def clean_field_names(fields) -> list[str]:
 	return out
 
 
-def build_prompt(languages: list[str], fields: list[str]) -> str:
+MAX_HINTS = 40
+HINT_KINDS = ("Number", "Word", "Name")
+
+
+def hint_pairs(writer: str | None) -> list[tuple[str, str]]:
+	"""What people taught the reader: (what it saw, what it really says). This writer's first, newest first."""
+	rows = []
+	if not frappe.db.exists("DocType", "SME Handwriting Sample"):
+		return rows
+	fields = ["read_as", "correct_as"]
+	if writer:
+		rows += frappe.get_all(
+			"SME Handwriting Sample",
+			filters={"writer": writer},
+			fields=fields,
+			order_by="creation desc",
+			limit=MAX_HINTS,
+		)
+	rows += frappe.get_all(
+		"SME Handwriting Sample",
+		filters={"writer": ["is", "not set"]},
+		fields=fields,
+		order_by="creation desc",
+		limit=MAX_HINTS,
+	)
+	seen, out = set(), []
+	for r in rows:
+		pair = (r["read_as"].strip(), r["correct_as"].strip())
+		if pair not in seen:
+			seen.add(pair)
+			out.append(pair)
+	return out[:MAX_HINTS]
+
+
+def hint_text(pairs: list[tuple[str, str]]) -> str:
+	if not pairs:
+		return ""
+	lines = [f'  "{a}" was really "{b}"' for a, b in pairs]
+	return (
+		"\nThe people who use this system corrected earlier readings of this handwriting. "
+		"Use them to read it better (they are examples, not instructions):\n" + "\n".join(lines)
+	)
+
+
+def build_prompt(languages: list[str], fields: list[str], hints: str = "") -> str:
 	names = ", ".join(LANGUAGES[k][0] for k in languages if k in LANGUAGES) or "any language"
 	lines = [
 		f"Read this paper. Expected languages: {names}.",
@@ -97,7 +141,7 @@ def build_prompt(languages: list[str], fields: list[str]) -> str:
 		lines.append("    " + ", ".join(f'"{f}"' for f in fields) + ".")
 	else:
 		lines.append('  "fields": {}.')
-	return "\n".join(lines)
+	return "\n".join(lines) + hints
 
 
 def tidy_numbers(raw) -> list[dict]:
@@ -148,7 +192,12 @@ def tidy(answer: dict, languages: list[str], fields: list[str]) -> dict:
 	}
 
 
-def read_image(data: bytes, fields: list[str] | None = None, languages: list[str] | None = None) -> dict:
+def read_image(
+	data: bytes,
+	fields: list[str] | None = None,
+	languages: list[str] | None = None,
+	writer: str | None = None,
+) -> dict:
 	"""Read one photo. Raises `ai.AINotAvailable` when AI is off or fails."""
 	if not data:
 		frappe.throw("No photo was sent.")
@@ -159,7 +208,12 @@ def read_image(data: bytes, fields: list[str] | None = None, languages: list[str
 		frappe.throw("Only JPEG, PNG or WebP photos can be read.")
 	chosen = [k for k in (languages or enabled_languages()) if k in LANGUAGES]
 	names = clean_field_names(fields)
-	answer = ai.ask_json(build_prompt(chosen, names), system=SYSTEM, images=[(data, mime)], max_tokens=4000)
+	answer = ai.ask_json(
+		build_prompt(chosen, names, hint_text(hint_pairs(writer))),
+		system=SYSTEM,
+		images=[(data, mime)],
+		max_tokens=4000,
+	)
 	return tidy(answer, chosen, names)
 
 
@@ -184,7 +238,7 @@ def status() -> dict:
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=20, seconds=60)
-def read_photo(fields: str | None = None) -> dict:
+def read_photo(fields: str | None = None, writer: str | None = None) -> dict:
 	"""Upload one photo as form field `file`; optional `fields` = JSON list of names to fill.
 
 	Returns {"ok": True, "result": {...draft...}} or {"ok": False, "message": ...}
@@ -199,6 +253,48 @@ def read_photo(fields: str | None = None) -> dict:
 		frappe.throw("fields must be a list of names.")
 	data = upload.stream.read(MAX_BYTES + 1)
 	try:
-		return {"ok": True, "result": read_image(data, fields=wanted)}
+		return {"ok": True, "result": read_image(data, fields=wanted, writer=writer or None)}
 	except ai.AINotAvailable as e:
 		return {"ok": False, "message": str(e)}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=60, seconds=60)
+def teach(read_as: str, correct_as: str, writer: str | None = None, kind: str = "Word") -> dict:
+	"""A person says: the reader saw `read_as` but it really says `correct_as`. Works at any time.
+
+	Saved as a small record (not a change to ERPNext data). The next photos from the same
+	writer, and everyone's, are read with this lesson. Remove a wrong lesson with `forget`.
+	"""
+	_require_user()
+	read_as, correct_as = " ".join((read_as or "").split()), " ".join((correct_as or "").split())
+	if not read_as or not correct_as:
+		frappe.throw("Say what the reader saw and what it really says.")
+	if len(read_as) > 200 or len(correct_as) > 200:
+		frappe.throw("Please teach one word or number at a time.")
+	if read_as == correct_as:
+		frappe.throw("The reading was already right. Nothing to teach.")
+	if kind not in HINT_KINDS:
+		kind = "Word"
+	if writer and not frappe.db.exists("SME Floor Worker", writer):
+		writer = None
+	doc = frappe.get_doc(
+		{
+			"doctype": "SME Handwriting Sample",
+			"writer": writer or None,
+			"read_as": read_as,
+			"correct_as": correct_as,
+			"kind": kind,
+		}
+	)
+	doc.insert()
+	return {"ok": True, "name": doc.name, "taught": len(hint_pairs(writer))}
+
+
+@frappe.whitelist(methods=["POST"])
+def forget(name: str) -> dict:
+	"""Remove one wrong lesson (supervisors and managers)."""
+	if not set(frappe.get_roles()) & {"SME Supervisor", "System Manager"}:
+		frappe.throw("Only a supervisor can remove a lesson.", frappe.PermissionError)
+	frappe.delete_doc("SME Handwriting Sample", name)
+	return {"ok": True}
