@@ -24,5 +24,6 @@
  "pp_choose_all": "请选择供应商，并为每一行选择货品。",
  "pp_checking": "对吗？",
  "pp_done": "完成",
- "pp_note": "备注"
+ "pp_note": "备注",
+ "pp_gallery": "从相册选择"
 }

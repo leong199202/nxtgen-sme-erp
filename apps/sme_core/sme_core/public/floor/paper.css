@@ -39,3 +39,4 @@
 .pp-pick:active { background: var(--surface-press); }
 @media (prefers-reduced-motion: reduce) { .pp-qty__btn, .pp-card { transition: none; } }
 .pp-reading .skeleton { height: 160px; }
+.pp-photo { display: block; width: 100%; max-height: 220px; object-fit: contain; margin-bottom: var(--gap); border-radius: var(--r-tile); background: var(--surface-press); }

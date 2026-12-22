@@ -31,6 +31,7 @@ export function register(floor) {
   // What the person is checking. Lives only until the draft is saved.
   let draft = null;
   let pickLine = -1;
+  let thumb = ""; // the photo being checked, shown above the lines so handwriting can be compared
 
   const num = (v) => Number.parseFloat(String(v).replace(/,/g, ""));
 
@@ -83,6 +84,7 @@ export function register(floor) {
         title: t("pp_title"),
         back: "home",
         footer: `<button class="btn btn--take-in" data-action="take">${icon("camera")}<span>${esc(t("pp_take"))}</span></button>
+          <button class="btn btn--quiet" data-action="gallery">${icon("photo")}<span>${esc(t("pp_gallery"))}</span></button>
           <button class="btn btn--quiet" data-go="paper-teach">${icon("book")}<span>${esc(t("pp_teach"))}</span></button>`,
       }
     );
@@ -96,16 +98,22 @@ export function register(floor) {
     if (!ready) {
       document.querySelector(".pp-start__text").textContent = t("pp_unavailable");
       document.querySelector("[data-action=take]").disabled = true;
+      document.querySelector("[data-action=gallery]").disabled = true;
       return;
     }
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "image/*";
-    input.setAttribute("capture", "environment");
-    input.hidden = true;
-    input.addEventListener("change", () => input.files?.[0] && read(input.files[0]));
-    document.querySelector(".footer").append(input);
-    document.querySelector("[data-action=take]").addEventListener("click", () => input.click());
+    // Two hidden pickers: the camera (opens it straight away) and the phone's photo gallery.
+    const picker = (button, camera) => {
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      if (camera) input.setAttribute("capture", "environment");
+      input.hidden = true;
+      input.addEventListener("change", () => input.files?.[0] && read(input.files[0]));
+      document.querySelector(".footer").append(input);
+      document.querySelector(`[data-action=${button}]`).addEventListener("click", () => input.click());
+    };
+    picker("take", true);
+    picker("gallery", false);
   }
 
   async function read(file) {
@@ -114,7 +122,10 @@ export function register(floor) {
     });
     let result;
     try {
-      const out = await upload(await shrink(file));
+      const blob = await shrink(file);
+      if (thumb) URL.revokeObjectURL(thumb);
+      thumb = URL.createObjectURL(blob);
+      const out = await upload(blob);
       if (!out.ok) throw new Error(out.message || "no reader");
       result = out.result;
     } catch (e) {
@@ -189,6 +200,7 @@ export function register(floor) {
       : "";
     screen(
       `${banner}
+       ${thumb ? `<img class="pp-photo" src="${esc(thumb)}" alt="">` : ""}
        <button class="pp-supplier ${draft.supplier ? "" : "pp-supplier--open"}" data-go="paper-supplier">
          <span class="pp-label">${esc(t("pp_supplier"))}</span>
          <span class="pp-supplier__name">${esc(draft.supplier ? draft.supplier.supplier_name : t("pp_pick_supplier"))}</span>
