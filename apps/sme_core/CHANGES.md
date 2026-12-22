@@ -11,8 +11,7 @@
   needs a model fetched when the office PC is updated. Handwriting is the weak spot, so
   everything is a draft and doubtful numbers are marked. The AI helper is an optional extra
   (SME AI Settings > Who reads photos). Details and honest limits: `docs/photo-reader.md`.
-  To undo: switch the tile's reader off by uninstalling nothing; simply do not press it, or
-  set SME AI Settings > Who reads photos accordingly. Drafts it made can be deleted in the desk.
+  To undo: delete the draft stock-ins it made in the desk; nothing else changes.
 - **Teach the reader at any time** ("Teach the reader" on the Read a paper screen, and
   automatically when you fix an item or number). Saved as an *SME Handwriting Sample* and
   used to fix every later reading, with either reader. No retraining and no waiting. A supervisor can
