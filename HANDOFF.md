@@ -16,6 +16,18 @@
   for future fine-tuning; `writer` per worker for per-person lessons (needs worker id in `me()`).
 - See `docs/photo-reader.md`.
 
+## TO TEST after merge (Lee: "merge first and test later", 22 Dec 2026)
+
+Photo reader (PR 8) was merged before these were checked. Do them before relying on it or selling it:
+
+1. Real handwriting in English, Chinese, Malay and Tamil: take about 10 real papers (keep the photos OUT of this public repo).
+2. Messy numbers (1/7, 0/6, 4/9, 5/S): are doubtful ones marked red, and are wrong ones caught?
+3. Compare "Built-in reader" with "Built-in reader, then AI when unsure" on the same papers.
+4. Native speakers check the machine-drafted words in `public/floor/paper/i18n` (ms, zh, my, ne, bn).
+5. Licence look at the RapidOCR model files (and its model licence page) before selling the product.
+6. Decide if per-person handwriting training is needed (not built; see `docs/photo-reader.md`).
+7. On the office PC: run `update.sh` with internet so the Tamil model is fetched, then try a Tamil paper end to end.
+
 ## Done: equipment, planner and industry templates merged, all switchable (16 Dec 2026)
 
 Branch claude/project-thread-500w5h = main + PR #3 (industry templates) + PR #4 (equipment) + PR #5 (planner), conflicts resolved, one PR. Merge this one and close #3, #4, #5.
