@@ -136,7 +136,7 @@ class TestTeaching(UnitTestCase):
 class TestPaper(UnitTestCase):
 	def test_lines_come_back_as_a_table(self):
 		out = ocr.tidy({"lines": [{"item": " Ayam ", "qty": 5, "x": 1}, "junk"]}, ["en"], [], ["item", "qty"])
-		self.assertEqual(out["lines"], [{"item": "Ayam", "qty": "5"}])
+		self.assertEqual(out["lines"], [{"item": "Ayam", "qty": "5", "doubt": False}])
 
 	def test_prompt_asks_for_the_columns(self):
 		self.assertIn('"item", "qty"', ocr.build_prompt(["en"], [], "", ["item", "qty"]))
