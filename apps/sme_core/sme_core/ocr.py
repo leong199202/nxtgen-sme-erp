@@ -8,8 +8,12 @@ Rules this file keeps:
 
 - The answer is only ever a DRAFT. Nothing is saved to ERPNext here. The screen
   shows the draft and a person confirms or corrects it.
-- AI off or not answering means `AINotAvailable`; the screen then shows the
-  normal typing form. No daily job depends on this.
+- Two readers. The BUILT-IN one (`ocr_builtin.py`) ships with the ERP and needs no AI,
+  account or internet. The AI helper is an optional extra: used alone, or only when the
+  built-in reader is unsure. If nothing can read, `AINotAvailable` is raised and the
+  screen shows the normal typing form. No daily job depends on this.
+- Lessons people teach (`teach`) fix the reading afterwards (`apply_taught`), so they work with
+  either reader. With AI they are also given to the model as examples.
 - Which languages are read is a setting (SME AI Settings), not a constant.
 - Uncertain words are reported (`uncertain`), so the screen can highlight them.
   Handwriting, and Tamil handwriting in particular, is the weakest case:
@@ -21,7 +25,7 @@ from __future__ import annotations
 import frappe
 from frappe.rate_limiter import rate_limit
 
-from sme_core import ai
+from sme_core import ai, ocr_builtin
 
 # key -> (name shown to the model, settings checkbox)
 LANGUAGES = {
@@ -31,7 +35,11 @@ LANGUAGES = {
 	"ta": ("Tamil", "read_tamil"),
 }
 MAX_BYTES = 8 * 1024 * 1024
+BUILTIN_ONLY = "Built-in reader"
+BUILTIN_THEN_AI = "Built-in reader, then AI when unsure"
+AI_ONLY = "AI helper only"
 MAX_FIELDS = 30
+MAX_ROWS = 60
 ALLOWED_ROLES = {"SME Floor Worker", "SME Supervisor", "System Manager", "Stock User", "Stock Manager"}
 
 SYSTEM = (
@@ -56,6 +64,32 @@ def sniff_mime(data: bytes) -> str | None:
 	if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
 		return "image/webp"
 	return None
+
+
+def reader_mode() -> str:
+	try:
+		mode = ai.settings().photo_reader
+	except frappe.DoesNotExistError:
+		mode = None
+	return mode if mode in (BUILTIN_ONLY, BUILTIN_THEN_AI, AI_ONLY) else BUILTIN_ONLY
+
+
+def doubt_below() -> float:
+	"""Below this confidence a piece of writing is marked "check me" (a setting, default 0.9)."""
+	try:
+		v = float(ai.settings().doubt_below or 0)
+	except (frappe.DoesNotExistError, TypeError, ValueError):
+		v = 0
+	return v if 0.3 <= v <= 0.99 else 0.9
+
+
+def reader_ready() -> bool:
+	"""Can a photo be read at all on this PC right now?"""
+	from importlib.util import find_spec
+
+	mode = reader_mode()
+	built_in = find_spec("rapidocr") is not None and find_spec("onnxruntime") is not None
+	return (built_in and mode != AI_ONLY) or (mode != BUILTIN_ONLY and ai.enabled())
 
 
 def enabled_languages() -> list[str]:
@@ -124,7 +158,9 @@ def hint_text(pairs: list[tuple[str, str]]) -> str:
 	)
 
 
-def build_prompt(languages: list[str], fields: list[str], hints: str = "") -> str:
+def build_prompt(
+	languages: list[str], fields: list[str], hints: str = "", columns: list[str] | None = None
+) -> str:
 	names = ", ".join(LANGUAGES[k][0] for k in languages if k in LANGUAGES) or "any language"
 	lines = [
 		f"Read this paper. Expected languages: {names}.",
@@ -140,7 +176,13 @@ def build_prompt(languages: list[str], fields: list[str], hints: str = "") -> st
 		lines.append('  "fields": an object with exactly these keys, each a string, or "" if absent: ')
 		lines.append("    " + ", ".join(f'"{f}"' for f in fields) + ".")
 	else:
-		lines.append('  "fields": {}.')
+		lines.append('  "fields": {},')
+	if columns:
+		lines.append(
+			'  "lines": the rows of the table on the paper, top to bottom, each an object with exactly'
+		)
+		lines.append("    these keys, as written: " + ", ".join(f'"{c}"' for c in columns) + ".")
+		lines.append('    Quantities in "qty"-like keys are digits only. Skip heading and total rows.')
 	return "\n".join(lines) + hints
 
 
@@ -164,7 +206,7 @@ def tidy_numbers(raw) -> list[dict]:
 	return out
 
 
-def tidy(answer: dict, languages: list[str], fields: list[str]) -> dict:
+def tidy(answer: dict, languages: list[str], fields: list[str], columns: list[str] | None = None) -> dict:
 	"""Shape the model's answer so a screen can rely on it, whatever the model returned."""
 	text = answer.get("text")
 	text = text if isinstance(text, str) else ""
@@ -176,8 +218,15 @@ def tidy(answer: dict, languages: list[str], fields: list[str]) -> dict:
 	numbers = tidy_numbers(answer.get("numbers"))
 	raw = answer.get("fields") if isinstance(answer.get("fields"), dict) else {}
 	values = {f: str(raw.get(f, "") or "").strip()[:500] for f in fields}
+	rows = answer.get("lines") if isinstance(answer.get("lines"), list) else []
+	table = [
+		{**{c: str(r.get(c, "") or "").strip()[:200] for c in columns or []}, "doubt": bool(r.get("_doubt"))}
+		for r in rows[:MAX_ROWS]
+		if isinstance(r, dict)
+	]
 	return {
 		"text": text.strip(),
+		"lines": table,
 		"handwritten": bool(answer.get("handwritten")),
 		"languages": found,
 		"uncertain": uncertain,
@@ -187,7 +236,8 @@ def tidy(answer: dict, languages: list[str], fields: list[str]) -> dict:
 		# Bad handwriting, or any number the reader doubts: the screen must make the person look.
 		"needs_check": bool(answer.get("handwritten"))
 		or bool(uncertain)
-		or any(not n["sure"] for n in numbers),
+		or any(not n["sure"] for n in numbers)
+		or any(r["doubt"] for r in table),
 		"draft": True,  # always: a person must check it before anything is saved
 	}
 
@@ -197,6 +247,7 @@ def read_image(
 	fields: list[str] | None = None,
 	languages: list[str] | None = None,
 	writer: str | None = None,
+	columns: list[str] | None = None,
 ) -> dict:
 	"""Read one photo. Raises `ai.AINotAvailable` when AI is off or fails."""
 	if not data:
@@ -208,13 +259,62 @@ def read_image(
 		frappe.throw("Only JPEG, PNG or WebP photos can be read.")
 	chosen = [k for k in (languages or enabled_languages()) if k in LANGUAGES]
 	names = clean_field_names(fields)
-	answer = ai.ask_json(
-		build_prompt(chosen, names, hint_text(hint_pairs(writer))),
-		system=SYSTEM,
-		images=[(data, mime)],
-		max_tokens=4000,
-	)
-	return tidy(answer, chosen, names)
+	cols = clean_field_names(columns)
+	pairs = hint_pairs(writer)
+	mode, doubt = reader_mode(), doubt_below()
+	answer, reader, notes = None, "", []
+	if mode != AI_ONLY:
+		try:
+			pieces, notes = ocr_builtin.read(data, chosen)
+			answer, reader = ocr_builtin.to_answer(pieces, chosen, cols, doubt), "built-in"
+		except ocr_builtin.ReaderNotReady as e:
+			notes = [str(e)]
+			if mode == BUILTIN_ONLY or not ai.enabled():
+				raise ai.AINotAvailable(str(e)) from e
+	unsure = answer is None or answer["handwritten"] or answer["uncertain"] or not answer["text"]
+	if mode == AI_ONLY or (mode == BUILTIN_THEN_AI and unsure and ai.enabled()):
+		try:
+			answer = ai.ask_json(
+				build_prompt(chosen, names, hint_text(pairs), cols),
+				system=SYSTEM,
+				images=[(data, mime)],
+				max_tokens=4000,
+			)
+			reader = "ai"
+		except ai.AINotAvailable:
+			if answer is None:
+				raise
+			notes.append("The AI helper did not answer, so this is the built-in reader's reading.")
+	result = tidy(answer, chosen, names, cols)
+	result["reader"], result["notes"] = reader, notes
+	if reader == "built-in":
+		# Fields the built-in reader cannot place: find the supplier and the paper's number in the text.
+		from sme_core import paper
+
+		for f, v in paper.guess_header(result["text"]).items():
+			if f in result["fields"] and not result["fields"][f]:
+				result["fields"][f] = v
+	return apply_taught(result, pairs)
+
+
+def apply_taught(result: dict, pairs: list[tuple[str, str]]) -> dict:
+	"""Fix the reading with what people taught (words and names that were read wrongly before)."""
+	if not pairs:
+		result["lessons_used"] = 0
+		return result
+	total = 0
+	result["text"], n = ocr_builtin.apply_lessons(result["text"], pairs)
+	total += n
+	for row in result["lines"]:
+		for k, v in list(row.items()):
+			if isinstance(v, str):
+				row[k], n = ocr_builtin.apply_lessons(v, pairs)
+				total += n
+	for k, v in list(result["fields"].items()):
+		result["fields"][k], n = ocr_builtin.apply_lessons(v, pairs)
+		total += n
+	result["lessons_used"] = total
+	return result
 
 
 def _require_user() -> None:
@@ -226,11 +326,11 @@ def _require_user() -> None:
 
 @frappe.whitelist(methods=["GET"])
 def status() -> dict:
-	"""Can this screen offer 'Read a photo'? Never raises: with AI off it says no."""
+	"""Can this screen offer 'Read a photo'? Never raises: if nothing can read, it says no."""
 	_require_user()
-	on = ai.enabled()
 	return {
-		"available": on,
+		"available": reader_ready(),
+		"reader": reader_mode(),
 		"provider": ai.status()["provider"],
 		"languages": [{"key": k, "name": LANGUAGES[k][0]} for k in enabled_languages()],
 	}
@@ -238,7 +338,7 @@ def status() -> dict:
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=20, seconds=60)
-def read_photo(fields: str | None = None, writer: str | None = None) -> dict:
+def read_photo(fields: str | None = None, writer: str | None = None, columns: str | None = None) -> dict:
 	"""Upload one photo as form field `file`; optional `fields` = JSON list of names to fill.
 
 	Returns {"ok": True, "result": {...draft...}} or {"ok": False, "message": ...}
@@ -253,7 +353,15 @@ def read_photo(fields: str | None = None, writer: str | None = None) -> dict:
 		frappe.throw("fields must be a list of names.")
 	data = upload.stream.read(MAX_BYTES + 1)
 	try:
-		return {"ok": True, "result": read_image(data, fields=wanted, writer=writer or None)}
+		return {
+			"ok": True,
+			"result": read_image(
+				data,
+				fields=wanted,
+				writer=writer or None,
+				columns=frappe.parse_json(columns) if columns else None,
+			),
+		}
 	except ai.AINotAvailable as e:
 		return {"ok": False, "message": str(e)}
 

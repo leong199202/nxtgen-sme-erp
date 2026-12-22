@@ -129,6 +129,15 @@ def me() -> dict:
 	}
 
 
+def _photo_reader_ready() -> bool:
+	from sme_core import ocr
+
+	try:
+		return ocr.reader_ready()
+	except Exception:  # a broken reader must never hide the other floor screens
+		return False
+
+
 def floor_modules(roles: set[str]) -> list[dict]:
 	"""Extra floor screens that other apps add with the ``sme_floor_modules`` hook.
 
@@ -144,6 +153,8 @@ def floor_modules(roles: set[str]) -> list[dict]:
 			continue
 		# A floor screen belongs to a module the owner can switch off ("module" defaults to "key").
 		if not is_enabled(m.get("module") or m.get("key") or ""):
+			continue
+		if m.get("needs_photo_reader") and not _photo_reader_ready():
 			continue
 		out.append({"key": m.get("key"), "script": m["script"], "i18n": m.get("i18n")})
 	return out

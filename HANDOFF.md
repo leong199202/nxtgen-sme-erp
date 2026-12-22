@@ -1,16 +1,19 @@
 # Handoff
 
-## Done: photo and handwriting reading, backend only (22 Dec 2026)
+## Done: read a paper from a photo, no AI needed (PR 8, 22 Dec 2026)
 
-- `sme_core/ocr.py`: `read_image()`, `status` and `read_photo` endpoints (floor roles). English, Chinese, Malay, Tamil
-  (4 ticks in SME AI Settings). Returns a DRAFT with `needs_check`, `uncertain`, and per-number `sure`/`alternatives`
-  for bad handwriting. Needs AI on; with AI off the screen must keep its typing form.
-- Teaching: `ocr.teach/forget`, doctype SME Handwriting Sample; lessons go into the prompt as examples (no model
-  training, works with any provider). Possible later: store the cropped image with each lesson.
-- Not run in a real site yet (no Docker in the cloud session): run `./dev/check.sh` in the sandbox.
-- Next: a "Read a photo" screen on the floor app (six-language words, picture first, highlight doubtful numbers and
-  make the person confirm each) and the first document to fill (delivery order? stock-in? asked Lee). Test with real
-  Tamil and messy-number samples kept OUT of this public repo.
+- Built-in reader `ocr_builtin.py` (RapidOCR + ONNX, Apache-2.0) is the default; AI helper is optional
+  (`SME AI Settings > Who reads photos`). `ocr.py` joins them; `paper.py` makes a DRAFT Purchase Receipt.
+- Floor screens: `public/floor/paper.js` + `paper.css`, words in `public/floor/paper/i18n` (non-English
+  are machine drafts: need native-speaker check). Tile hidden if no reader works.
+- Teaching: `ocr.teach/forget`, doctype SME Handwriting Sample; lessons fix the reading afterwards (both readers).
+- Tried here: printed English/Malay/Chinese read correctly with the standard model. NOT tried: Tamil model
+  (download blocked in the cloud), any real handwriting, the Frappe tests (no Docker). Run `./dev/check.sh`.
+- GitHub Actions now runs `./dev/check.sh --quick` on pull requests.
+- Next: real Tamil and messy-handwriting samples (keep out of this public repo); decide the first paper
+  (suggested: supplier delivery order, built); other papers via `paper.py`; store cropped images with lessons
+  for future fine-tuning; `writer` per worker for per-person lessons (needs worker id in `me()`).
+- See `docs/photo-reader.md`.
 
 ## Done: equipment, planner and industry templates merged, all switchable (16 Dec 2026)
 

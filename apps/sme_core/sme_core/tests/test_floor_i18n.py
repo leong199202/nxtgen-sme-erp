@@ -42,3 +42,24 @@ class TestFloorTranslations(UnitTestCase):
 		for lang in LANGS:
 			for key, text in self.load(lang).items():
 				self.assertNotRegex(text, "[–—]", f"{lang}.{key} has a long dash")
+
+
+class TestPaperTranslations(UnitTestCase):
+	"""The 'Read a paper' screens keep their words in public/floor/paper/i18n."""
+
+	def load(self, lang):
+		return json.loads((FLOOR / "paper" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+
+	def test_same_keys_and_no_long_dashes(self):
+		english = self.load("en")
+		for lang in LANGS[1:]:
+			words = self.load(lang)
+			self.assertEqual(set(english), set(words), lang)
+		for lang in LANGS:
+			for key, text in self.load(lang).items():
+				self.assertNotRegex(text, "[–—]", f"{lang}.{key}")
+
+	def test_every_word_used_by_the_screen_exists(self):
+		js = (FLOOR / "paper.js").read_text(encoding="utf-8")
+		used = set(re.findall(r'\bt\("(pp_[a-z_]+)"', js)) | set(re.findall(r'"(pp_[a-z_]+)"', js))
+		self.assertEqual(used - set(self.load("en")), set())

@@ -2,20 +2,23 @@
 
 ## Unreleased
 
-- **Read a photo of a paper** (behind the scenes, no new screen yet). `sme_core.ocr`
-  reads a photo of a printed or handwritten paper in English, Chinese, Malay and
-  Tamil, including numbers, and returns a draft. Nothing is saved: a person must
-  check it. Bad handwriting and any doubtful digit (1/7, 0/6, 4/9) are flagged
-  (`needs_check`), and Chinese and Tamil digits are turned into ordinary digits.
-  It uses the AI helper, so it needs SME AI Settings set to Local model or Claude
-  API; with AI off, screens keep the typing form. SME AI Settings has four ticks
-  for which languages to read. To undo: set AI helper to Off.
-- **Teach the reader at any time.** When a reading is wrong, a person says what it
-  really says (`sme_core.ocr.teach`). The lesson is saved as an *SME Handwriting
-  Sample* (whose writing, what it saw, what it really says) and is used on every
-  later photo, that writer's first. No retraining and no waiting. A supervisor can
+- **Read a paper from a photo, with no AI needed.** A new floor tile "Read a paper": take a
+  photo of a supplier delivery order, check what was read (doubtful writing is red), fix it
+  with big plus and minus buttons or by tapping the right item's picture, then press
+  "Make stock-in draft". It makes a DRAFT Purchase Receipt only; the office checks the price and
+  submits. The reader is built in (RapidOCR with the PP-OCR models, Apache-2.0) and runs on the
+  office PC: no AI, no account, no internet. It reads English, Chinese and Malay; Tamil
+  needs a model fetched when the office PC is updated. Handwriting is the weak spot, so
+  everything is a draft and doubtful numbers are marked. The AI helper is an optional extra
+  (SME AI Settings > Who reads photos). Details and honest limits: `docs/photo-reader.md`.
+  To undo: switch the tile's reader off by uninstalling nothing; simply do not press it, or
+  set SME AI Settings > Who reads photos accordingly. Drafts it made can be deleted in the desk.
+- **Teach the reader at any time** ("Teach the reader" on the Read a paper screen, and
+  automatically when you fix an item or number). Saved as an *SME Handwriting Sample* and
+  used to fix every later reading, with either reader. No retraining and no waiting. A supervisor can
   remove a wrong lesson (SME Handwriting Sample list, or `forget`). Last 40 lessons
   are used per writer. To undo: delete the samples.
+- GitHub now runs the quick checks (lint, syntax, JSON, shell) on every pull request.
 
 - The setup guide at /start has a new step, "What kind of business is it?", that
   sets up an industry template (food, furniture, chemical) when you press Finish.
