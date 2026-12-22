@@ -13,6 +13,11 @@
   "claude_api_key",
   "claude_model",
   "allow_web_search",
+  "reading_section",
+  "read_english",
+  "read_chinese",
+  "read_malay",
+  "read_tamil",
   "limits_section",
   "timeout_seconds"
  ],
@@ -26,6 +31,11 @@
   {"fieldname": "claude_api_key", "fieldtype": "Password", "label": "API key", "length": 200, "description": "From console.anthropic.com. Saved encrypted."},
   {"default": "claude-opus-5-5", "fieldname": "claude_model", "fieldtype": "Data", "label": "Model"},
   {"default": "1", "fieldname": "allow_web_search", "fieldtype": "Check", "label": "Let the AI search the web (for machine manuals)"},
+  {"fieldname": "reading_section", "fieldtype": "Section Break", "label": "Reading photos of papers", "description": "Which languages the photo reader looks for. Handwriting is always shown as a draft to check."},
+  {"default": "1", "fieldname": "read_english", "fieldtype": "Check", "label": "English"},
+  {"default": "1", "fieldname": "read_chinese", "fieldtype": "Check", "label": "Chinese"},
+  {"default": "1", "fieldname": "read_malay", "fieldtype": "Check", "label": "Malay"},
+  {"default": "1", "fieldname": "read_tamil", "fieldtype": "Check", "label": "Tamil"},
   {"collapsible": 1, "fieldname": "limits_section", "fieldtype": "Section Break", "label": "Limits"},
   {"default": "120", "fieldname": "timeout_seconds", "fieldtype": "Int", "label": "Give up after (seconds)", "non_negative": 1}
  ],

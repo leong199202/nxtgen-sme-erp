@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Read a photo of a paper** (behind the scenes, no new screen yet). `sme_core.ocr`
+  reads a photo of a printed or handwritten paper in English, Chinese, Malay and
+  Tamil, including numbers, and returns a draft. Nothing is saved: a person must
+  check it. Bad handwriting and any doubtful digit (1/7, 0/6, 4/9) are flagged
+  (`needs_check`), and Chinese and Tamil digits are turned into ordinary digits.
+  It uses the AI helper, so it needs SME AI Settings set to Local model or Claude
+  API; with AI off, screens keep the typing form. SME AI Settings has four ticks
+  for which languages to read. To undo: set AI helper to Off.
+
 - The setup guide at /start has a new step, "What kind of business is it?", that
   sets up an industry template (food, furniture, chemical) when you press Finish.
   Skip it if unsure. To undo: SME Settings > Industry > Remove template.
