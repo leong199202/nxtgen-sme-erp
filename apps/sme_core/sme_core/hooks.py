@@ -28,6 +28,17 @@ page_renderer = ["sme_core.floor.renderer.FloorPage", "sme_core.start.renderer.S
 #   sme_floor_modules = [{"key": "machines", "script": "/assets/<app>/floor/<file>.js",
 #                         "i18n": "/assets/<app>/floor/i18n", "roles": ["SME Floor Worker"]}]
 # See public/floor/app.js ("modules") for the register(floor) contract.
+# "needs_photo_reader": True hides the tile when no reader works on this PC.
+sme_floor_modules = [
+	{
+		"key": "paper",
+		"module": "core",
+		"script": "/assets/sme_core/floor/paper.js",
+		"i18n": "/assets/sme_core/floor/paper/i18n",
+		"roles": ["SME Floor Worker", "SME Supervisor"],
+		"needs_photo_reader": True,
+	}
+]
 
 scheduler_events = {
 	"cron": {

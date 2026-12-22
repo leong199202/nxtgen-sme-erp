@@ -40,6 +40,7 @@ before sending in case a customer name appears in an error.
 | Rack missing from the floor app | Rack has no rack code, or is disabled | Re-run **Racks > Create racks** on SME Settings; check the warehouse's "Rack code" field. |
 | AutoCount import skips rows | Missing code or name, duplicate, or inactive in AutoCount | The **Check files** report lists every skipped row and why. Column names not recognised: add the spelling to `CUSTOMER_ALIASES` / `ITEM_ALIASES` in `autocount/importer.py` with a test. |
 | `update.sh` says it went back to the previous version | A database update (migrate) failed | Nothing is lost. Run `problem-report.sh` and give it to your AI or helper with the update.sh output. |
+| Reading a photo says the AI is not available, or misreads handwriting | AI helper is Off or unreachable, or the model is too small for Tamil or messy handwriting | SME AI Settings > Test connection. A bigger model (Claude API) reads Tamil and messy handwriting best. Always check the draft; doubtful numbers are marked. |
 
 ## Useful commands (office PC, inside `deploy/office-pc`)
 

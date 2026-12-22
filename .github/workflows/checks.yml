@@ -1,0 +1,55 @@
+name: Quick checks
+
+# Runs on every pull request, so nobody needs a terminal to know the basics pass.
+# It does not run the Frappe tests (those need the sandbox: ./dev/check.sh).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install ruff
+      - run: ./dev/check.sh --quick
+
+  # The full Frappe test suite in the sandbox (the same thing ./dev/check.sh runs on a PC with Docker).
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./dev/sandbox.sh up
+      - run: ./dev/sandbox.sh test
+      - if: failure()
+        run: docker compose -f dev/compose.yml logs --tail 80 || true
+
+  # The built-in photo reader on a made-up printed page in four languages (incl. the Tamil model).
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install rapidocr onnxruntime pillow
+      - name: Fonts
+        run: |
+          mkdir -p /tmp/fonts && cd /tmp/fonts
+          B=https://raw.githubusercontent.com/notofonts
+          curl -fsSLO $B/notofonts.github.io/main/fonts/NotoSans/hinted/ttf/NotoSans-Regular.ttf
+          curl -fsSLO $B/notofonts.github.io/main/fonts/NotoSansTamil/hinted/ttf/NotoSansTamil-Regular.ttf
+          curl -fsSLO $B/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
+      - name: Pre-fetch the Tamil model
+        run: |
+          python -c "import numpy as np; from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR; RapidOCR(params={'Rec.lang_type': LangRec.TA, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(np.full((64, 256, 3), 255, dtype='uint8'))"
+      - run: python scripts/try_photo_reader.py /tmp/fonts

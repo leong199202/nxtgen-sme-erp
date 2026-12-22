@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **Read a paper from a photo, with no AI needed.** A new floor tile "Read a paper": take a
+  photo of a supplier delivery order, check what was read (doubtful writing is red), fix it
+  with big plus and minus buttons or by tapping the right item's picture, then press
+  "Make stock-in draft". It makes a DRAFT Purchase Receipt only; the office checks the price and
+  submits. The reader is built in (RapidOCR with the PP-OCR models, Apache-2.0) and runs on the
+  office PC: no AI, no account, no internet. It reads English, Chinese and Malay; Tamil
+  needs a model fetched when the office PC is updated. Handwriting is the weak spot, so
+  everything is a draft and doubtful numbers are marked. The AI helper is an optional extra
+  (SME AI Settings > Who reads photos). Details and honest limits: `docs/photo-reader.md`.
+  To undo: delete the draft stock-ins it made in the desk; nothing else changes.
+- **Teach the reader at any time** ("Teach the reader" on the Read a paper screen, and
+  automatically when you fix an item or number). Saved as an *SME Handwriting Sample* and
+  used to fix every later reading, with either reader. No retraining and no waiting. A supervisor can
+  remove a wrong lesson (SME Handwriting Sample list, or `forget`). Last 40 lessons
+  are used per writer. To undo: delete the samples.
+- GitHub now runs the quick checks (lint, syntax, JSON, shell) on every pull request.
+
 - The setup guide at /start has a new step, "What kind of business is it?", that
   sets up an industry template (food, furniture, chemical) when you press Finish.
   Skip it if unsure. To undo: SME Settings > Industry > Remove template.

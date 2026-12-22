@@ -21,3 +21,11 @@ RUN SP="$(./env/bin/python -c 'import site;print(site.getsitepackages()[0])')" \
       ln -sfn "/home/frappe/frappe-bench/apps/$name/$name/public" "assets/$name"; \
     done \
  && rm -rf /home/frappe/sme-apps
+
+# The built-in photo reader (RapidOCR + ONNX Runtime, both Apache-2.0): reads printed and
+# handwritten papers with no AI helper. The standard model comes inside the package; the
+# Tamil model is fetched once here. If the build has no internet, the image still works
+# and the Tamil step says so on screen (see sme_core/ocr_builtin.py).
+RUN ./env/bin/pip install --no-cache-dir "rapidocr>=3.10,<4" onnxruntime \
+ && ( ./env/bin/python -c "import numpy as np; from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR; RapidOCR(params={'Rec.lang_type': LangRec.TA, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(np.full((64, 256, 3), 255, dtype='uint8'))" >/dev/null 2>&1 \
+      || echo "NOTE: Tamil model not fetched; Tamil reading stays off until the next update with internet" )
