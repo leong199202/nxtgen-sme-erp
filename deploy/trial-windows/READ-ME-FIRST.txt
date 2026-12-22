@@ -1,0 +1,38 @@
+NxtGen SME ERP - TRIAL ON YOUR WINDOWS PC
+==========================================
+This runs the whole system on this PC with MADE-UP demo data, so you can
+click through it. It does not touch your own files. Do not put real company
+data in it.
+
+ONE-TIME: install Docker Desktop
+  1. Go to https://www.docker.com/products/docker-desktop/ and install it.
+     Accept the defaults. Restart the PC if it asks.
+  2. Open Docker Desktop once and accept its terms. Wait until it says it is running.
+  You need about 15 GB free disk and 8 GB memory.
+
+START
+  Double-click  Start-ERP-Trial.bat
+  - The first time it takes 15 to 30 minutes (it downloads and builds). Leave the
+    black window open. Later starts take about a minute.
+  - When it says READY your browser opens. Sign in with the user and password
+    shown in the black window.
+
+WHAT TO TRY FIRST
+  1. http://localhost:8080/start      the setup guide: business name, logo, colour,
+                                      language, industry, which modules to switch on
+  2. http://localhost:8080/floor      the staff app (use PIN 4826 for Aung, 5937 Sita,
+                                      6048 Rahim, 7159 Siti). Find stock by rack, open Machines.
+                                      On your PC, press F12 then the phone icon to see phone size.
+                                      On a phone on the same Wi-Fi: http://<this PC's address>:8080/floor
+  3. http://localhost:8080/plan       the production planner
+  4. "Read a paper" on the floor app  photo reader (needs the built-in reader to have downloaded)
+  5. SME Settings (search for it in the top bar)
+
+STOP     Double-click  Stop-ERP-Trial.bat   (your trial data is kept)
+CLEAN    Double-click  Delete-Trial-And-Start-Clean.bat   (deletes the trial; type YES)
+
+IF SOMETHING GOES WRONG
+  Take a photo or screenshot of the black window and send it to Claude.
+  Common ones: "Docker is not installed" (install it, above); "Docker did not start"
+  (open Docker Desktop yourself, wait, try again); a page that will not open
+  (wait one more minute, then refresh).
